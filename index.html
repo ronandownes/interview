@@ -45,6 +45,15 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 .ty-document small { display: block; color: var(--muted); font-weight: 400; }
 .ty-framework { margin-top: 12px; max-width: 76ch; }
 .ty-framework p { margin: 8px 0; }
+.question-guide { color: var(--muted); margin: 0 0 16px; }
+.follow-up-practice { margin-top: 24px; }
+.follow-up-practice h3 { margin: 0; font-size: 19px; }
+.follow-up-practice > p { margin: 4px 0 12px; color: var(--muted); }
+.follow-up-practice details { border-bottom: 1px solid var(--line); }
+.follow-up-practice summary { padding: 12px 8px; font-weight: 650; cursor: pointer; }
+.follow-up-practice summary::marker { color: var(--blue); }
+.follow-up-practice summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.follow-up-practice details p { margin: 0; padding: 0 12px 10px 26px; }
 </style>
 </head>
 <body>
@@ -174,8 +183,88 @@ const tyMaths = {
 };
 tyMaths.domain = domains[1];
 school.domain = domains[0];
-const questions = [cv, school, tyMaths];
+const deis = {
+ "id": "deis-school",
+ "question": "What does teaching in a DEIS school mean to you?",
+ "guide": "The umbrella question asks what DEIS means and how it shapes your teaching. Rehearse it with one or two of the five follow-ons below. The panel chooses its own questions.",
+ "rows": [
+  [
+   "Equal opportunity",
+   "Explain the purpose of DEIS in one sentence."
+  ],
+  [
+   "High expectations",
+   "Get to know the individual and keep worthwhile Maths within reach."
+  ],
+  [
+   "Classroom access",
+   "Give a student returning after an absence a way back into the same task."
+  ],
+  [
+   "School partnership",
+   "Connect your classroom practice to the agreed DEIS plan."
+  ],
+  [
+   "Independent progress",
+   "Check what the student can now do unaided."
+  ]
+ ],
+ "answerParagraphs": [
+  [
+   "DEIS stands for Delivering Equality of Opportunity in Schools. To me, it means recognising that social or economic circumstances can affect a student’s opportunities and doing something practical about that in my classroom.",
+   "I’d start by finding out what each student can already do. I want every student to have a go at worthwhile Maths and to feel that I expect them to succeed."
+  ],
+  [
+   "For instance, if a student has missed the start of percentages, I’d give them a hundred-square to work from, let them explain one example with a partner, and then ask them to tackle the same problem as the rest of the class."
+  ],
+  [
+   "I’d work with the Maths department on the school’s agreed numeracy target and share what I’m seeing in students’ work.",
+   "The check for me is whether that student can come back to a fresh problem a week later, choose a method and explain it independently."
+  ]
+ ],
+ "followUps": [
+  {
+   "question": "How would you improve numeracy and mathematical literacy in a mixed-ability Maths class?",
+   "answer": "I’d start with a price of €80 reduced by 25%. Some students might see a quarter straight away. Others could mark it on a bar. I’d ask them to explain the difference between the discount and the final price, then try a new price independently. Their explanations tell me as much as the figures."
+  },
+  {
+   "question": "A student is missing Maths regularly. How would you help them re-engage?",
+   "answer": "I’d welcome them back and speak with them privately to find out what’s making it hard to attend or keep up. I’d agree one manageable piece of catch-up work and follow up with the year head through the school’s attendance procedures. I’d check both whether they’re coming in and whether they can take part when they’re there."
+  },
+  {
+   "question": "How would you work with a parent and the Home School Community Liaison Coordinator?",
+   "answer": "I’d start with something specific their child does well, listen to what the parent is seeing and agree one useful next step. If contact has been difficult, I’d work with the HSCL Coordinator on a way to reach the family that suits them. I’d follow up with a concrete example of progress."
+  },
+  {
+   "question": "How would you help an incoming first year settle into Maths at Ennis?",
+   "answer": "I’d use the transition information shared by the primary school and speak with the tutor or AEN team where appropriate. In the first week I’d use a low-pressure task with more than one way to solve it. I’d watch who gets started, who can explain a method and who needs a quiet check-in, then plan the next lesson from that."
+  },
+  {
+   "question": "How would you contribute to a DEIS action plan and show whether your work made a difference?",
+   "answer": "If the agreed priority were percentages, I’d bring samples of first-year work to the Maths department. We could use a short common task to establish a starting point, agree a target and try a shared approach. Later we’d use an unfamiliar problem and compare what students can now do independently. That gives us a basis for keeping or changing the approach."
+  }
+ ]
+};
+deis.domain = domains[0];
+const questions = [cv, school, deis, tyMaths];
 const docHeadings = {
+ "deis-school": {
+ "heading": "h.8u6om9m8k42z",
+ "phases": [
+  "h.d44a4lei8vuy",
+  "h.lfk46k7349ad",
+  "h.8prcb4y9ssa",
+  "h.ij1temsa2yzh",
+  "h.asvssg24ryc"
+ ],
+ "followUps": [
+  "h.wqw02f6khzmn",
+  "h.ifdggoc4j4te",
+  "h.421m9678p1j6",
+  "h.jxkygopelrtt",
+  "h.xachd44ps8xg"
+ ]
+},
  "cv-introduction": {
   "heading": "h.sbq4opn0qrr2",
   "phases": [
@@ -258,9 +347,11 @@ function makeQuestionCard(question) {
     <a href="${docLink(docHeadings[question.id].heading)}" target="_blank" rel="noopener">Open in Google Docs</a>
    </div>
    ${question === tyMaths ? tyReference : ""}
+   ${question.followUps ? '<p class="question-guide"><strong>Umbrella question</strong><br>' + escapeHtml(question.guide) + '</p>' : ""}
    <div class="answer-text"></div><div class="phase-disclosures" hidden></div>
    <div class="table-wrap"><table><thead><tr><th>Phase</th><th>What to recall</th></tr></thead><tbody></tbody></table></div>
    <p class="hint" aria-live="polite"></p><div class="recording-panel" id="${audioId}"></div>
+   ${question.followUps ? '<section class="follow-up-practice"><h3>DEIS follow-on questions</h3><p>A follow-on picks one issue. Answer that issue with what you would do and how you would know it helped.</p></section><p class="sources"><a href="https://assets.gov.ie/static/documents/e013d269/Circular_School_Self_Evaluation_SSE_The_Next_Phase_0084_2026.pdf#page=2" target="_blank" rel="noopener">Department guidance on DEIS action planning</a></p>' : ""}
    ${question === school ? ennisSources : ""}
   </section>`;
  const panel = card.querySelector(".answer");
@@ -283,6 +374,24 @@ function makeQuestionCard(question) {
  card.querySelector("tbody").innerHTML = question.rows.map(([heading, cue]) =>
   "<tr><th scope='row'>" + escapeHtml(heading) + "</th><td>" + escapeHtml(cue) + "</td></tr>").join("");
  buildPhaseDisclosures(card.querySelector(".phase-disclosures"), question);
+ if (question.followUps) {
+  const followUps = card.querySelector(".follow-up-practice");
+  question.followUps.forEach((item, index) => {
+   const details = document.createElement("details");
+   const summary = document.createElement("summary");
+   const answer = document.createElement("p");
+   const edit = document.createElement("a");
+   summary.textContent = item.question;
+   answer.textContent = item.answer;
+   edit.href = docLink(docHeadings[question.id].followUps[index]);
+   edit.textContent = "Edit this follow-on in Google Docs";
+   edit.className = "section-doc-link";
+   edit.target = "_blank";
+   edit.rel = "noopener";
+   details.append(summary, answer, edit);
+   followUps.appendChild(details);
+  });
+ }
  for (const button of card.querySelectorAll("[data-mode]")) {
   button.addEventListener("click", () => displayRecallMode(panel, button.dataset.mode));
  }
@@ -330,6 +439,9 @@ function displayRecallMode(panel, mode) {
   for (const section of phases.querySelectorAll("details")) section.open = false;
  }
  phases.hidden = mode !== "headings";
+ if (mode === "headings" || mode === "blank") {
+  for (const detail of panel.querySelectorAll(".follow-up-practice details[open]")) detail.open = false;
+ }
  const hints = {
   full: "Read the answer, then try it from the five phase headings.",
   headings: "Select a heading to reveal its part of the answer.",
