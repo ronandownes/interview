@@ -326,7 +326,7 @@ function displayRecallMode(panel, mode) {
   cell.hidden = mode === "blank";
  }
  const phases = panel.querySelector(".phase-disclosures");
- if (mode === "headings" && phases.hidden) {
+ if (mode === "headings") {
   for (const section of phases.querySelectorAll("details")) section.open = false;
  }
  phases.hidden = mode !== "headings";
