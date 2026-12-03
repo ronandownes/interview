@@ -54,6 +54,13 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 .follow-up-practice summary::marker { color: var(--blue); }
 .follow-up-practice summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
 .follow-up-practice details p { margin: 0; padding: 0 12px 10px 26px; }
+
+.question-screen-actions{display:flex;justify-content:flex-end;margin-bottom:12px}
+.card:fullscreen,.question-screen[open]{background:var(--paper);width:100%;height:100%;max-width:none;max-height:none;overflow:auto;border:0;border-radius:0;margin:0;padding:0;overscroll-behavior:contain}
+.question-screen[open]>.card{border:0;border-radius:0;margin:0;box-shadow:none}
+.card:fullscreen>.question-toggle,.card:fullscreen>.answer,.question-screen>.card>.question-toggle,.question-screen>.card>.answer{width:100%;max-width:1120px;margin-inline:auto}
+.card:fullscreen .question-screen-actions,.question-screen .question-screen-actions{position:sticky;top:0;z-index:2;background:var(--paper);padding:10px 0}
+@media print{.question-screen-actions{display:none}}
 </style>
 </head>
 <body>
@@ -267,6 +274,7 @@ const tyReference = "<aside class=\"ty-reference\">\n <a href=\"https://www.curr
 const ennisSources = "<p class=\"sources\">School information: <a href=\"https://ecc.harmonyrowcampus.com/admissions-2/why-choose-ecc/\" target=\"_blank\" rel=\"noopener\">Pathways</a> · <a href=\"https://ecc.harmonyrowcampus.com/student-support-wellbeing/first-year-transition/\" target=\"_blank\" rel=\"noopener\">First-year transition</a> · <a href=\"https://ecc.harmonyrowcampus.com/student-support-wellbeing/\" target=\"_blank\" rel=\"noopener\">Student support</a> · <a href=\"https://www.gov.ie/en/department-of-education/schools/ennis-community-college/\" target=\"_blank\" rel=\"noopener\">School listing</a></p>";
 
 function render() {
+ closeQuestionScreen();
  renderDomains();
  title.textContent = activeDomain;
  const entries = questions.filter(question => question.domain === activeDomain);
@@ -290,6 +298,7 @@ function makeQuestionCard(question) {
    <span class="question-title"></span><span class="question-meta"><span class="status"></span><span class="chevron" aria-hidden="true">⌄</span></span>
   </button>
   <section class="answer" id="${panelId}" hidden>
+   <div class="question-screen-actions"><button type="button" class="fullscreen-toggle" data-action="question-fullscreen">Full screen question</button></div>
    <div class="toolbar" role="group" aria-label="Answer practice">
     <button data-mode="full">Full</button><button data-mode="headings">Headings</button><button data-mode="blank">Blank</button>
     <button data-action="listen">Listen</button><button data-action="listen-headings">Listen to headings</button>
@@ -309,7 +318,9 @@ function makeQuestionCard(question) {
  toggle.addEventListener("click", () => {
   panel.hidden = !panel.hidden;
   toggle.setAttribute("aria-expanded", String(!panel.hidden));
+  if (panel.hidden) closeQuestionScreen(card);
  });
+ card.querySelector('[data-action="question-fullscreen"]').addEventListener("click", event => toggleQuestionScreen(card, event.currentTarget));
  card.querySelector(".question-title").textContent = question.question;
  const status = card.querySelector(".status");
  status.textContent = practiceStatus(question.id);
@@ -452,6 +463,64 @@ function openLinkedQuestion() {
   }
  }
 }
+
+let questionScreen = null;
+
+function clearQuestionScreen(state) {
+ if (questionScreen !== state) return;
+ questionScreen = null;
+ if (state.dialog) {
+  if (state.dialog.open) state.dialog.close();
+  state.marker.replaceWith(state.card);
+  state.dialog.remove();
+ }
+ state.button.textContent = "Full screen question";
+ if (state.card.isConnected) {
+  const panel = state.card.querySelector(".answer");
+  (panel.hidden ? state.card.querySelector(".question-toggle") : state.button).focus({preventScroll:true});
+ }
+}
+
+function closeQuestionScreen(card) {
+ const state = questionScreen;
+ if (!state || (card && state.card !== card)) return;
+ if (document.fullscreenElement === state.card) document.exitFullscreen().catch(() => {});
+ clearQuestionScreen(state);
+}
+
+async function toggleQuestionScreen(card, button) {
+ if (questionScreen?.card === card) { closeQuestionScreen(card); return; }
+ closeQuestionScreen();
+ const state = {card, button, dialog:null};
+ questionScreen = state;
+ button.textContent = "Exit full screen";
+ if (card.requestFullscreen) {
+  try {
+   await card.requestFullscreen();
+   if (questionScreen === state) button.focus({preventScroll:true});
+   return;
+  } catch { /* Use the full-window question view if native full screen is unavailable. */ }
+ }
+ if (questionScreen !== state || !card.isConnected) return;
+ const dialog = document.createElement("dialog");
+ if (typeof dialog.showModal !== "function") { clearQuestionScreen(state); return; }
+ state.dialog = dialog;
+ state.marker = document.createComment("question full screen position");
+ card.before(state.marker);
+ dialog.className = "question-screen";
+ dialog.setAttribute("aria-label", card.querySelector(".question-title").textContent);
+ dialog.append(card);
+ document.body.append(dialog);
+ dialog.addEventListener("close", () => clearQuestionScreen(state), {once:true});
+ dialog.showModal();
+ button.focus({preventScroll:true});
+}
+
+document.addEventListener("fullscreenchange", () => {
+ const state = questionScreen;
+ if (state && !state.dialog && document.fullscreenElement !== state.card) clearQuestionScreen(state);
+});
+
 window.addEventListener("hashchange", openLinkedQuestion);
 openLinkedQuestion();
 const fullscreenToggle = document.getElementById("fullscreen-toggle");
