@@ -24,7 +24,7 @@ main{max-width:1120px;margin:0 auto;padding:24px 20px 70px}
 .answer{border-top:1px solid var(--line);padding:20px 22px 24px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}.toolbar button,.toolbar a{font:inherit;font-size:14px;color:var(--blue);background:#fff;border:1px solid #b9c9d2;border-radius:7px;padding:8px 12px;text-decoration:none;cursor:pointer}.toolbar button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}.toolbar button:hover,.toolbar a:hover{border-color:var(--blue)}.toolbar .spacer{flex:1}
 .answer-text{background:#f7fafb;border:1px solid var(--line);border-radius:10px;padding:20px 22px;font-size:17px;line-height:1.75}.answer-text p{margin:0 0 13px}.answer-text p:last-child{margin-bottom:0}
 .table-wrap{overflow-x:auto;margin:18px 0}table{width:100%;border-collapse:collapse;min-width:590px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--pale);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)}tbody th{width:22%;font-size:15px}tbody td{color:#334d5d}tr:last-child th,tr:last-child td{border-bottom:0}
-.hint{color:var(--muted);margin:12px 0 0}.notice{border:1px dashed #b6c8d2;background:#f8fbfc;border-radius:12px;padding:24px;color:var(--muted)}.notice strong{display:block;color:var(--ink);font-size:18px;margin-bottom:5px}
+.hint{color:var(--muted);margin:12px 0 0}.sources{font-size:13px;color:var(--muted);margin:22px 0 0}.sources a{color:var(--blue)}.notice{border:1px dashed #b6c8d2;background:#f8fbfc;border-radius:12px;padding:24px;color:var(--muted)}.notice strong{display:block;color:var(--ink);font-size:18px;margin-bottom:5px}
 #recording-panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:14px}#recording-panel audio{max-width:100%;height:36px}
 footer{max-width:1120px;margin:0 auto;padding:0 20px 28px;color:var(--muted);font-size:13px}.footer-brand{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--ink);font-weight:700}.footer-brand img{display:block;width:22px;height:22px}footer p{margin:0}
 @media(max-width:640px){header{padding-top:18px}.section-head{align-items:start;flex-direction:column;gap:5px}.question-toggle{align-items:flex-start;padding:17px}.question-title{font-size:18px}.question-meta{gap:5px}.status{font-size:11px;padding:4px 8px}.answer{padding:16px}.answer-text{font-size:16px;padding:16px}.toolbar .spacer{display:none}}
@@ -68,8 +68,11 @@ const cv={
 "I think the combination of teaching experience, industry experience and continuing professional development gives me a strong foundation for helping students understand Maths and appreciate its relevance beyond the classroom."
 ]
 };
-let activeDomain=domains[0], currentMode="full", recorder=null, chunks=[], audioUrl=null, stream=null;
+const school={"id":"ennis-community-college","question":"What do you know about Ennis Community College?","rows":[["School and ethos","An LCETB co-educational, multidenominational DEIS school on the Harmony Row campus with Gaelcholáiste an Chláir."],["Different pathways","Junior Cycle, JCSP, TY, Leaving Certificate, LCVP and LCA offer different routes to achievement."],["First-year transition","Primary-school links, AEN planning, parent information, and tutor and Year Head support."],["Coordinated support","Guidance, AEN, Home School Community Liaison and School Completion Programme."],["My contribution","Clear Maths teaching, high expectations, regular checks for understanding, Learning Support and real industry connections."]],"answer":["I’ve looked at Ennis Community College as an LCETB, co-educational, multidenominational DEIS school sharing the Harmony Row campus with Gaelcholáiste an Chláir. Its range of pathways—from Junior Cycle and JCSP through TY, Leaving Certificate, LCVP and LCA—stands out to me because students have different routes to success.","I was especially interested in its first-year transition support: primary-school links, planning for additional educational needs, parent information, and tutor and Year Head support. Guidance, Home School Community Liaison and the School Completion Programme are part of its wider support too. That gives me a picture of a school that takes both learning and belonging seriously.","In Maths, I’d bring clear explanations, high expectations and regular checks for understanding. I’d work with colleagues and the support team when a student needs a different approach. I’ve taught Junior Cycle, TY, Leaving Cert and LCA, and I bring Learning Support and industry experience too. I’d like to help students build confidence in Maths and see where it can take them."]};
+let activeDomain=domains[0], currentMode="full", activeRecorder=null, activeButton=null;
+const recordingUrls=new Map();
 const savedStatus=()=>{try{return localStorage.getItem("interview-status-"+cv.id)||"Answer ready"}catch{return"Answer ready"}};
+const schoolStatus=()=>{try{return localStorage.getItem("interview-status-"+school.id)||"Answer ready"}catch{return"Answer ready"}};
 const domainNav=document.querySelector("#domains"), title=document.querySelector("#domain-title"), count=document.querySelector("#domain-count"), area=document.querySelector("#question-area");
 function renderDomains(){
  domainNav.innerHTML="";
@@ -80,21 +83,31 @@ function render(){
  const hasQuestion=activeDomain===cv.domain;
  count.textContent=hasQuestion?"2 questions":"0 questions";
  if(!hasQuestion){area.innerHTML='<div class="notice"><strong>No questions added here yet.</strong>We’ll add this domain one question at a time, when you’re ready to work on it.</div>';return}
- area.innerHTML='<article class="card"><button class="question-toggle" id="q-toggle" aria-expanded="false" aria-controls="answer-panel"><span class="question-title"></span><span class="question-meta"><span class="status" id="status-chip"></span><span class="chevron" aria-hidden="true">⌄</span></span></button><section class="answer" id="answer-panel" hidden><div class="toolbar" role="group" aria-label="Recall mode"><button data-mode="full" aria-pressed="true">Full</button><button data-mode="headings" aria-pressed="false">Headings</button><button data-mode="blank" aria-pressed="false">Blank</button><button id="listen">Listen</button><span class="spacer"></span><button id="record">Record</button><button id="mark-practised">Mark practised</button><a href="'+writingDoc+'" target="_blank" rel="noopener">Open writing Doc</a></div><div class="answer-text" id="answer-text"></div><div class="table-wrap"><table><thead><tr><th>Phase</th><th>What to recall</th></tr></thead><tbody id="phase-rows"></tbody></table></div><p class="hint" id="hint" aria-live="polite"></p><div id="recording-panel"></div></section></article><article class="card"><button class="question-toggle" id="school-toggle" aria-expanded="false" aria-controls="school-panel"><span class="question-title">What do you know about Ennis Community College?</span><span class="question-meta"><span class="status empty">Answer to build</span><span class="chevron" aria-hidden="true">⌄</span></span></button><section class="answer" id="school-panel" hidden><div class="notice"><strong>Answer to build</strong>We’ll develop this answer together, one question at a time.</div><p><a href="'+writingDoc+'" target="_blank" rel="noopener">Open writing Doc</a></p></section></article>';
+ area.innerHTML='<article class="card"><button class="question-toggle" id="q-toggle" aria-expanded="false" aria-controls="answer-panel"><span class="question-title"></span><span class="question-meta"><span class="status" id="status-chip"></span><span class="chevron" aria-hidden="true">⌄</span></span></button><section class="answer" id="answer-panel" hidden><div class="toolbar" role="group" aria-label="Recall mode"><button data-mode="full" aria-pressed="true">Full</button><button data-mode="headings" aria-pressed="false">Headings</button><button data-mode="blank" aria-pressed="false">Blank</button><button id="listen">Listen</button><span class="spacer"></span><button id="record">Record</button><button id="mark-practised">Mark practised</button><a href="'+writingDoc+'" target="_blank" rel="noopener">Open writing Doc</a></div><div class="answer-text" id="answer-text"></div><div class="table-wrap"><table><thead><tr><th>Phase</th><th>What to recall</th></tr></thead><tbody id="phase-rows"></tbody></table></div><p class="hint" id="hint" aria-live="polite"></p><div id="recording-panel"></div></section></article><article class="card"><button class="question-toggle" id="school-toggle" aria-expanded="false" aria-controls="school-panel"><span class="question-title" id="school-title"></span><span class="question-meta"><span class="status" id="school-status"></span><span class="chevron" aria-hidden="true">⌄</span></span></button><section class="answer" id="school-panel" hidden><div class="toolbar" role="group" aria-label="Ennis answer recall mode"><button data-school-mode="full" aria-pressed="true">Full</button><button data-school-mode="headings" aria-pressed="false">Headings</button><button data-school-mode="blank" aria-pressed="false">Blank</button><button id="school-listen">Listen</button><span class="spacer"></span><button id="school-record">Record</button><button id="school-mark-practised">Mark practised</button><a href="'+writingDoc+'" target="_blank" rel="noopener">Open writing Doc</a></div><div class="answer-text" id="school-answer-text"></div><div class="table-wrap"><table><thead><tr><th>Phase</th><th>What to recall</th></tr></thead><tbody id="school-phase-rows"></tbody></table></div><p class="hint" id="school-hint" aria-live="polite"></p><div id="school-recording-panel"></div><p class="sources">School information: <a href="https://ecc.harmonyrowcampus.com/admissions-2/why-choose-ecc/" target="_blank" rel="noopener">Pathways</a> · <a href="https://ecc.harmonyrowcampus.com/student-support-wellbeing/first-year-transition/" target="_blank" rel="noopener">First-year transition</a> · <a href="https://ecc.harmonyrowcampus.com/student-support-wellbeing/" target="_blank" rel="noopener">Student support</a> · <a href="https://www.gov.ie/en/department-of-education/schools/ennis-community-college/" target="_blank" rel="noopener">School listing</a></p></section></article>';
  document.querySelector(".question-title").textContent=cv.question;
  const toggle=document.querySelector("#q-toggle"), panel=document.querySelector("#answer-panel");
  toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!open));panel.hidden=open});
  const schoolToggle=document.querySelector("#school-toggle"),schoolPanel=document.querySelector("#school-panel");
  schoolToggle.addEventListener("click",()=>{const open=schoolToggle.getAttribute("aria-expanded")==="true";schoolToggle.setAttribute("aria-expanded",String(!open));schoolPanel.hidden=open});
+ document.querySelector("#school-title").textContent=school.question;
+ document.querySelector("#school-status").textContent=schoolStatus();
+ document.querySelector("#school-answer-text").innerHTML=school.answer.map(x=>"<p>"+escapeHtml(x)+"</p>").join("");
+ document.querySelector("#school-phase-rows").innerHTML=school.rows.map(r=>"<tr><th>"+escapeHtml(r[0])+"</th><td>"+escapeHtml(r[1])+"</td></tr>").join("");
+ document.querySelectorAll("[data-school-mode]").forEach(b=>b.addEventListener("click",()=>setSchoolMode(b.dataset.schoolMode)));
+ document.querySelector("#school-listen").addEventListener("click",()=>listenAnswer(school.answer));
+ document.querySelector("#school-record").addEventListener("click",()=>recordToggle("school-record","school-recording-panel",school.id));
+ document.querySelector("#school-mark-practised").addEventListener("click",()=>{try{localStorage.setItem("interview-status-"+school.id,"Practised")}catch{}document.querySelector("#school-status").textContent=schoolStatus();document.querySelector("#school-mark-practised").textContent="Practised ✓"});
+ document.querySelector("#school-mark-practised").textContent=schoolStatus()==="Practised"?"Practised ✓":"Mark practised";
  document.querySelector("#status-chip").textContent=savedStatus();
  document.querySelector("#answer-text").innerHTML=cv.answer.map(x=>"<p>"+escapeHtml(x)+"</p>").join("");
  document.querySelector("#phase-rows").innerHTML=cv.rows.map(r=>"<tr><th>"+escapeHtml(r[0])+"</th><td>"+escapeHtml(r[1])+"</td></tr>").join("");
  document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
  document.querySelector("#listen").addEventListener("click",listen);
- document.querySelector("#record").addEventListener("click",recordToggle);
+ document.querySelector("#record").addEventListener("click",()=>recordToggle("record","recording-panel",cv.id));
  document.querySelector("#mark-practised").addEventListener("click",()=>{try{localStorage.setItem("interview-status-"+cv.id,"Practised")}catch{}document.querySelector("#status-chip").textContent=savedStatus();document.querySelector("#mark-practised").textContent="Practised ✓"});
  document.querySelector("#mark-practised").textContent=savedStatus()==="Practised"?"Practised ✓":"Mark practised";
  setMode("full");
+ setSchoolMode("full");
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function setMode(mode){
@@ -106,20 +119,45 @@ function setMode(mode){
  hint.textContent=mode==="full"?"Read the answer, then rebuild it from the five phases.":mode==="headings"?"Speak from the phase headings without looking at the answer.":"Recall the five phases and reconstruct the answer aloud.";
  if("speechSynthesis"in window)window.speechSynthesis.cancel();
 }
-function listen(){
- if(!("speechSynthesis"in window)){alert("Read-aloud is not available in this browser.");return}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(cv.answer.join(" "));u.lang="en-IE";u.rate=.88;speechSynthesis.speak(u)
+function setSchoolMode(mode){
+ document.querySelectorAll("[data-school-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.schoolMode===mode)));
+ const ans=document.querySelector("#school-answer-text"),rows=[...document.querySelectorAll("#school-phase-rows tr")],hint=document.querySelector("#school-hint");
+ ans.hidden=mode!=="full";
+ rows.forEach(tr=>{tr.querySelector("td").hidden=mode!=="full";tr.querySelector("th").hidden=mode==="blank"});
+ hint.textContent=mode==="full"?"Read the answer, then try it from the five phase headings.":mode==="headings"?"Say your answer from the headings only.":"Say what you know about the school, then explain what you would contribute.";
+ if("speechSynthesis"in window)window.speechSynthesis.cancel();
 }
-async function recordToggle(){
- const b=document.querySelector("#record");
- if(recorder&&recorder.state==="recording"){recorder.stop();b.textContent="Record";return}
- if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){document.querySelector("#recording-panel").textContent="Recording is not supported in this browser.";return}
+function listenAnswer(paragraphs){
+ if(!("speechSynthesis"in window)){alert("Read-aloud is not available in this browser.");return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(paragraphs.join(" "));u.lang="en-IE";u.rate=.88;speechSynthesis.speak(u)
+}
+function listen(){listenAnswer(cv.answer)}
+async function recordToggle(buttonId,panelId,questionId){
+ const button=document.getElementById(buttonId),panel=document.getElementById(panelId);
+ if(activeRecorder&&activeRecorder.state==="recording"){
+  const same=activeButton===button;activeRecorder.stop();
+  if(activeButton)activeButton.textContent="Record";
+  if(!same)panel.textContent="Stopped the other recording. Press Record again here.";
+  return;
+ }
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){panel.textContent="Recording is not supported in this browser.";return}
  try{
-  stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];
-  recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(blob);stream?.getTracks().forEach(t=>t.stop());stream=null;const panel=document.querySelector("#recording-panel");panel.innerHTML="";const label=document.createElement("span");label.textContent="Your recording (this session)";const audio=document.createElement("audio");audio.controls=true;audio.src=audioUrl;panel.append(label,audio)};
-  recorder.start();b.textContent="Stop recording";document.querySelector("#recording-panel").textContent="Recording… speak your answer, then press Stop recording."
- }catch(e){document.querySelector("#recording-panel").textContent="Microphone access was not granted."}
+  const localStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const captured=[];
+  const mediaRecorder=new MediaRecorder(localStream);
+  activeRecorder=mediaRecorder;activeButton=button;
+  mediaRecorder.ondataavailable=e=>{if(e.data.size)captured.push(e.data)};
+  mediaRecorder.onstop=()=>{
+   const blob=new Blob(captured,{type:mediaRecorder.mimeType||"audio/webm"});
+   const oldUrl=recordingUrls.get(questionId);if(oldUrl)URL.revokeObjectURL(oldUrl);
+   const url=URL.createObjectURL(blob);recordingUrls.set(questionId,url);
+   localStream.getTracks().forEach(t=>t.stop());
+   panel.innerHTML="";const label=document.createElement("span");label.textContent="Your recording (this session)";
+   const audio=document.createElement("audio");audio.controls=true;audio.src=url;panel.append(label,audio);
+   if(activeRecorder===mediaRecorder){activeRecorder=null;activeButton=null}
+  };
+  mediaRecorder.start();button.textContent="Stop recording";panel.textContent="Recording… speak your answer, then press Stop recording.";
+ }catch(e){panel.textContent="Microphone access was not granted."}
 }
 render();
 </script>
