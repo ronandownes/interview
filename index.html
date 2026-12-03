@@ -96,6 +96,14 @@ main{padding-top:10px}
 .practice-bank .bank-body p{margin:4px 0 8px;color:var(--muted);font-size:14px}
 .practice-bank ol,.practice-bank ul{padding-left:2.1em;margin:4px 0}
 .practice-bank li{padding:4px 0}
+
+.audio-row{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.audio-dock{position:fixed;z-index:5;right:14px;bottom:14px;max-width:calc(100vw - 28px);display:flex;flex-wrap:wrap;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:8px 10px;box-shadow:var(--shadow);font-size:14px}
+.audio-dock button{font:inherit;background:#fff;border:1px solid #b9c9d2;border-radius:6px;color:var(--blue);padding:5px 9px;cursor:pointer}
+.audio-dock [data-action="stop-listening"]{color:#8f1b28}
+#audio-caption{max-width:min(65ch,100%);overflow-wrap:anywhere}
+body.audio-dock-open footer{padding-bottom:105px}
+@media print{.audio-dock{display:none!important}}
 </style>
 </head>
 <body>
@@ -112,6 +120,7 @@ main{padding-top:10px}
   <div id="question-area"></div>
 </main>
 <footer><div class="footer-brand"><img src="./well-connected-mark.svg" width="22" height="22" alt="" aria-hidden="true"><span>Well Connected · Ronan Downes</span></div><p>Progress is saved in this browser on this device. Your recordings are stored in this browser on this device. They are not uploaded. Use the Google Doc to write and revise answers.</p></footer>
+<div class="audio-dock" id="audio-dock" role="group" aria-label="Audio player" hidden><span id="audio-caption" aria-live="polite"></span><button type="button" data-action="pause-listening">Pause</button><button type="button" data-action="continue-listening">Continue</button><button type="button" data-action="stop-listening">Stop</button></div>
 <script>
 const writingDoc="https://docs.google.com/document/d/1Mc8Ghf3A2MYD-5L7BO3EPedJHp9jNuyu9rN2tYEqkLQ/edit";
 const domains=[
@@ -314,7 +323,9 @@ for (const question of questions) {
 }
 let activeDomain=domains[0], activeRecorder=null, activeRecordingQuestion=null, requestingMicrophone=false;
 const recordings=new Map();
-let activePlayback=null, recordingDatabase=null;
+let activePlayback=null, recordingDatabase=null, resumingTake=false;
+const audioStorageKey="interview-paused-audio-v1";
+let pausedAudio=readPausedAudio();
 function openRecordingDatabase() {
  if (!recordingDatabase) recordingDatabase = new Promise((resolve, reject) => {
   if (!("indexedDB" in window)) { reject(new Error("Local audio storage unavailable")); return; }
@@ -389,7 +400,7 @@ function addPracticeBanks(entries) {
 }
 
 function render() {
- stopListening();
+ pauseListening();
  closeQuestionScreen();
  renderDomains();
  title.textContent = activeDomain;
@@ -402,6 +413,7 @@ function render() {
  }
  for (const question of entries) area.appendChild(makeQuestionCard(question));
  addPracticeBanks(entries);
+ syncAudioControls();
 }
 function makeQuestionCard(question) {
  const card = document.createElement("article");
@@ -417,8 +429,7 @@ function makeQuestionCard(question) {
   <section class="answer" id="${panelId}" hidden>
    <div class="toolbar" role="group" aria-label="Answer practice">
     <button data-mode="full">Full</button><button data-mode="headings">Headings</button><button data-mode="blank">Blank</button>
-    <button data-action="listen">Listen</button><button data-action="listen-headings">Listen to headings</button>
-    <button type="button" data-action="stop-listening" hidden>Stop listening</button>
+    <span class="audio-row" data-audio-kind="speech"><button type="button" data-action="listen">Listen</button><button type="button" data-action="listen-headings">Listen to headings</button><button type="button" data-action="pause-listening" hidden>Pause</button><button type="button" data-action="continue-listening" hidden>Continue</button><button type="button" data-action="stop-listening" hidden>Stop</button></span>
     <span class="spacer"></span>
     <button type="button" class="record-toggle" id="${recordId}" data-action="record" aria-label="Record" title="Record"></button>
     <button type="button" data-action="practised">Mark practised</button>
@@ -438,7 +449,7 @@ function makeQuestionCard(question) {
  toggle.addEventListener("click", () => {
   panel.hidden = !panel.hidden;
   toggle.setAttribute("aria-expanded", String(!panel.hidden));
-  if (panel.hidden) { if (activePlayback?.questionId === question.id) stopListening(); closeQuestionScreen(card); }
+  if (panel.hidden) { if (activePlayback?.questionId === question.id) pauseListening(); closeQuestionScreen(card); }
  });
  card.querySelector('[data-action="question-fullscreen"]').addEventListener("click", event => toggleQuestionScreen(card, event.currentTarget));
  card.querySelector(".question-title").textContent = question.question;
@@ -483,10 +494,9 @@ function makeQuestionCard(question) {
  for (const button of card.querySelectorAll("[data-mode]")) {
   button.addEventListener("click", () => displayRecallMode(panel, button.dataset.mode));
  }
- const stopSpeech=card.querySelector('[data-action="stop-listening"]');
- card.querySelector('[data-action="listen"]').addEventListener("click", () => listenAnswer(question.answer, question.id, stopSpeech));
- card.querySelector('[data-action="listen-headings"]').addEventListener("click", () => listenToHeadings(question, stopSpeech));
- stopSpeech.addEventListener("click", () => stopListening(true));
+ card.querySelector('[data-action="listen"]').addEventListener("click", event => listenAnswer(question, "answer", event.currentTarget));
+ card.querySelector('[data-action="listen-headings"]').addEventListener("click", event => listenAnswer(question, "headings", event.currentTarget));
+ bindAudioControls(card.querySelector('[data-audio-kind="speech"]'));
  const record=card.querySelector('[data-action="record"]');
  setRecordButton(record,activeRecordingQuestion===question.id && activeRecorder?.state==="recording");
  record.addEventListener("click", () => recordToggle(recordId, audioId, question.id));
@@ -543,41 +553,137 @@ function displayRecallMode(panel, mode) {
   blank: "Say the answer aloud from memory."
  };
  panel.querySelector(".hint").textContent = hints[mode];
- if (activePlayback?.kind==="speech" && activePlayback.questionId===panel.closest(".card")?.id) stopListening();
+ if (activePlayback?.kind==="speech" && activePlayback.questionId===panel.closest(".card")?.id) pauseListening();
 }
-function finishListening(state, restoreFocus=false) {
- if(activePlayback!==state) return;
- activePlayback=null;
- state.stopButton.hidden=true;
- if(state.kind==="take")state.playButton.disabled=false;
- if (restoreFocus && state.playButton?.isConnected) state.playButton.focus({preventScroll:true});
+function readPausedAudio() {
+ try { const p=JSON.parse(localStorage.getItem(audioStorageKey)||"null");
+  if(p && typeof p.questionId==="string" && Number.isFinite(p.position) && p.position>=0 &&
+    (p.kind==="take" ? typeof p.takeId==="string" : p.kind==="speech" && ["headings","answer"].includes(p.mode))) return p;
+ } catch {}
+ return null;
 }
-function stopListening(restoreFocus=false) {
+function savePausedAudio(point) {
+ pausedAudio=point;
+ try { if(point) localStorage.setItem(audioStorageKey,JSON.stringify(point)); else localStorage.removeItem(audioStorageKey); } catch {}
+}
+function syncAudioControls() {
+ const dock=document.getElementById("audio-dock");
+ const p=activePlayback||pausedAudio;
+ if(dock){
+  dock.hidden=!p;
+  document.body.classList.toggle("audio-dock-open",!!p);
+  const title=p && (questions.find(q=>q.id===p.questionId)?.question||"Practice audio");
+  const mode=p?.kind==="take"?"Recording":p?.mode==="headings"?"Headings":"Answer";
+  dock.querySelector("#audio-caption").textContent=p?(activePlayback?"Playing":"Paused")+" · "+mode+" · "+title:"";
+ }
+ for(const group of document.querySelectorAll('#audio-dock,[data-audio-kind]')){
+  const id=group.closest(".card")?.id;
+  const matches=x=>!!x&&(group===dock||(x.kind===group.dataset.audioKind&&x.questionId===id&&(x.kind!=="take"||x.takeId===group.dataset.takeId)));
+  const playing=matches(activePlayback), paused=matches(pausedAudio)&&!activePlayback;
+  group.querySelector('[data-action="pause-listening"]').hidden=!playing;
+  group.querySelector('[data-action="continue-listening"]').hidden=!paused;
+  group.querySelector('[data-action="stop-listening"]').hidden=!(playing||paused);
+ }
+}
+function bindAudioControls(group){
+ group.querySelector('[data-action="pause-listening"]').addEventListener("click",()=>pauseListening(true,group));
+ group.querySelector('[data-action="continue-listening"]').addEventListener("click",()=>continueListening(group));
+ group.querySelector('[data-action="stop-listening"]').addEventListener("click",()=>stopListening(true));
+}
+function playbackPoint(state) {
+ return {kind:state.kind,questionId:state.questionId,mode:state.mode,takeId:state.takeId,
+ position:state.kind==="take"?(state.audio.currentTime||0):state.offset};
+}
+function pauseListening(moveFocus=false,group=null){
+ if(!activePlayback)return;
  const state=activePlayback;
- if(!state) return;
- finishListening(state, restoreFocus);
+ savePausedAudio(playbackPoint(state));
+ activePlayback=null;
  state.halt();
+ syncAudioControls();
+ if(moveFocus)group?.querySelector('[data-action="continue-listening"]')?.focus({preventScroll:true});
 }
-function startListening(state) {
+function finishListening(state) {
+ if(activePlayback!==state)return;
+ activePlayback=null;
+ savePausedAudio(null);
+ syncAudioControls();
+}
+function stopListening(restoreFocus=false){
+ const state=activePlayback;
+ const anchor=state?.playButton;
+ activePlayback=null;
+ savePausedAudio(null);
+ if(state)state.halt();
+ syncAudioControls();
+ if(restoreFocus&&anchor?.isConnected)anchor.focus({preventScroll:true});
+}
+function startListening(state){
  stopListening();
  activePlayback=state;
- state.stopButton.hidden=false;
- if(state.kind==="take")state.playButton.disabled=true;
+ syncAudioControls();
 }
-function listenToHeadings(question, stopButton) {
- const headings=question.rows.map(([heading])=>heading+".");
- listenAnswer(headings,question.id,stopButton);
+function audioFeedback(message){
+ const caption=document.getElementById("audio-caption");
+ if(caption){caption.textContent=message;}
 }
-function listenAnswer(paragraphs,questionId,stopButton) {
- if(!("speechSynthesis" in window)){alert("Read-aloud is not available in this browser.");return}
- const playButton=document.activeElement;
- const speech=new SpeechSynthesisUtterance(paragraphs.join(" "));
- speech.lang="en-IE";
- speech.rate=.88;
- const state={kind:"speech",questionId,stopButton,playButton,halt:()=>speechSynthesis.cancel()};
- speech.onend=speech.onerror=()=>finishListening(state);
+async function continueListening(group){
+ const p=pausedAudio;
+ if(!p||resumingTake)return;
+ const question=questions.find(q=>q.id===p.questionId);
+ if(!question){stopListening();return;}
+ if(p.kind==="speech") listenAnswer(question,p.mode,null,p.position);
+ else {
+  resumingTake=true;
+  try {
+   let take=recordings.get(p.questionId)?.find(t=>t.id===p.takeId);
+   if(!take){await loadStoredTakes().catch(()=>{});take=recordings.get(p.questionId)?.find(t=>t.id===p.takeId);}
+   if(pausedAudio!==p)return;
+   if(!take){audioFeedback("This recording is no longer available on this browser.");return;}
+   playTake(take,p.questionId,null,p.position);
+  } finally {resumingTake=false;}
+ }
+ group?.querySelector('[data-action="pause-listening"]:not([hidden])')?.focus({preventScroll:true});
+}
+function listenAnswer(question,mode,playButton,position=0) {
+ if(!("speechSynthesis" in window)){alert("Read-aloud is not available in this browser.");return;}
+ if(playButton&&pausedAudio?.kind==="speech"&&pausedAudio.questionId===question.id&&pausedAudio.mode===mode){continueListening(playButton.closest(".audio-row"));return;}
+ const text=(mode==="headings"?question.rows.map(([heading])=>heading+"."):question.answer).join(" ");
+ if(position>=text.length)position=0;
+ const state={kind:"speech",questionId:question.id,mode,offset:position,playButton,halt:()=>speechSynthesis.cancel()};
+ function speakChunk(from){
+  if(activePlayback!==state)return;
+  if(from>=text.length){finishListening(state);return;}
+  while(from<text.length&&/\s/.test(text[from]))from++;
+  if(from>=text.length){finishListening(state);return;}
+  let end=Math.min(text.length,from+180);
+  if(end<text.length){const slice=text.slice(from,end); const word=slice.lastIndexOf(" "); if(word>35)end=from+word;}
+  state.offset=from;
+  const speech=new SpeechSynthesisUtterance(text.slice(from,end));
+  speech.lang="en-IE";speech.rate=.88;state.speech=speech;
+  speech.onboundary=e=>{if(activePlayback===state&&state.speech===speech&&Number.isFinite(e.charIndex))state.offset=from+e.charIndex;};
+  speech.onend=()=>{if(activePlayback===state&&state.speech===speech)speakChunk(end);};
+  speech.onerror=()=>{if(activePlayback===state&&state.speech===speech)finishListening(state);};
+  speechSynthesis.speak(speech);
+ }
  startListening(state);
- speechSynthesis.speak(speech);
+ speakChunk(position);
+}
+function playTake(take,questionId,playButton,position=0){
+ if(playButton&&pausedAudio?.kind==="take"&&pausedAudio.takeId===take.id){continueListening(playButton.closest(".recording-take"));return;}
+ take.url??=URL.createObjectURL(take.blob);
+ const audio=new Audio(take.url);
+ const state={kind:"take",questionId,takeId:take.id,audio,playButton,halt:()=>audio.pause()};
+ if(position>0)audio.addEventListener("loadedmetadata",()=>{if(activePlayback===state)audio.currentTime=Math.min(position,Math.max(0,audio.duration-.05));},{once:true});
+ audio.addEventListener("ended",()=>finishListening(state));
+ const fail=()=>{
+  if(activePlayback!==state)return;
+  finishListening(state);
+  recordingStatus(questionId,"This take could not be played.");
+ };
+ audio.addEventListener("error",fail);
+ startListening(state);
+ audio.play().catch(fail);
 }
 function setRecordButton(button, recording) {
  if (!button) return;
@@ -591,61 +697,23 @@ function recordingStatus(questionId, message) {
  if(status) status.textContent=message;
 }
 function showTakes(container,questionId) {
- if(!container) return;
- const takes=recordings.get(questionId)||[];
- for(const take of takes) {
-  const number=takes.indexOf(take)+1;
-  const existing=container.querySelector('[data-take-id="'+take.id+'"]');
-  if(existing){
-   existing.querySelector("span").textContent="Take "+number;
-   existing.querySelector("button").setAttribute("aria-label","Play take "+number);
-   existing.querySelector(".stop-playback").setAttribute("aria-label","Stop listening to take "+number);
-   if(container.children[number-1]!==existing) container.insertBefore(existing,container.children[number-1]||null);
-   continue;
+ if(!container)return;
+ for(const [index,take] of (recordings.get(questionId)||[]).entries()){
+  const number=index+1;
+  let row=container.querySelector('[data-take-id="'+take.id+'"]');
+  if(!row){
+   row=document.createElement("div");
+   row.className="recording-take";
+   row.dataset.takeId=take.id;row.dataset.audioKind="take";
+   row.innerHTML='<span></span><button type="button" data-action="play-take">Play</button><button type="button" data-action="pause-listening" hidden>Pause</button><button type="button" data-action="continue-listening" hidden>Continue</button><button type="button" data-action="stop-listening" hidden>Stop</button>';
+   row.querySelector('[data-action="play-take"]').addEventListener("click",event=>playTake(take,questionId,event.currentTarget));
+   bindAudioControls(row);
   }
-  take.url??=URL.createObjectURL(take.blob);
-  const row=document.createElement("div");
-  row.className="recording-take";
-  row.dataset.takeId=take.id;
-  const label=document.createElement("span");
-  label.textContent="Take "+number;
-  const play=document.createElement("button");
-  play.type="button";
-  play.textContent="Play";
-  play.setAttribute("aria-label","Play take "+number);
-  const stop=document.createElement("button");
-  stop.type="button";
-  stop.className="stop-playback";
-  stop.textContent="Stop listening";
-  stop.setAttribute("aria-label","Stop listening to take "+number);
-  stop.hidden=true;
-  const audio=document.createElement("audio");
-  audio.preload="none";
-  audio.src=take.url;
-  const state={kind:"take",questionId,stopButton:stop,playButton:play,halt:()=>{
-   audio.pause();
-   if(audio.readyState) audio.currentTime=0;
-  }};
-  play.addEventListener("click", () => {
-   startListening(state);
-   if(audio.readyState) audio.currentTime=0;
-   audio.play().catch(error=>{
-    if(activePlayback===state && error.name!=="AbortError"){
-     finishListening(state);
-     recordingStatus(questionId,"This take could not be played.");
-    }
-   });
-  });
-  stop.addEventListener("click",()=>stopListening(true));
-  audio.addEventListener("ended",()=>finishListening(state));
-  audio.addEventListener("error",()=>{
-   if(activePlayback!==state) return;
-   finishListening(state);
-   recordingStatus(questionId,"This take could not be played.");
-  });
-  row.append(label,play,stop,audio);
-  container.insertBefore(row,container.children[number-1]||null);
+  row.querySelector("span").textContent="Take "+number;
+  row.querySelector('[data-action="play-take"]').setAttribute("aria-label","Play take "+number);
+  if(container.children[index]!==row)container.insertBefore(row,container.children[index]||null);
  }
+ syncAudioControls();
 }
 async function recordToggle(buttonId,panelId,questionId) {
  const button=document.getElementById(buttonId);
@@ -661,7 +729,7 @@ async function recordToggle(buttonId,panelId,questionId) {
   recordingStatus(questionId,"Recording is not supported in this browser.");
   return;
  }
- stopListening();
+ pauseListening();
  requestingMicrophone=true;
  let localStream;
  try {
@@ -774,6 +842,8 @@ document.addEventListener("fullscreenchange", () => {
  if (state && !state.dialog && document.fullscreenElement !== state.card) clearQuestionScreen(state);
 });
 
+bindAudioControls(document.getElementById("audio-dock"));
+window.addEventListener("pagehide",()=>{if(activePlayback)savePausedAudio(playbackPoint(activePlayback));});
 window.addEventListener("hashchange", openLinkedQuestion);
 openLinkedQuestion();
 loadStoredTakes().catch(() => {});
