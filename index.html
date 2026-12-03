@@ -55,12 +55,16 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 .follow-up-practice summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
 .follow-up-practice details p { margin: 0; padding: 0 12px 10px 26px; }
 
-.question-screen-actions{display:flex;justify-content:flex-end;margin-bottom:12px}
 .card:fullscreen,.question-screen[open]{background:var(--paper);width:100%;height:100%;max-width:none;max-height:none;overflow:auto;border:0;border-radius:0;margin:0;padding:0;overscroll-behavior:contain}
-.question-screen[open]>.card{border:0;border-radius:0;margin:0;box-shadow:none}
+.question-screen[open]>.card{border:0;border-radius:0;margin:0;box-shadow:none;overflow:visible}
 .card:fullscreen>.question-toggle,.card:fullscreen>.answer,.question-screen>.card>.question-toggle,.question-screen>.card>.answer{width:100%;max-width:1120px;margin-inline:auto}
-.card:fullscreen .question-screen-actions,.question-screen .question-screen-actions{position:sticky;top:0;z-index:2;background:var(--paper);padding:10px 0}
-@media print{.question-screen-actions{display:none}}
+.card:fullscreen .toolbar,.question-screen .toolbar{position:sticky;top:0;z-index:2;background:var(--paper);padding:10px 0}
+
+.toolbar .record-toggle{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0}
+.record-toggle::before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:#c51d2d}
+.record-toggle[data-recording="true"]::before{border-radius:2px}
+.toolbar [data-action="practised"][data-practised="true"]{background:var(--green);border-color:#739985;color:#315b40}
+
 </style>
 </head>
 <body>
@@ -295,15 +299,17 @@ function makeQuestionCard(question) {
  const audioId = question.id + "-recording";
  card.innerHTML = `
   <button type="button" class="question-toggle" aria-expanded="false" aria-controls="${panelId}">
-   <span class="question-title"></span><span class="question-meta"><span class="status"></span><span class="chevron" aria-hidden="true">⌄</span></span>
+   <span class="question-title"></span><span class="chevron" aria-hidden="true">⌄</span>
   </button>
   <section class="answer" id="${panelId}" hidden>
-   <div class="question-screen-actions"><button type="button" class="fullscreen-toggle" data-action="question-fullscreen">Full screen question</button></div>
    <div class="toolbar" role="group" aria-label="Answer practice">
     <button data-mode="full">Full</button><button data-mode="headings">Headings</button><button data-mode="blank">Blank</button>
     <button data-action="listen">Listen</button><button data-action="listen-headings">Listen to headings</button>
-    <span class="spacer"></span><button id="${recordId}" data-action="record">Record</button><button data-action="practised">Mark practised</button>
-    <a href="${docLink(docHeadings[question.id].heading)}" target="_blank" rel="noopener">Open in Google Docs</a>
+    <span class="spacer"></span>
+    <button type="button" class="record-toggle" id="${recordId}" data-action="record" aria-label="Record" title="Record"></button>
+    <button type="button" data-action="practised">Mark practised</button>
+    <button type="button" class="fullscreen-toggle" data-action="question-fullscreen">Full screen question</button>
+    <a href="${docLink(docHeadings[question.id].heading)}" target="_blank" rel="noopener">Google Doc</a>
    </div>
    ${question === tyMaths ? tyReference : ""}
    ${question.followUps ? '<p class="question-guide"><strong>Umbrella question</strong><br>' + escapeHtml(question.guide) + '</p>' : ""}
@@ -322,14 +328,21 @@ function makeQuestionCard(question) {
  });
  card.querySelector('[data-action="question-fullscreen"]').addEventListener("click", event => toggleQuestionScreen(card, event.currentTarget));
  card.querySelector(".question-title").textContent = question.question;
- const status = card.querySelector(".status");
- status.textContent = practiceStatus(question.id);
  const mark = card.querySelector('[data-action="practised"]');
- if (status.textContent === "Practised") mark.textContent = "Practised ✓";
+ let practised = practiceStatus(question.id) === "Practised";
+ function updatePracticeButton() {
+  mark.textContent = practised ? "Unmark practised" : "Mark practised";
+  mark.dataset.practised = String(practised);
+ }
+ updatePracticeButton();
  mark.addEventListener("click", () => {
-  try { localStorage.setItem("interview-status-" + question.id, "Practised"); } catch {}
-  status.textContent = "Practised";
-  mark.textContent = "Practised ✓";
+  practised = !practised;
+  try {
+   const key = "interview-status-" + question.id;
+   if (practised) localStorage.setItem(key, "Practised");
+   else localStorage.removeItem(key);
+  } catch {}
+  updatePracticeButton();
  });
  card.querySelector(".answer-text").innerHTML = question.answer.map(text => "<p>" + escapeHtml(text) + "</p>").join("");
  card.querySelector("tbody").innerHTML = question.rows.map(([heading, cue]) =>
@@ -419,11 +432,18 @@ function listenAnswer(paragraphs){
  if(!("speechSynthesis"in window)){alert("Read-aloud is not available in this browser.");return}
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(paragraphs.join(" "));u.lang="en-IE";u.rate=.88;speechSynthesis.speak(u)
 }
+function setRecordButton(button, recording) {
+ if (!button) return;
+ const label = recording ? "Stop recording" : "Record";
+ button.dataset.recording = String(recording);
+ button.setAttribute("aria-label", label);
+ button.title = label;
+}
 async function recordToggle(buttonId,panelId,questionId){
  const button=document.getElementById(buttonId),panel=document.getElementById(panelId);
  if(activeRecorder&&activeRecorder.state==="recording"){
   const same=activeButton===button;activeRecorder.stop();
-  if(activeButton)activeButton.textContent="Record";
+  setRecordButton(activeButton, false);
   if(!same)panel.textContent="Stopped the other recording. Press Record again here.";
   return;
  }
@@ -441,9 +461,10 @@ async function recordToggle(buttonId,panelId,questionId){
    localStream.getTracks().forEach(t=>t.stop());
    panel.innerHTML="";const label=document.createElement("span");label.textContent="Your recording (this session)";
    const audio=document.createElement("audio");audio.controls=true;audio.src=url;panel.append(label,audio);
+   setRecordButton(button, false);
    if(activeRecorder===mediaRecorder){activeRecorder=null;activeButton=null}
   };
-  mediaRecorder.start();button.textContent="Stop recording";panel.textContent="Recording… speak your answer, then press Stop recording.";
+  mediaRecorder.start();setRecordButton(button, true);panel.textContent="Recording… speak your answer, then press Stop recording.";
  }catch(e){panel.textContent="Microphone access was not granted."}
 }
 function openLinkedQuestion() {
