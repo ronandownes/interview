@@ -104,11 +104,26 @@ main{padding-top:10px}
 #audio-caption{max-width:min(65ch,100%);overflow-wrap:anywhere}
 body.audio-dock-open footer{padding-bottom:105px}
 @media print{.audio-dock{display:none!important}}
+
+.card+.card{margin-top:5px}
+.question-toggle{padding:9px 14px;min-height:44px}
+.question-title{font-size:clamp(15px,2.1vw,17px)}
+.answer{padding:12px 14px}
+.toolbar{gap:5px;margin-bottom:10px}
+.toolbar button,.toolbar a{padding:5px 8px}
+.search-box{position:relative;margin-left:auto;max-width:230px;min-width:100px;flex:0 1 32%}
+.search-box input{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
+.search-results{position:absolute;z-index:6;top:calc(100% + 4px);right:0;width:min(410px,88vw);max-height:55vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);margin:0;padding:5px;list-style:none}
+.search-results a{display:block;color:var(--ink);padding:5px 8px;text-decoration:none}
+.search-results small{display:block;color:var(--muted)}
+.search-results a:focus-visible,.search-results a:hover{background:var(--pale)}
+.search-results .no-match{padding:6px 8px}
+@media(max-width:620px){.brandline{flex-wrap:wrap}.search-box{flex:1 0 100%;max-width:none;order:3;margin:0}.search-results{width:100%}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brandline"><img src="./well-connected-mark.svg" width="44" height="44" alt="Well Connected five-dot mark"><div class="brandtext"><h1>Interview Practice</h1><span>One question at a time.</span></div><div class="header-actions"><button type="button" class="fullscreen-toggle" id="fullscreen-toggle" aria-pressed="false">Full screen</button><span class="visually-hidden" id="fullscreen-status" aria-live="polite"></span></div></div>
+  <div class="brandline"><img src="./well-connected-mark.svg" width="44" height="44" alt="Well Connected five-dot mark"><div class="brandtext"><h1>Interview Practice</h1><span>One question at a time.</span></div><div class="search-box"><label for="practice-search" class="visually-hidden">Search all interview questions</label><input id="practice-search" type="search" placeholder="Search, e.g. DEIS" autocomplete="off" aria-controls="practice-results"><ul class="search-results" id="practice-results" hidden></ul></div><div class="header-actions"><button type="button" class="fullscreen-toggle" id="fullscreen-toggle" aria-pressed="false">Full screen</button><span class="visually-hidden" id="fullscreen-status" aria-live="polite"></span></div></div>
   <nav class="domain-nav" id="domains" aria-label="Interview domains"></nav>
 </header>
 <main>
@@ -227,7 +242,7 @@ const deis = {
   ],
   [
    "Classroom access",
-   "Model how to unpack a maths word problem."
+   "Help a returning pupil re-enter the lesson: spot the missed step, bridge it briefly, then check independent progress."
   ],
   [
    "School partnership",
@@ -263,8 +278,8 @@ const deis = {
  ]
 };
 deis.domain = domains[0];
-const corePractice = [{"domainIndex":2,"id":"differentiation","question":"How do you differentiate your teaching?","rows":[["Same goal","Keep the learning goal and the expectations high."],["Different support","Use a worked example with arcs, then a scaffolded example; offer a pattern question for students who are ready."],["Independent check","Use a short parallel question and adjust or fade support."]],"cues":["Same goal","Different support","Independent check"],"answerParagraphs":[["I start with what students already understand, not with a label. In algebra, I might use the same learning goal for everyone, but give one student a worked example with arcs, another a partially completed example, and a third a problem that asks them to explain why the middle terms cancel. Then I give a short independent question. That tells me who is ready to lose the scaffold and who needs another model."]]},{"domainIndex":3,"id":"assess-learning","question":"How do you assess student learning?","rows":[["Learning intention","Be clear about what students should understand."],["Gather evidence","Use questions, observe their working and check a short independent task."],["Adjust teaching","Reteach the misconception or move the class on."]],"cues":["Learning intention","Gather evidence","Adjust teaching"],"answerParagraphs":[["I check learning throughout the lesson, not just at the end. I look at students’ working to see whether a wrong answer comes from a misconception or a slip. Before moving on, I give a short independent question. If students can explain their next step without a cue, I know I can fade that support."]]},{"domainIndex":4,"id":"classroom-culture","question":"How do you build a positive classroom culture?","rows":[["High expectations","Say what successful participation looks like."],["Predictable routines","Make the next task visible and keep transitions moving."],["Fair follow-through","Use a quiet prompt first and speak privately if needed."]],"cues":["High expectations","Predictable routines","Fair follow-through"],"answerParagraphs":[["I set high expectations and make routines predictable so students know how to get started. I keep transitions short and make the next task visible. If someone is disrupting, I start with a quiet prompt or proximity. If it continues, I speak to the student privately, listen to what’s going on and follow through fairly."]]},{"domainIndex":5,"id":"dyslexia-support","question":"How do you support a student with dyslexia?","rows":[["Agree supports","Ask the student what helps and check agreed supports with the AEN team."],["Reduce reading load","Pre-teach key words and place the worked example beside the practice."],["Check independence","See if the student can do the next problem without a prompt."]],"cues":["Agree supports","Reduce reading load","Check independence"],"answerParagraphs":[["I ask the student what helps and check agreed supports with the AEN team. I pre-teach mathematical vocabulary, keep written instructions short, and put the worked example beside the practice question so the student can look across instead of copying from the board. I’ll let them explain their reasoning aloud where appropriate. I reduce the reading barrier, not the maths challenge."]]},{"domainIndex":6,"id":"child-protection-disclosure","question":"A student discloses a child protection concern and asks you to keep it secret. What do you do?","rows":[["Listen calmly","Reassure the student. Do not promise secrecy or ask leading questions."],["Record facts","Record what they said accurately, using their words where possible."],["Report promptly","Follow the school procedure with the DLP or deputy and fulfil your own reporting obligations. Do not investigate."]],"cues":["Listen calmly","Record facts","Report promptly"],"answerParagraphs":[["I listen calmly and reassure the student that they were right to tell me. I explain that I can’t keep it secret and that I’ll only share it with the people who need to help. I record what was said accurately and report promptly through the school’s child protection procedure. I don’t investigate, and I make sure I fulfil my own reporting obligations."]]},{"domainIndex":7,"id":"daily-data-protection","question":"What does GDPR mean to you, and how do you protect students’ personal information?","rows":[["Approved systems","Use school-approved systems for pupil information."],["Lock screens","Lock the screen and keep records secure when stepping away."],["Check projection","Check what will be visible before displaying a dashboard."],["Share as needed","Share only what someone needs to do their job. A diagnosis, standardised testing report or academic record is not for general circulation."],["Protect identities","Don’t put identifiable student information into public tools or unapproved AI."],["Report concerns","Follow the school’s procedure promptly if you suspect a breach."]],"cues":["Approved systems","Lock screens","Check projection","Share as needed","Protect identities","Report concerns"],"answerParagraphs":[["GDPR means handling students’ personal information lawfully and only for the purpose it’s needed. I share information only as needed and only what someone needs to do their job. That includes a student’s diagnosis, standardised testing reports and academic record."],["I use approved systems, lock my screen when I step away, and check what is visible before I project anything."],["Removing a name isn’t enough if the details still identify the pupil. I don’t put identifiable student information into public tools or unapproved AI. If I suspect a breach, I report it promptly through the school’s procedure."]]},{"domainIndex":8,"id":"school-contribution","question":"What would you bring to the wider school?","rows":[["Start with students","Find out what students are curious about and where they want confidence."],["Work together","Plan with the TY coordinator, maths department and colleagues."],["Connect with industry","Use the Glenstal aviation project and planned Abelo visit as your example."]],"cues":["Start with students","Work together","Connect with industry"],"answerParagraphs":[["My background in telecoms and multimedia helps me connect maths with what people do at work. At Glenstal, we used students’ interest in aviation to get them asking questions about probability and financial maths. We built a fleet map and I arranged an Abelo visit for January. I’d bring that same approach here: start with the students, work with colleagues, and build an industry link that has a clear learning purpose."]]}].map(({domainIndex,...q})=>({...q,domain:domains[domainIndex]}));
-const ennisCriteriaCards = [{"id":"ennis-professional-qualifications","question":"Professional Qualifications","rows":[["Maths and Physics","Teaching Council registration and initial teacher education."],["Two master’s degrees","Mathematical Modelling and Data Analytics."],["Classroom application","Use your subject background to make difficult maths ideas visible."]],"cues":["Maths and Physics","Two master’s degrees","Classroom application"],"answerParagraphs":[["I’m a registered Maths and Physics teacher. I hold a Higher Diploma in Education and master’s degrees in Mathematical Modelling and Data Analytics. What matters in the classroom is how I use that subject knowledge. For example, I use an area model to make expansion visible, then check whether students can move from the diagram to the algebra independently."]]},{"id":"ennis-interpersonal","question":"Interpersonal communication skills","rows":[["Listen first","Let the student, parent or colleague explain their concern."],["Explain clearly","Use a concrete example rather than a label or a judgement."],["Agree next steps","Set a practical next step and a time to review it."]],"cues":["Listen first","Explain clearly","Agree next steps"],"answerParagraphs":[["I start by listening and making sure I’ve understood the other person. If a parent felt I was singling out their child, I’d hear their concern, explain what I’d observed and what I’d already tried, and agree one practical next step with them. I’d follow up to see whether it helped."]]},{"id":"ennis-learning-organisation","question":"Capacity to contribute to the overall development of a learning organisation","rows":[["Department plans","Listen first and build on the schemes, routines and assessment arrangements already agreed."],["Share resources","Share useful tasks and use colleagues’ feedback to improve them."],["Continuity and handover","Track what classes have covered, what students need next, and hand over clearly."]],"cues":["Department plans","Share resources","Continuity and handover"],"answerParagraphs":[["For maternity cover, my first job would be to work with the Maths department and find out where each class is. I’d follow the agreed plans and assessments, share resources where they’re useful, and keep a clear record of what students have covered and what they need next. I’d also bring experience of working with colleagues on TY projects, like the aircraft-leasing work at Glenstal. I’d start by listening to what the school already needs."]]},{"id":"ennis-relevant-experience","question":"Relevant Experience","rows":[["Current teaching","Maths and Learning Support at Glenstal Abbey."],["Teaching breadth","Junior Cycle, TY, Leaving Certificate and LCA."],["ETB experience","Two years at Thomond Community College."]],"cues":["Current teaching","Teaching breadth","ETB experience"],"answerParagraphs":[["I currently teach Maths and Learning Support at Glenstal Abbey. Since returning to teaching in 2017, I’ve taught Junior Cycle, TY, Leaving Certificate and LCA across a range of schools, including two years at Thomond Community College. That breadth helps me pick up a class where it is, check what students understand and adjust the level of support without lowering the challenge."]]}].map(q=>({...q,domain:domains[0]}));
+const corePractice = [{"domainIndex":2,"id":"differentiation","question":"How do you differentiate your teaching?","rows":[["Same goal","Keep the learning goal and the expectations high."],["Different support","Use a worked example with arcs, then a scaffolded example; offer a pattern question for students who are ready."],["Independent check","Use a short parallel question and adjust or fade support."]],"cues":["Same goal","Different support","Independent check"],"answerParagraphs":[["I start with what students already understand, not with a label. In algebra, I might use the same learning goal for everyone, but give one student a worked example with arcs, another a partially completed example, and a third a problem that asks them to explain why the middle terms cancel. Then I give a short independent question. That tells me who is ready to lose the scaffold and who needs another model."]]},{"domainIndex":3,"id":"assess-learning","question":"How do you assess student learning?","rows":[["Learning intentions","Be clear about what students should understand."],["Gather evidence","Ask questions, observe their working and check a short independent task."],["Digital record","Google Classroom gives a record of submitted work and progress over time. Read it alongside what you see in class."],["Adjust teaching","Reteach the misconception, use a different way to show the idea, or move the class on. Check again independently."]],"cues":["Learning intentions","Gather evidence","Digital record","Adjust teaching"],"answerParagraphs":[["I start with a clear learning intention. I ask questions, observe students’ working and use a short independent task to see what they can do without a cue."],["Google Classroom gives me a digital record of submitted work and progress over time. I read it alongside classroom evidence rather than treating completion as understanding."],["If I spot a misconception, I might switch from a line of algebra to an area model or an expansion grid, then check whether the student can do a similar problem independently. If they can, I move them on."]]},{"domainIndex":4,"id":"classroom-culture","question":"How do you build a positive classroom culture?","rows":[["High expectations","Say what successful participation looks like."],["Predictable routines","Make the next task visible and keep transitions moving."],["Fair follow-through","Use a quiet prompt first and speak privately if needed."]],"cues":["High expectations","Predictable routines","Fair follow-through"],"answerParagraphs":[["I set high expectations and make routines predictable so students know how to get started. I keep transitions short and make the next task visible. If someone is disrupting, I start with a quiet prompt or proximity. If it continues, I speak to the student privately, listen to what’s going on and follow through fairly."]]},{"domainIndex":5,"id":"dyslexia-support","question":"How do you support a student with dyslexia?","rows":[["Agree supports","Ask the student what helps and check agreed supports with the AEN team."],["Reduce reading load","Pre-teach key words and place the worked example beside the practice."],["Check independence","See if the student can do the next problem without a prompt."]],"cues":["Agree supports","Reduce reading load","Check independence"],"answerParagraphs":[["I ask the student what helps and check agreed supports with the AEN team. I pre-teach mathematical vocabulary, keep written instructions short, and put the worked example beside the practice question so the student can look across instead of copying from the board. I’ll let them explain their reasoning aloud where appropriate. I reduce the reading barrier, not the maths challenge."]]},{"domainIndex":6,"id":"child-protection-disclosure","question":"A student discloses a child protection concern and asks you to keep it secret. What do you do?","rows":[["Listen calmly","Reassure the student. Do not promise secrecy or ask leading questions."],["Record facts","Record what they said accurately, using their words where possible."],["Report promptly","Follow the school procedure with the DLP or deputy and fulfil your own reporting obligations. Do not investigate."]],"cues":["Listen calmly","Record facts","Report promptly"],"answerParagraphs":[["I listen calmly and reassure the student that they were right to tell me. I explain that I can’t keep it secret and that I’ll only share it with the people who need to help. I record what was said accurately and report promptly through the school’s child protection procedure. I don’t investigate, and I make sure I fulfil my own reporting obligations."]]},{"domainIndex":7,"id":"daily-data-protection","question":"What does GDPR mean to you, and how do you protect students’ personal information?","rows":[["Approved systems","Use school-approved systems for pupil information."],["Lock screens","Lock the screen and close any tabs or applications not needed."],["Check before projecting","Open only what the class needs to see. Check the projected view before showing it."],["Share only as needed","I would not discuss a pupil’s diagnosis with a visiting coach who is not authorised to receive it."],["Protect identities","No identifiable data in public tools or unapproved AI. Use a genuinely anonymous exemplar; otherwise check the school’s policy and approvals before sharing."],["Report concerns","Follow the school’s procedure promptly if you suspect a breach."]],"cues":["Approved systems","Lock screens","Check before projecting","Share only as needed","Protect identities","Report concerns"],"answerParagraphs":[["GDPR means using students’ personal information lawfully and only for the purpose it’s needed. I use approved systems, lock my screen, close unneeded tabs and check what the class can see before I project."],["I share only what someone needs and is authorised to receive. A diagnosis, standardised testing report or academic record isn’t for general circulation. If a visiting coach asked about a pupil’s diagnosis, I’d explain that I can’t discuss confidential information and direct any genuine support request through the school."],["I keep identifiable data out of public tools and unapproved AI. For exemplars I use genuinely anonymous work where possible. If a pupil could be identified, I check school policy and who can authorise sharing rather than relying on a pupil’s yes alone. I report any suspected breach promptly."]]},{"domainIndex":8,"id":"school-contribution","question":"What would you bring to the wider school?","rows":[["Start with students","Find out what students are curious about and where they want confidence."],["Work together","Plan with the TY coordinator, maths department and colleagues."],["Connect with industry","Use the Glenstal aviation project and planned Abelo visit as your example."]],"cues":["Start with students","Work together","Connect with industry"],"answerParagraphs":[["My background in telecoms and multimedia helps me connect maths with what people do at work. At Glenstal, we used students’ interest in aviation to get them asking questions about probability and financial maths. We built a fleet map and I arranged an Abelo visit for January. I’d bring that same approach here: start with the students, work with colleagues, and build an industry link that has a clear learning purpose."]]}].map(({domainIndex,...q})=>({...q,domain:domains[domainIndex]}));
+const ennisCriteriaCards = [{"id":"ennis-professional-qualifications","question":"Professional Qualifications","rows":[["Maths and Physics","Teaching Council registration and initial teacher education."],["Two master’s degrees","Mathematical Modelling and Data Analytics."],["Classroom application","Use your subject background to make difficult maths ideas visible."]],"cues":["Maths and Physics","Two master’s degrees","Classroom application"],"answerParagraphs":[["I’m a registered Maths and Physics teacher. I hold a Higher Diploma in Education and master’s degrees in Mathematical Modelling and Data Analytics. What matters in the classroom is how I use that subject knowledge. For example, I use an area model to make expansion visible, then check whether students can move from the diagram to the algebra independently."]]},{"id":"ennis-interpersonal","question":"Interpersonal communication skills","rows":[["Listen first","Let the student, parent or colleague explain their concern."],["Explain clearly","Use a concrete example rather than a label or a judgement."],["Agree next steps","Set a practical next step and a time to review it."]],"cues":["Listen first","Explain clearly","Agree next steps"],"answerParagraphs":[["I start by listening and making sure I’ve understood the other person. If a parent felt I was singling out their child, I’d hear their concern, explain what I’d observed and what I’d already tried, and agree one practical next step with them. I’d follow up to see whether it helped."]]},{"id":"ennis-learning-organisation","question":"Capacity to contribute to the overall development of a learning organisation","rows":[["Department plans","Listen first and build on the schemes, routines and assessment arrangements already agreed."],["Share resources","Share useful tasks and use colleagues’ feedback to improve them."],["Continuity and handover","Track what classes have covered, what students need next, and hand over clearly."]],"cues":["Department plans","Share resources","Continuity and handover"],"answerParagraphs":[["For maternity cover, my first job would be to work with the Maths department and find out where each class is. I’d follow the agreed plans and assessments, share resources where they’re useful, and keep a clear record of what students have covered and what they need next. I’d also bring experience of working with colleagues on TY projects, like the aircraft-leasing work at Glenstal. I’d start by listening to what the school already needs."]]},{"id":"ennis-relevant-experience","question":"Relevant Experience","rows":[["Current teaching","Maths and Learning Support at Glenstal Abbey."],["Teaching breadth","Junior Cycle, TY, Leaving Certificate and LCA."],["Thomond DEIS experience","Two years at Thomond Community College: help pupils re-enter learning after gaps and keep expectations high."]],"cues":["Current teaching","Teaching breadth","Thomond DEIS experience"],"answerParagraphs":[["I currently teach Maths and Learning Support at Glenstal Abbey. Since returning to teaching in 2017, I’ve taught Junior Cycle, TY, Leaving Certificate and LCA across a range of schools, including two years at Thomond Community College, a DEIS school. That means helping students get back into learning when they have missed time, without lowering the challenge. That breadth helps me pick up a class where it is, check what students understand and adjust the level of support without lowering the challenge."]]}].map(q=>({...q,domain:domains[0]}));
 const questions = [...ennisCriteriaCards, cv, school, deis, tyMaths, ...corePractice];
 const docHeadings = {
  "deis-school": {
@@ -323,7 +338,7 @@ for (const question of questions) {
 }
 let activeDomain=domains[0], activeRecorder=null, activeRecordingQuestion=null, requestingMicrophone=false;
 const recordings=new Map();
-let activePlayback=null, recordingDatabase=null, resumingTake=false;
+let activePlayback=null, suspendedPlayback=null, recordingDatabase=null, resumingTake=false;
 const audioStorageKey="interview-paused-audio-v1";
 let pausedAudio=readPausedAudio();
 function openRecordingDatabase() {
@@ -387,7 +402,7 @@ function makePracticeBank(id, title, caption, items, additional = []) {
  const body=document.createElement("div");body.className="bank-body";
  const note=document.createElement("p");note.textContent=caption;
  const list=document.createElement("ol");
- for(const [number,prompt] of items){const li=document.createElement("li");li.value=number;li.textContent=prompt;list.append(li);}
+ for(const [number,prompt] of items){const li=document.createElement("li");li.value=number;li.textContent=prompt;if(id==="domain-bank")li.id="bank-question-"+number;list.append(li);}
  if(additional.length){const extra=document.createElement("ul");for(const [,prompt,id] of additional){const li=document.createElement("li");if(id){const a=document.createElement("a");a.href="#"+id;a.textContent=prompt;li.append(a);}else li.textContent=prompt;extra.append(li);}body.append(extra);}
  if(items.length) body.append(note,list);d.append(sum,body);return d;
 }
@@ -501,7 +516,7 @@ function makeQuestionCard(question) {
  setRecordButton(record,activeRecordingQuestion===question.id && activeRecorder?.state==="recording");
  record.addEventListener("click", () => recordToggle(recordId, audioId, question.id));
  showTakes(card.querySelector(".recording-takes"),question.id);
- displayRecallMode(panel, "full");
+ displayRecallMode(panel, "headings");
  return card;
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -599,7 +614,8 @@ function pauseListening(moveFocus=false,group=null){
  const state=activePlayback;
  savePausedAudio(playbackPoint(state));
  activePlayback=null;
- state.halt();
+ suspendedPlayback=state;
+ if(state.kind==='speech') speechSynthesis.pause(); else state.audio.pause();
  syncAudioControls();
  if(moveFocus)group?.querySelector('[data-action="continue-listening"]')?.focus({preventScroll:true});
 }
@@ -610,9 +626,10 @@ function finishListening(state) {
  syncAudioControls();
 }
 function stopListening(restoreFocus=false){
- const state=activePlayback;
+ const state=activePlayback||suspendedPlayback;
  const anchor=state?.playButton;
  activePlayback=null;
+ suspendedPlayback=null;
  savePausedAudio(null);
  if(state)state.halt();
  syncAudioControls();
@@ -630,6 +647,15 @@ function audioFeedback(message){
 async function continueListening(group){
  const p=pausedAudio;
  if(!p||resumingTake)return;
+ const suspended=suspendedPlayback;
+ if(suspended&&suspended.kind===p.kind&&suspended.questionId===p.questionId&&
+    (p.kind==="take"?suspended.takeId===p.takeId:suspended.mode===p.mode&&(speechSynthesis.paused||speechSynthesis.speaking||speechSynthesis.pending))){
+  suspendedPlayback=null;activePlayback=suspended;savePausedAudio(null);syncAudioControls();
+  if(p.kind==="speech") speechSynthesis.resume();
+  else suspended.audio.play().catch(()=>{if(activePlayback===suspended){finishListening(suspended);recordingStatus(p.questionId,"This take could not be played.");}});
+  group?.querySelector('[data-action="pause-listening"]:not([hidden])')?.focus({preventScroll:true});
+  return;
+ }
  const question=questions.find(q=>q.id===p.questionId);
  if(!question){stopListening();return;}
  if(p.kind==="speech") listenAnswer(question,p.mode,null,p.position);
@@ -667,6 +693,7 @@ function listenAnswer(question,mode,playButton,position=0) {
   speechSynthesis.speak(speech);
  }
  startListening(state);
+ if(speechSynthesis.paused) speechSynthesis.resume();
  speakChunk(position);
 }
 function playTake(take,questionId,playButton,position=0){
@@ -767,8 +794,36 @@ async function recordToggle(buttonId,panelId,questionId) {
   requestingMicrophone=false;
  }
 }
+function setupSearch(){
+ const input=document.getElementById("practice-search"), results=document.getElementById("practice-results");
+ const items=[
+  ...questions.map(q=>({title:q.question,id:q.id,domain:q.domain,words:q.rows.flat().concat(q.answer).join(" ")})),
+  ...bank3.map(([n,d,title])=>({title,id:"bank-question-"+n,domain:domains[d],words:"Bank 3 "+n}))
+ ];
+ function close(){results.hidden=true;}
+ input.addEventListener("input",()=>{
+  const keys=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  results.replaceChildren();if(!keys.length){close();return;}
+  const weight=item=>keys.every(k=>item.title.toLowerCase().includes(k))?2:1;
+  const found=items.filter(item=>keys.every(k=>(item.title+" "+item.domain+" "+item.words).toLowerCase().includes(k))).sort((a,b)=>weight(b)-weight(a));
+  for (const item of found.slice(0,20)){
+   const li=document.createElement("li"), link=document.createElement("a"), domain=document.createElement("small");
+   link.href="#"+item.id;link.textContent=item.title;domain.textContent=item.domain;link.append(domain);li.append(link);results.append(li);
+   link.addEventListener("click",event=>{event.preventDefault();close();input.value="";if(location.hash==="#"+item.id)openLinkedQuestion();else location.hash=item.id;});
+  }
+  if(!found.length){const li=document.createElement("li");li.className="no-match";li.textContent="No matching questions.";results.append(li);}
+  results.hidden=false;
+ });
+ input.addEventListener("keydown",event=>{if(event.key==="Escape")close();if((event.key==="ArrowDown"||event.key==="Enter")&&!results.hidden){event.preventDefault();results.querySelector("a")?.focus();}});
+ document.addEventListener("click",event=>{if(!event.target.closest(".search-box"))close();});
+}
 function openLinkedQuestion() {
  const [questionId, phaseId] = location.hash.slice(1).split("/");
+ const bankNumber = /^bank-question-(\d+)$/.exec(questionId);
+ if(bankNumber){
+  const row=bank3.find(([n])=>n===Number(bankNumber[1]));
+  if(row){activeDomain=domains[row[1]];render();const bucket=document.getElementById("domain-bank");if(bucket)bucket.open=true;document.getElementById(questionId)?.scrollIntoView({block:"center"});return;}
+ }
  const question = questions.find(item => item.id === questionId);
  if (!question) { if(questionId === "ennis-criteria"){activeDomain=domains[0];render();return;} if (questionId === "bank3") activeDomain=domains[0]; if(questionId === "kilmallock"){activeDomain=domains[6];render();return;} render(); const bank=document.getElementById(questionId); if(bank instanceof HTMLDetailsElement){bank.open=true;bank.scrollIntoView({block:"start"});} return; }
  activeDomain = question.domain;
@@ -843,6 +898,7 @@ document.addEventListener("fullscreenchange", () => {
 });
 
 bindAudioControls(document.getElementById("audio-dock"));
+setupSearch();
 window.addEventListener("pagehide",()=>{if(activePlayback)savePausedAudio(playbackPoint(activePlayback));});
 window.addEventListener("hashchange", openLinkedQuestion);
 openLinkedQuestion();
