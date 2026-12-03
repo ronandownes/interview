@@ -136,7 +136,7 @@ body.audio-dock-open footer{padding-bottom:105px}
   <div id="question-area"></div>
 </main>
 <footer><div class="footer-brand"><img src="./well-connected-mark.svg" width="22" height="22" alt="" aria-hidden="true"><span>Well Connected · Ronan Downes</span></div><p>Progress is saved in this browser on this device. Your recordings are stored in this browser on this device. They are not uploaded.</p></footer>
-<div class="audio-dock" id="audio-dock" role="group" aria-label="Audio player" hidden><span id="audio-caption" aria-live="polite"></span><button type="button" data-action="pause-listening">Pause</button><button type="button" data-action="continue-listening">Continue</button><button type="button" data-action="stop-listening">Stop</button></div>
+<div class="audio-dock" id="audio-dock" role="group" aria-label="Audio player" hidden><span id="audio-caption" aria-live="polite"></span><button type="button" data-action="pause-listening" aria-label="Pause playback" title="Pause playback">❚❚</button><button type="button" data-action="continue-listening" aria-label="Continue playback" title="Continue playback">▶</button><button type="button" data-action="stop-listening" aria-label="Stop playback" title="Stop playback">■</button></div>
 <script>
 const writingDoc="https://docs.google.com/document/d/1Mc8Ghf3A2MYD-5L7BO3EPedJHp9jNuyu9rN2tYEqkLQ/edit";
 const domains=[
@@ -470,7 +470,7 @@ function makeQuestionCard(question) {
   <section class="answer" id="${panelId}" hidden>
    <div class="toolbar" role="group" aria-label="Answer practice">
     <button data-mode="full">Full</button><button data-mode="headings">Headings</button><button data-mode="blank">Blank</button>
-    <span class="audio-row" data-audio-kind="speech"><button type="button" data-action="listen">Listen</button><button type="button" data-action="listen-headings">Listen to headings</button><button type="button" data-action="pause-listening" hidden>Pause</button><button type="button" data-action="continue-listening" hidden>Continue</button><button type="button" data-action="stop-listening" hidden>Stop</button></span>
+    <span class="audio-row" data-audio-kind="speech"><button type="button" data-action="listen" aria-label="Play full answer" title="Play full answer">▶</button><button type="button" data-action="listen-headings" aria-label="Play headings" title="Play headings">▶ ≡</button><button type="button" data-action="pause-listening" hidden>Pause</button><button type="button" data-action="continue-listening" hidden>Continue</button><button type="button" data-action="stop-listening" hidden>Stop</button></span>
     <span class="spacer"></span>
     <button type="button" class="record-toggle" id="${recordId}" data-action="record" aria-label="Record" title="Record"></button>
     <button type="button" data-action="practised">Mark practised</button>
@@ -621,9 +621,21 @@ function syncAudioControls() {
   const id=group.closest(".card")?.id;
   const matches=x=>!!x&&(group===dock||(x.kind===group.dataset.audioKind&&x.questionId===id&&(x.kind!=="take"||x.takeId===group.dataset.takeId)));
   const playing=matches(activePlayback), paused=matches(pausedAudio)&&!activePlayback;
-  group.querySelector('[data-action="pause-listening"]').hidden=!playing;
-  group.querySelector('[data-action="continue-listening"]').hidden=!paused;
-  group.querySelector('[data-action="stop-listening"]').hidden=!(playing||paused);
+  const speechRow=group.dataset.audioKind==="speech";
+  group.querySelector('[data-action="pause-listening"]').hidden=speechRow||!playing;
+  group.querySelector('[data-action="continue-listening"]').hidden=speechRow||!paused;
+  const stop=group.querySelector('[data-action="stop-listening"]');
+  stop.hidden=!(playing||paused);
+  if(speechRow){
+   stop.textContent="■";stop.setAttribute("aria-label","Stop playback");stop.title="Stop playback";
+   for(const [action,mode,label] of [["listen","answer","full answer"],["listen-headings","headings","headings"]]){
+    const button=group.querySelector('[data-action="'+action+'"]');
+    const on=playing&&activePlayback.mode===mode, rest=paused&&pausedAudio.mode===mode;
+    button.textContent=(on?"❚❚":"▶")+(mode==="headings"?" ≡":"");
+    const name=(on?"Pause ":rest?"Continue ":"Play ")+label;
+    button.setAttribute("aria-label",name);button.title=name;
+   }
+  }
  }
 }
 function bindAudioControls(group){
@@ -635,6 +647,7 @@ function focusPauseAfterPlay(playButton) {
  const group=playButton?.closest("[data-audio-kind]");
  const pause=group?.querySelector('[data-action="pause-listening"]:not([hidden])');
  if(pause?.getClientRects().length)pause.focus({preventScroll:true});
+ else playButton?.focus({preventScroll:true});
 }
 function playbackPoint(state) {
  return {kind:state.kind,questionId:state.questionId,mode:state.mode,takeId:state.takeId,
@@ -704,7 +717,8 @@ async function continueListening(group){
 }
 function listenAnswer(question,mode,playButton,position=0) {
  if(!("speechSynthesis" in window)){alert("Read-aloud is not available in this browser.");return;}
- if(playButton&&pausedAudio?.kind==="speech"&&pausedAudio.questionId===question.id&&pausedAudio.mode===mode){continueListening(playButton.closest(".audio-row"));return;}
+ if(playButton&&activePlayback?.kind==="speech"&&activePlayback.questionId===question.id&&activePlayback.mode===mode){pauseListening();playButton.focus({preventScroll:true});return;}
+ if(playButton&&pausedAudio?.kind==="speech"&&pausedAudio.questionId===question.id&&pausedAudio.mode===mode){continueListening(playButton.closest(".audio-row"));playButton.focus({preventScroll:true});return;}
  const text=(mode==="headings"?question.rows.map(([heading])=>heading+"."):question.answer).join(" ");
  if(position>=text.length)position=0;
  const state={kind:"speech",questionId:question.id,mode,offset:position,playButton,halt:()=>speechSynthesis.cancel()};
