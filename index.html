@@ -65,6 +65,10 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 .record-toggle[data-recording="true"]::before{border-radius:2px}
 .toolbar [data-action="practised"][data-practised="true"]{background:var(--green);border-color:#739985;color:#315b40}
 
+
+[hidden]{display:none!important}.recording-panel{display:block}.recording-status:empty,.recording-takes:empty{display:none}
+.recording-take{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.recording-take button{font:inherit;border:1px solid #b9c9d2;border-radius:7px;color:var(--blue);background:#fff;padding:6px 10px;cursor:pointer}
+[data-action="stop-listening"],.recording-take .stop-playback{color:#8f1b28}
 </style>
 </head>
 <body>
@@ -81,7 +85,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   </div>
   <div id="question-area"></div>
 </main>
-<footer><div class="footer-brand"><img src="./well-connected-mark.svg" width="22" height="22" alt="" aria-hidden="true"><span>Well Connected · Ronan Downes</span></div><p>Progress is saved in this browser on this device. Your microphone recording stays in this page session. Use the Google Doc to write and revise answers.</p></footer>
+<footer><div class="footer-brand"><img src="./well-connected-mark.svg" width="22" height="22" alt="" aria-hidden="true"><span>Well Connected · Ronan Downes</span></div><p>Progress is saved in this browser on this device. Your recordings are stored in this browser on this device. They are not uploaded. Use the Google Doc to write and revise answers.</p></footer>
 <script>
 const writingDoc="https://docs.google.com/document/d/1Mc8Ghf3A2MYD-5L7BO3EPedJHp9jNuyu9rN2tYEqkLQ/edit";
 const domains=[
@@ -263,8 +267,49 @@ function docLink(headingId) {
 for (const question of questions) {
  question.answer = question.answerParagraphs.map(parts => parts.join(" "));
 }
-let activeDomain=domains[0], activeRecorder=null, activeButton=null;
-const recordingUrls=new Map();
+let activeDomain=domains[0], activeRecorder=null, activeRecordingQuestion=null, requestingMicrophone=false;
+const recordings=new Map();
+let activePlayback=null, recordingDatabase=null;
+function openRecordingDatabase() {
+ if (!recordingDatabase) recordingDatabase = new Promise((resolve, reject) => {
+  if (!("indexedDB" in window)) { reject(new Error("Local audio storage unavailable")); return; }
+  const request = indexedDB.open("well-connected-interview-recordings", 1);
+  request.onupgradeneeded = () => request.result.createObjectStore("takes", {keyPath:"id"});
+  request.onsuccess = () => resolve(request.result);
+  request.onerror = () => reject(request.error);
+  request.onblocked = () => reject(new Error("Local storage is in use"));
+ });
+ return recordingDatabase;
+}
+function addTake(take) {
+ const entries = recordings.get(take.questionId) || [];
+ if (entries.some(item => item.id === take.id)) return;
+ entries.push({...take, url:null});
+ entries.sort((a,b) => a.createdAt-b.createdAt || a.id.localeCompare(b.id));
+ recordings.set(take.questionId, entries);
+}
+async function loadStoredTakes() {
+ const db=await openRecordingDatabase();
+ const takes=await new Promise((resolve,reject) => {
+  const request=db.transaction("takes","readonly").objectStore("takes").getAll();
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
+ for(const take of takes) addTake(take);
+ for(const question of questions) {
+  const card=document.getElementById(question.id);
+  if(card) showTakes(card.querySelector(".recording-takes"),question.id);
+ }
+}
+async function saveTake(take) {
+ const db=await openRecordingDatabase();
+ await new Promise((resolve,reject) => {
+  const tx=db.transaction("takes","readwrite");
+  tx.oncomplete=resolve;
+  tx.onabort=tx.onerror=()=>reject(tx.error);
+  tx.objectStore("takes").add(take);
+ });
+}
 function practiceStatus(id) {
  try { return localStorage.getItem("interview-status-" + id) || "Answer ready"; }
  catch { return "Answer ready"; }
@@ -278,6 +323,7 @@ const tyReference = "<aside class=\"ty-reference\">\n <a href=\"https://www.curr
 const ennisSources = "<p class=\"sources\">School information: <a href=\"https://ecc.harmonyrowcampus.com/admissions-2/why-choose-ecc/\" target=\"_blank\" rel=\"noopener\">Pathways</a> · <a href=\"https://ecc.harmonyrowcampus.com/student-support-wellbeing/first-year-transition/\" target=\"_blank\" rel=\"noopener\">First-year transition</a> · <a href=\"https://ecc.harmonyrowcampus.com/student-support-wellbeing/\" target=\"_blank\" rel=\"noopener\">Student support</a> · <a href=\"https://www.gov.ie/en/department-of-education/schools/ennis-community-college/\" target=\"_blank\" rel=\"noopener\">School listing</a></p>";
 
 function render() {
+ stopListening();
  closeQuestionScreen();
  renderDomains();
  title.textContent = activeDomain;
@@ -305,6 +351,7 @@ function makeQuestionCard(question) {
    <div class="toolbar" role="group" aria-label="Answer practice">
     <button data-mode="full">Full</button><button data-mode="headings">Headings</button><button data-mode="blank">Blank</button>
     <button data-action="listen">Listen</button><button data-action="listen-headings">Listen to headings</button>
+    <button type="button" data-action="stop-listening" hidden>Stop listening</button>
     <span class="spacer"></span>
     <button type="button" class="record-toggle" id="${recordId}" data-action="record" aria-label="Record" title="Record"></button>
     <button type="button" data-action="practised">Mark practised</button>
@@ -315,7 +362,7 @@ function makeQuestionCard(question) {
    ${question.followUps ? '<p class="question-guide"><strong>Umbrella question</strong><br>' + escapeHtml(question.guide) + '</p>' : ""}
    <div class="answer-text"></div><div class="phase-disclosures" hidden></div>
    <div class="table-wrap"><table><thead><tr><th>Phase</th><th>What to recall</th></tr></thead><tbody></tbody></table></div>
-   <p class="hint" aria-live="polite"></p><div class="recording-panel" id="${audioId}"></div>
+   <p class="hint" aria-live="polite"></p><div class="recording-panel" id="${audioId}"><p class="recording-status" role="status"></p><div class="recording-takes" aria-label="Recorded takes"></div></div>
    ${question.followUps ? '<section class="follow-up-practice"><h3>DEIS follow-on questions</h3><p>A follow-on picks one issue. Answer that issue with what you would do and how you would know it helped.</p></section><p class="sources"><a href="https://assets.gov.ie/static/documents/e013d269/Circular_School_Self_Evaluation_SSE_The_Next_Phase_0084_2026.pdf#page=2" target="_blank" rel="noopener">Department guidance on DEIS action planning</a></p>' : ""}
    ${question === school ? ennisSources : ""}
   </section>`;
@@ -324,7 +371,7 @@ function makeQuestionCard(question) {
  toggle.addEventListener("click", () => {
   panel.hidden = !panel.hidden;
   toggle.setAttribute("aria-expanded", String(!panel.hidden));
-  if (panel.hidden) closeQuestionScreen(card);
+  if (panel.hidden) { if (activePlayback?.questionId === question.id) stopListening(); closeQuestionScreen(card); }
  });
  card.querySelector('[data-action="question-fullscreen"]').addEventListener("click", event => toggleQuestionScreen(card, event.currentTarget));
  card.querySelector(".question-title").textContent = question.question;
@@ -369,9 +416,14 @@ function makeQuestionCard(question) {
  for (const button of card.querySelectorAll("[data-mode]")) {
   button.addEventListener("click", () => displayRecallMode(panel, button.dataset.mode));
  }
- card.querySelector('[data-action="listen"]').addEventListener("click", () => listenAnswer(question.answer));
- card.querySelector('[data-action="listen-headings"]').addEventListener("click", () => listenToHeadings(question));
- card.querySelector('[data-action="record"]').addEventListener("click", () => recordToggle(recordId, audioId, question.id));
+ const stopSpeech=card.querySelector('[data-action="stop-listening"]');
+ card.querySelector('[data-action="listen"]').addEventListener("click", () => listenAnswer(question.answer, question.id, stopSpeech));
+ card.querySelector('[data-action="listen-headings"]').addEventListener("click", () => listenToHeadings(question, stopSpeech));
+ stopSpeech.addEventListener("click", () => stopListening(true));
+ const record=card.querySelector('[data-action="record"]');
+ setRecordButton(record,activeRecordingQuestion===question.id && activeRecorder?.state==="recording");
+ record.addEventListener("click", () => recordToggle(recordId, audioId, question.id));
+ showTakes(card.querySelector(".recording-takes"),question.id);
  displayRecallMode(panel, "full");
  return card;
 }
@@ -422,15 +474,41 @@ function displayRecallMode(panel, mode) {
   blank: "Say the answer aloud from memory."
  };
  panel.querySelector(".hint").textContent = hints[mode];
- if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+ if (activePlayback?.kind==="speech" && activePlayback.questionId===panel.closest(".card")?.id) stopListening();
 }
-function listenToHeadings(question) {
- const headings = question.rows.map(([heading]) => heading + ".");
- listenAnswer(headings);
+function finishListening(state, restoreFocus=false) {
+ if(activePlayback!==state) return;
+ activePlayback=null;
+ state.stopButton.hidden=true;
+ if(state.kind==="take")state.playButton.disabled=false;
+ if (restoreFocus && state.playButton?.isConnected) state.playButton.focus({preventScroll:true});
 }
-function listenAnswer(paragraphs){
- if(!("speechSynthesis"in window)){alert("Read-aloud is not available in this browser.");return}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(paragraphs.join(" "));u.lang="en-IE";u.rate=.88;speechSynthesis.speak(u)
+function stopListening(restoreFocus=false) {
+ const state=activePlayback;
+ if(!state) return;
+ finishListening(state, restoreFocus);
+ state.halt();
+}
+function startListening(state) {
+ stopListening();
+ activePlayback=state;
+ state.stopButton.hidden=false;
+ if(state.kind==="take")state.playButton.disabled=true;
+}
+function listenToHeadings(question, stopButton) {
+ const headings=question.rows.map(([heading])=>heading+".");
+ listenAnswer(headings,question.id,stopButton);
+}
+function listenAnswer(paragraphs,questionId,stopButton) {
+ if(!("speechSynthesis" in window)){alert("Read-aloud is not available in this browser.");return}
+ const playButton=document.activeElement;
+ const speech=new SpeechSynthesisUtterance(paragraphs.join(" "));
+ speech.lang="en-IE";
+ speech.rate=.88;
+ const state={kind:"speech",questionId,stopButton,playButton,halt:()=>speechSynthesis.cancel()};
+ speech.onend=speech.onerror=()=>finishListening(state);
+ startListening(state);
+ speechSynthesis.speak(speech);
 }
 function setRecordButton(button, recording) {
  if (!button) return;
@@ -439,33 +517,118 @@ function setRecordButton(button, recording) {
  button.setAttribute("aria-label", label);
  button.title = label;
 }
-async function recordToggle(buttonId,panelId,questionId){
- const button=document.getElementById(buttonId),panel=document.getElementById(panelId);
- if(activeRecorder&&activeRecorder.state==="recording"){
-  const same=activeButton===button;activeRecorder.stop();
-  setRecordButton(activeButton, false);
-  if(!same)panel.textContent="Stopped the other recording. Press Record again here.";
+function recordingStatus(questionId, message) {
+ const status=document.getElementById(questionId+"-recording")?.querySelector(".recording-status");
+ if(status) status.textContent=message;
+}
+function showTakes(container,questionId) {
+ if(!container) return;
+ const takes=recordings.get(questionId)||[];
+ for(const take of takes) {
+  const number=takes.indexOf(take)+1;
+  const existing=container.querySelector('[data-take-id="'+take.id+'"]');
+  if(existing){
+   existing.querySelector("span").textContent="Take "+number;
+   existing.querySelector("button").setAttribute("aria-label","Play take "+number);
+   existing.querySelector(".stop-playback").setAttribute("aria-label","Stop listening to take "+number);
+   if(container.children[number-1]!==existing) container.insertBefore(existing,container.children[number-1]||null);
+   continue;
+  }
+  take.url??=URL.createObjectURL(take.blob);
+  const row=document.createElement("div");
+  row.className="recording-take";
+  row.dataset.takeId=take.id;
+  const label=document.createElement("span");
+  label.textContent="Take "+number;
+  const play=document.createElement("button");
+  play.type="button";
+  play.textContent="Play";
+  play.setAttribute("aria-label","Play take "+number);
+  const stop=document.createElement("button");
+  stop.type="button";
+  stop.className="stop-playback";
+  stop.textContent="Stop listening";
+  stop.setAttribute("aria-label","Stop listening to take "+number);
+  stop.hidden=true;
+  const audio=document.createElement("audio");
+  audio.preload="none";
+  audio.src=take.url;
+  const state={kind:"take",questionId,stopButton:stop,playButton:play,halt:()=>{
+   audio.pause();
+   if(audio.readyState) audio.currentTime=0;
+  }};
+  play.addEventListener("click", () => {
+   startListening(state);
+   if(audio.readyState) audio.currentTime=0;
+   audio.play().catch(error=>{
+    if(activePlayback===state && error.name!=="AbortError"){
+     finishListening(state);
+     recordingStatus(questionId,"This take could not be played.");
+    }
+   });
+  });
+  stop.addEventListener("click",()=>stopListening(true));
+  audio.addEventListener("ended",()=>finishListening(state));
+  audio.addEventListener("error",()=>{
+   if(activePlayback!==state) return;
+   finishListening(state);
+   recordingStatus(questionId,"This take could not be played.");
+  });
+  row.append(label,play,stop,audio);
+  container.insertBefore(row,container.children[number-1]||null);
+ }
+}
+async function recordToggle(buttonId,panelId,questionId) {
+ const button=document.getElementById(buttonId);
+ if(activeRecorder?.state==="recording") {
+  const activeQuestion=activeRecordingQuestion;
+  activeRecorder.stop();
+  setRecordButton(document.getElementById(activeQuestion+"-record"),false);
+  if(activeQuestion!==questionId) recordingStatus(questionId,"Stopped the other recording. Press Record again here.");
   return;
  }
- if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){panel.textContent="Recording is not supported in this browser.";return}
- try{
-  const localStream=await navigator.mediaDevices.getUserMedia({audio:true});
+ if(requestingMicrophone) return;
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+  recordingStatus(questionId,"Recording is not supported in this browser.");
+  return;
+ }
+ stopListening();
+ requestingMicrophone=true;
+ let localStream;
+ try {
+  localStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  if(!button.isConnected){localStream.getTracks().forEach(track=>track.stop());return;}
   const captured=[];
   const mediaRecorder=new MediaRecorder(localStream);
-  activeRecorder=mediaRecorder;activeButton=button;
-  mediaRecorder.ondataavailable=e=>{if(e.data.size)captured.push(e.data)};
-  mediaRecorder.onstop=()=>{
+  mediaRecorder.ondataavailable=event=>{if(event.data.size)captured.push(event.data);};
+  mediaRecorder.onstop=async()=>{
+   localStream.getTracks().forEach(track=>track.stop());
+   if(activeRecorder===mediaRecorder){activeRecorder=null;activeRecordingQuestion=null;}
+   setRecordButton(document.getElementById(buttonId),false);
    const blob=new Blob(captured,{type:mediaRecorder.mimeType||"audio/webm"});
-   const oldUrl=recordingUrls.get(questionId);if(oldUrl)URL.revokeObjectURL(oldUrl);
-   const url=URL.createObjectURL(blob);recordingUrls.set(questionId,url);
-   localStream.getTracks().forEach(t=>t.stop());
-   panel.innerHTML="";const label=document.createElement("span");label.textContent="Your recording (this session)";
-   const audio=document.createElement("audio");audio.controls=true;audio.src=url;panel.append(label,audio);
-   setRecordButton(button, false);
-   if(activeRecorder===mediaRecorder){activeRecorder=null;activeButton=null}
+   if(!blob.size){recordingStatus(questionId,"No audio was captured.");return;}
+   const take={id:crypto.randomUUID(),questionId,createdAt:Date.now(),blob};
+   addTake(take);
+   showTakes(document.getElementById(panelId)?.querySelector(".recording-takes"),questionId);
+   recordingStatus(questionId,"Saving take…");
+   try{
+    await saveTake(take);
+    if(activeRecordingQuestion!==questionId)recordingStatus(questionId,"");
+   } catch {
+    if(activeRecordingQuestion!==questionId)recordingStatus(questionId,"This take is available only until you close or reload this page.");
+   }
   };
-  mediaRecorder.start();setRecordButton(button, true);panel.textContent="Recording… speak your answer, then press Stop recording.";
- }catch(e){panel.textContent="Microphone access was not granted."}
+  mediaRecorder.start();
+  activeRecorder=mediaRecorder;
+  activeRecordingQuestion=questionId;
+  setRecordButton(button,true);
+  recordingStatus(questionId,"Recording… press the red stop square when you’re done.");
+ } catch {
+  localStream?.getTracks().forEach(track=>track.stop());
+  recordingStatus(questionId,"The microphone could not start.");
+ } finally {
+  requestingMicrophone=false;
+ }
 }
 function openLinkedQuestion() {
  const [questionId, phaseId] = location.hash.slice(1).split("/");
@@ -544,6 +707,7 @@ document.addEventListener("fullscreenchange", () => {
 
 window.addEventListener("hashchange", openLinkedQuestion);
 openLinkedQuestion();
+loadStoredTakes().catch(() => {});
 const fullscreenToggle = document.getElementById("fullscreen-toggle");
 const fullscreenStatus = document.getElementById("fullscreen-status");
 function updateFullscreenControl() {
