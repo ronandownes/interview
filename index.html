@@ -537,19 +537,20 @@ function makeQuestionCard(question) {
   </button>
   <section class="answer" id="${panelId}" hidden>
    <div class="toolbar" role="group" aria-label="Answer practice">
-    <button data-mode="full">Full</button><button data-mode="headings">Headings</button><button data-mode="blank">Blank</button>
+    <button data-mode="full">Full</button><button data-mode="headings">Headings</button><button data-mode="blank">Blank</button><button type="button" data-action="step-by-step" title="Reveal one heading at a time">Step by step</button>
     <span class="audio-row" data-audio-kind="speech"><button type="button" data-action="listen" aria-label="Play full answer" title="Play full answer">▶</button><button type="button" data-action="listen-headings" aria-label="Play headings" title="Play headings">▶ ≡</button><button type="button" data-action="pause-listening" hidden>Pause</button><button type="button" data-action="continue-listening" hidden>Continue</button><button type="button" data-action="stop-listening" hidden>Stop</button></span>
     <span class="spacer"></span>
     <button type="button" class="record-toggle" id="${recordId}" data-action="record" aria-label="Record" title="Record"></button>
     <button type="button" data-action="practised">Mark practised</button>
     <button type="button" class="fullscreen-toggle" data-action="question-fullscreen">Full screen question</button>
    </div>
+   <div class="blank-cue" hidden><div class="toolbar"><button type="button" class="blank-next">Show first heading</button><button type="button" class="blank-reset" hidden>Start over</button></div><p class="blank-current" role="status" aria-live="polite" aria-atomic="true"></p></div>
    ${question === tyMaths ? tyReference : ""}
    ${question.sourceHref ? `<p class="sources"><a href="${escapeHtml(question.sourceHref)}" ${question.sourceHref.startsWith("#")?"":'target="_blank" rel="noopener"'}>${escapeHtml(question.sourceLabel)}</a></p>` : ""}
    ${question.followUps ? '<p class="question-guide"><strong>Umbrella question</strong><br>' + escapeHtml(question.guide) + '</p>' : ""}
    <div class="answer-text"></div><div class="phase-disclosures" hidden></div>
    <div class="table-wrap"><table><thead><tr><th>Phase</th><th>What to recall</th></tr></thead><tbody></tbody></table></div>
-   <p class="hint" aria-live="polite"></p><div class="blank-cue" hidden><div class="toolbar"><button type="button" class="blank-next">Show first heading</button><button type="button" class="blank-reset" hidden>Start over</button></div><p class="blank-current" role="status" aria-live="polite" aria-atomic="true"></p></div><div class="recording-panel" id="${audioId}"><p class="recording-status" role="status"></p><div class="recording-takes" aria-label="Recorded takes"></div></div>
+   <p class="hint" aria-live="polite"></p><div class="recording-panel" id="${audioId}"><p class="recording-status" role="status"></p><div class="recording-takes" aria-label="Recorded takes"></div></div>
    ${question.followUps ? '<section class="follow-up-practice"><h3>DEIS follow-on questions</h3><p>A follow-on picks one issue. Answer that issue with what you would do and how you would know it helped.</p></section><p class="sources"><a href="https://assets.gov.ie/static/documents/e013d269/Circular_School_Self_Evaluation_SSE_The_Next_Phase_0084_2026.pdf#page=2" target="_blank" rel="noopener">Department guidance on DEIS action planning</a></p>' : ""}
    ${question === school ? "<details class=\"practice-bank\"><summary>LCVP and LCA: what’s the difference?</summary><div class=\"bank-body\"><p><strong>L-C-V-P</strong> (Leaving Certificate Vocational Programme): the established Leaving Certificate with Link Modules on work and enterprise. The new <em>Life, Community and Work</em> specification starts with September 2026 fifth years, replacing the old programme for that cohort.</p><p><strong>L-C-A</strong> (Leaving Certificate Applied): a separate practical two-year Leaving Certificate programme; students earn credits across four sessions.</p><p><a href=\"https://www.curriculumonline.ie/senior-cycle/leaving-certificate-vocational-programme-%28lcvp%29/\" target=\"_blank\" rel=\"noopener\">NCCA: LCVP and Life, Community and Work</a> · <a href=\"https://www.curriculumonline.ie/senior-cycle/lca/\" target=\"_blank\" rel=\"noopener\">NCCA: LCA</a></p></div></details>" + ennisSources : ""}
   </section>`;
@@ -615,6 +616,9 @@ function makeQuestionCard(question) {
  }
  cueNext.addEventListener("click",()=>{if(blankIndex+1<blankHeadings.length){blankIndex++;paintBlankCue();if(cueNext.disabled)cueReset.focus();}});
  cueReset.addEventListener("click",()=>{blankIndex=-1;paintBlankCue();cueNext.focus();});
+ const stepButton=panel.querySelector('[data-action="step-by-step"]');
+ stepButton.hidden=!blankHeadings.length;
+ stepButton.addEventListener("click",()=>{displayRecallMode(panel,"blank");cueNext.focus();});
  cueBox.addEventListener("reset-blank-cue",()=>{blankIndex=-1;paintBlankCue();});
  if(!blankHeadings.length)cueBox.dataset.empty="true";
  for (const button of card.querySelectorAll("[data-mode]")) {
