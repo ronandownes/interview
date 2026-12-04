@@ -126,6 +126,7 @@ body.audio-dock-open footer{padding-bottom:105px}
 .prompt-tag{display:inline-block;font:600 .68rem system-ui;padding:2px 6px;border-radius:20px;background:#eef3f6;color:#425564;vertical-align:middle;white-space:nowrap}
 .blank-cue{margin:.35rem 0 .75rem}.blank-current{font-size:1.08rem;font-weight:700;margin:.5rem 0 0}.blank-current:empty{margin:0}.blank-cue button:disabled{opacity:.55}
 .open-answer-mode{display:inline-flex;align-items:center;gap:6px;font-size:.86rem}.open-answer-mode select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 7px}.open-answer-mode select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.cue-index{border:1px solid var(--line);border-radius:12px;background:#fff;margin:0 0 16px;padding:10px 12px}.cue-index summary{color:var(--blue);font-weight:750;cursor:pointer;width:max-content}.cue-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.cue-controls select{font:inherit;max-width:100%}.cue-hint{margin:0 0 8px;color:var(--muted);font-size:.875rem}.cue-letters{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.cue-letters button,.cue-word{font:inherit;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:7px;cursor:pointer;min-height:36px;padding:4px 9px}.cue-letters button:disabled{opacity:.42;cursor:default}.cue-letters button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}.cue-letters button:focus-visible,.cue-word:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.cue-list{max-height:34vh;overflow:auto;scrollbar-width:thin;margin:0;padding:2px;list-style:none;display:flex;gap:6px;flex-wrap:wrap}.cue-list li{margin:0}.cue-word{text-align:left}.cue-index .cue-subtitle{color:var(--muted);margin:0;font-size:.83rem}@media(max-width:620px){.cue-letters button{min-width:40px;min-height:40px}}
 </style>
 </head>
 <body>
@@ -134,6 +135,14 @@ body.audio-dock-open footer{padding-bottom:105px}
   <nav class="domain-nav" id="domains" aria-label="Interview domains"></nav>
 </header>
 <main>
+<details class="cue-index" id="cue-index">
+ <summary>A–Z cues</summary>
+ <div class="cue-controls"><label for="cue-scope">Questions:</label><select id="cue-scope"><option value="ennis">Ennis · 4 Dec</option><option value="all">All questions</option></select></div>
+ <p class="cue-hint">Press or tap a letter, then choose a cue. Answers stay closed.</p>
+ <div class="cue-letters" id="cue-letters" aria-label="Jump to a letter"></div>
+ <p class="cue-subtitle" id="cue-count" aria-live="polite"></p>
+ <ul class="cue-list" id="cue-list" aria-label="Question cues"></ul>
+</details>
 <details class="quick-glossary" id="glossary"><summary>Glossary</summary><dl><div id="glossary-transition"><dt>Transition</dt><dd>A change between routines or activities, such as entering, moving from pair work to individual work, or putting materials away. Short teaching phases are related, but not the same as quick transitions.</dd></div><div id="glossary-scheme"><dt>Scheme of work</dt><dd>A sequence of what will be taught, when, with which resources and how progress will be checked. A programme plan also sets broader aims, priorities and responsibilities.</dd></div><div id="glossary-hinge"><dt>Hinge question</dt><dd>A short check at a decision point. The answers tell you whether to continue, clarify or reteach.</dd></div><div id="glossary-adaptive"><dt>Adaptive practice</dt><dd>The next question adjusts in response to recent answers. A summative check instead records independent performance against agreed criteria.</dd></div><div><dt>JCSP</dt><dd>Junior Certificate School Programme, a support programme within Junior Cycle.</dd></div><div><dt>DEIS</dt><dd>Delivering Equality of Opportunity in Schools.</dd></div></dl></details>
   <details class="quick-glossary" id="school-policies"><summary>Policies</summary><dl><div><dt>Ennis policy index</dt><dd><a href="https://ecc.harmonyrowcampus.com/our-school/policies/" target="_blank" rel="noopener">All published school policies</a></dd></div><div><dt>Code of Behaviour</dt><dd><a href="https://ecc.harmonyrowcampus.com/wp-content/uploads/2026/10/Code-of-Behaviour.pdf#page=6" target="_blank" rel="noopener">Official Code, positive behaviour and response</a></dd></div><div><dt>Bí Cineálta</dt><dd><a href="https://ecc.harmonyrowcampus.com/wp-content/uploads/2026/10/Bi-Cinealta-Policy.pdf#page=8" target="_blank" rel="noopener">Official bullying policy</a></dd></div><div><dt>Child safeguarding</dt><dd><a href="https://ecc.harmonyrowcampus.com/our-school/child-safeguarding/" target="_blank" rel="noopener">School safeguarding statement and contacts</a></dd></div><div><dt>Special classes</dt><dd><a href="https://ecc.harmonyrowcampus.com/wp-content/uploads/2025/10/Ennis-Community-College-Gaelcholaiste-an-Chlair-Draft-Admissions-Policy-2026_27.pdf#page=39" target="_blank" rel="noopener">Joint admissions policy, special classes</a></dd></div><div><dt>Data protection</dt><dd><a href="https://lcetb.ie/data-protection/" target="_blank" rel="noopener">LCETB notices and policies</a></dd></div></dl></details>
   <div class="section-head">
@@ -456,7 +465,7 @@ const ennisActualInterview = [
   {
     "id": "ennis-interview-2026-12-04-5",
     "domainIndex": 2,
-    "question": "How would you win over a reluctant first-year student who believes they are useless at Maths?",
+    "question": "How would you deal with a reluctant first-year student who says they hate Maths?",
     "rows": [
       [
         "Listen first",
@@ -851,7 +860,7 @@ defaultModeSelect.addEventListener("change",()=>{
 });
 const promptToggle=document.getElementById("show-prompts");
 promptToggle.addEventListener("click",()=>{showPrompts=!showPrompts;render();});
-function render() {
+function render(cueId = '') {
  pauseListening();
  closeQuestionScreen();
  renderDomains();
@@ -859,7 +868,7 @@ function render() {
  const domainEntries = questions.filter(question => canonicalDomain(question.domain) === activeDomain);
  const promptCount=domainEntries.filter(question=>question.promptOnly).length;
  const linkedId=location.hash.slice(1).split("/")[0];
- const entries=domainEntries.filter(question=>showPrompts||!question.promptOnly||question.id===linkedId);
+ const entries=domainEntries.filter(question=>showPrompts||!question.promptOnly||question.id===linkedId||question.id===cueId);
  entries.sort((a,b)=>Number(b.id.startsWith("kilmallock-top-"))-Number(a.id.startsWith("kilmallock-top-")));
  promptToggle.hidden=!promptCount;
  promptToggle.textContent=showPrompts?"Hide prompts":"Show prompts ("+promptCount+")";
@@ -1410,6 +1419,70 @@ document.addEventListener("fullscreenchange", () => {
  if (state && !state.dialog && document.fullscreenElement !== state.card) clearQuestionScreen(state);
 });
 
+
+function setupAlphabetCues(){
+ const index=document.getElementById("cue-index"), scope=document.getElementById("cue-scope"), 
+       letters=document.getElementById("cue-letters"), list=document.getElementById("cue-list"), status=document.getElementById("cue-count");
+ const overrides = new Map(ennisActualInterview.map((q,i)=>[q.id,["Confidentiality","Data","Identity","Motivation","Reluctant","Differentiation","Assessment","Inclusion","DEIS","Levels","Contribution"][i]]));
+ const filler = new Set("a about all an and any are as at be both by can could did do does for from get give have how i in is it into me means of on one or our school some student students teachers teaching that the them they this to up use we what when where which who why will with would you your describe explain support tell".split(" "));
+ function cue(q){
+  if(overrides.has(q.id)) return overrides.get(q.id);
+  const words=q.question.match(/[\p{L}][\p{L}'’.-]*/gu)||[];
+  const word=words.find(w=>w.length>2 && !filler.has(w.toLowerCase())) || words[0] || "Question";
+  return word[0].toLocaleUpperCase("en-IE")+word.slice(1).replace(/[.-]+$/,"");
+ }
+ const catalogue=questions.map(question=>({question, word:cue(question)})).map(x=>({...x,letter:x.word[0].normalize("NFD")[0].toUpperCase()})).sort((a,b)=>a.word.localeCompare(b.word,"en-IE")||a.question.question.localeCompare(b.question.question,"en-IE"));
+ let filtered=[],selected="",letterButtons=new Map();
+ function showQuestion(q){
+  activeDomain=canonicalDomain(q.domain);
+  render(q.id);
+  const card=document.getElementById(q.id);
+  card?.querySelector(".question-toggle")?.focus({preventScroll:true});
+  card?.scrollIntoView({block:"start"});
+ }
+ function refresh(){
+  filtered=catalogue.filter(x=>scope.value==="all"||overrides.has(x.question.id));
+  for (const [letter,b] of letterButtons) b.disabled=!filtered.some(x=>x.letter===letter);
+  showLetter("");
+ }
+ function showLetter(letter,focus=false){
+  selected=letter;
+  for (const [value,b] of letterButtons) b.setAttribute("aria-pressed",String(value===selected));
+  const rows=filtered.filter(x=>!letter||x.letter===letter);
+  list.replaceChildren();
+  for (const {question,word} of rows){
+   const li=document.createElement("li"), b=document.createElement("button");
+   b.type="button";b.className="cue-word";b.textContent=word;b.title=question.question;b.setAttribute("aria-label",word+": "+question.question);
+   b.addEventListener("click",()=>showQuestion(question));li.append(b);list.append(li);
+  }
+  status.textContent=(letter?letter+" · ":"")+rows.length+" cue"+(rows.length===1?"":"s");
+  list.scrollTop=0;
+  if(focus) {
+   const first=list.querySelector("button");
+   first?.focus({preventScroll:true});
+   first?.scrollIntoView({block:"nearest"});
+  }
+ }
+ for(const letter of "ABCDEFGHIJKLMNOPQRSTUVWXYZ"){
+  const b=document.createElement("button");
+  b.type="button";b.textContent=letter;b.setAttribute("aria-label","Jump to "+letter);
+  b.addEventListener("click",()=>showLetter(selected===letter?"":letter,true));letters.append(b);letterButtons.set(letter,b);
+ }
+ scope.addEventListener("change",refresh);
+ document.addEventListener("keydown",event=>{
+  if(!index.open||event.defaultPrevented||event.isComposing||event.repeat||event.altKey||event.ctrlKey||event.metaKey||
+     event.target.closest?.('input,textarea,select,[contenteditable="true"],[role="textbox"],dialog'))return;
+  if(!/^[a-z]$/i.test(event.key))return;
+  const letter=event.key.toUpperCase();
+  if(!letterButtons.get(letter)?.disabled){
+   event.preventDefault();showLetter(letter,true);
+  }
+ });
+ if(location.hash==="#cue-index")index.open=true;
+ window.addEventListener("hashchange",()=>{if(location.hash==="#cue-index")index.open=true;});
+ refresh();
+}
+setupAlphabetCues();
 bindAudioControls(document.getElementById("audio-dock"));
 setupSearch();
 window.addEventListener("pagehide",()=>{if(activePlayback)savePausedAudio(playbackPoint(activePlayback));});
