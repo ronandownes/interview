@@ -125,6 +125,7 @@ body.audio-dock-open footer{padding-bottom:105px}
 .quick-glossary{margin:8px 0 2px;color:var(--ink)}.quick-glossary summary{cursor:pointer;width:max-content;font-weight:650;font-size:.88rem}.quick-glossary dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px 12px}.quick-glossary dt{font-weight:700}.quick-glossary dd{margin:0;font-size:.88rem}.quick-glossary dl>div{border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}.being-read{background:#fff1b7!important;color:#182a36!important;outline:2px solid #d4ae39;outline-offset:-2px;border-radius:4px}#audio-speed{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:4px}
 .prompt-tag{display:inline-block;font:600 .68rem system-ui;padding:2px 6px;border-radius:20px;background:#eef3f6;color:#425564;vertical-align:middle;white-space:nowrap}
 .blank-cue{margin:.35rem 0 .75rem}.blank-current{font-size:1.08rem;font-weight:700;margin:.5rem 0 0}.blank-current:empty{margin:0}.blank-cue button:disabled{opacity:.55}
+.open-answer-mode{display:inline-flex;align-items:center;gap:6px;font-size:.86rem}.open-answer-mode select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 7px}.open-answer-mode select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -136,7 +137,7 @@ body.audio-dock-open footer{padding-bottom:105px}
 <details class="quick-glossary" id="glossary"><summary>Glossary</summary><dl><div id="glossary-transition"><dt>Transition</dt><dd>A change between routines or activities, such as entering, moving from pair work to individual work, or putting materials away. Short teaching phases are related, but not the same as quick transitions.</dd></div><div id="glossary-scheme"><dt>Scheme of work</dt><dd>A sequence of what will be taught, when, with which resources and how progress will be checked. A programme plan also sets broader aims, priorities and responsibilities.</dd></div><div id="glossary-hinge"><dt>Hinge question</dt><dd>A short check at a decision point. The answers tell you whether to continue, clarify or reteach.</dd></div><div id="glossary-adaptive"><dt>Adaptive practice</dt><dd>The next question adjusts in response to recent answers. A summative check instead records independent performance against agreed criteria.</dd></div><div><dt>JCSP</dt><dd>Junior Certificate School Programme, a support programme within Junior Cycle.</dd></div><div><dt>DEIS</dt><dd>Delivering Equality of Opportunity in Schools.</dd></div></dl></details>
   <div class="section-head">
     <div><p class="eyebrow">Current domain</p><h2 id="domain-title"></h2></div>
-    <div class="domain-actions"><div class="counter" id="domain-count"></div><button id="show-prompts" type="button" aria-pressed="false" aria-controls="question-area">Show prompts</button><button id="collapse-all" type="button" aria-controls="question-area">Collapse all</button></div>
+    <div class="domain-actions"><div class="counter" id="domain-count"></div><button id="show-prompts" type="button" aria-pressed="false" aria-controls="question-area">Show prompts</button><label class="open-answer-mode">Open answers in <select id="default-answer-mode"><option value="headings">Headings</option><option value="full">Full</option><option value="blank">Blank</option></select></label><button id="collapse-all" type="button" aria-controls="question-area">Collapse all</button></div>
   </div>
   <div id="question-area"></div>
 </main>
@@ -476,6 +477,19 @@ function addPracticeBanks(entries) {
 }
 
 let showPrompts=false;
+const recallModes=["headings","full","blank"];
+let defaultRecallMode="headings";
+try{const saved=localStorage.getItem("interview-default-answer-mode");if(recallModes.includes(saved))defaultRecallMode=saved;}catch{}
+const defaultModeSelect=document.getElementById("default-answer-mode");
+defaultModeSelect.value=defaultRecallMode;
+defaultModeSelect.addEventListener("change",()=>{
+ const mode=defaultModeSelect.value;if(!recallModes.includes(mode))return;
+ defaultRecallMode=mode;
+ try{localStorage.setItem("interview-default-answer-mode",mode);}catch{}
+ for(const panel of document.querySelectorAll(".answer:not([hidden])")) {
+  if(panel.querySelector('[data-mode="full"]:not([hidden])'))displayRecallMode(panel,mode);
+ }
+});
 const promptToggle=document.getElementById("show-prompts");
 promptToggle.addEventListener("click",()=>{showPrompts=!showPrompts;render();});
 function render() {
@@ -490,7 +504,9 @@ function render() {
  promptToggle.hidden=!promptCount;
  promptToggle.textContent=showPrompts?"Hide prompts":"Show prompts ("+promptCount+")";
  promptToggle.setAttribute("aria-pressed",String(showPrompts));
- count.textContent = entries.length + (entries.length === 1 ? " question" : " questions");
+ const visiblePrompts=entries.filter(question=>question.promptOnly).length;
+ const preparedCount=entries.length-visiblePrompts;
+ count.textContent=preparedCount+" with answers"+(visiblePrompts?" · "+visiblePrompts+" prompt"+(visiblePrompts===1?"":"s")+" only":"");
  area.replaceChildren();
  if (entries.length === 0) {
   area.innerHTML = '<div class="notice"><strong>No questions added here yet.</strong>We’ll add this domain one question at a time, when you’re ready to work on it.</div>';
@@ -541,7 +557,7 @@ function makeQuestionCard(question) {
  const toggle = card.querySelector(".question-toggle");
  toggle.addEventListener("click", () => {
   const opening=panel.hidden;
-  if(opening){for(const other of document.querySelectorAll('.question-toggle[aria-expanded="true"]'))if(other!==toggle)other.click();}
+  if(opening){for(const other of document.querySelectorAll('.question-toggle[aria-expanded="true"]'))if(other!==toggle)other.click();if(!question.promptOnly)displayRecallMode(panel,defaultRecallMode);}
   panel.hidden = !opening;
   toggle.setAttribute("aria-expanded", String(opening));
   if (panel.hidden) { if (activePlayback?.questionId === question.id) pauseListening(); closeQuestionScreen(card); }
@@ -611,7 +627,7 @@ function makeQuestionCard(question) {
  setRecordButton(record,activeRecordingQuestion===question.id && activeRecorder?.state==="recording");
  record.addEventListener("click", () => recordToggle(recordId, audioId, question.id));
  showTakes(card.querySelector(".recording-takes"),question.id);
- displayRecallMode(panel, "full");
+ displayRecallMode(panel,question.promptOnly?"full":defaultRecallMode);
  if(question.promptOnly){for(const x of panel.querySelectorAll("[data-mode],.audio-row,.answer-text,.phase-disclosures,.table-wrap"))x.hidden=true;panel.querySelector(".hint").textContent="Practise your own answer aloud.";} 
  return card;
 }
