@@ -124,6 +124,7 @@ body.audio-dock-open footer{padding-bottom:105px}
 
 .quick-glossary{margin:8px 0 2px;color:var(--ink)}.quick-glossary summary{cursor:pointer;width:max-content;font-weight:650;font-size:.88rem}.quick-glossary dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px 12px}.quick-glossary dt{font-weight:700}.quick-glossary dd{margin:0;font-size:.88rem}.quick-glossary dl>div{border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}.being-read{background:#fff1b7!important;color:#182a36!important;outline:2px solid #d4ae39;outline-offset:-2px;border-radius:4px}#audio-speed{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:4px}
 .prompt-tag{display:inline-block;font:600 .68rem system-ui;padding:2px 6px;border-radius:20px;background:#eef3f6;color:#425564;vertical-align:middle;white-space:nowrap}
+.blank-cue{margin:.35rem 0 .75rem}.blank-current{font-size:1.08rem;font-weight:700;margin:.5rem 0 0}.blank-current:empty{margin:0}.blank-cue button:disabled{opacity:.55}
 </style>
 </head>
 <body>
@@ -532,7 +533,7 @@ function makeQuestionCard(question) {
    ${question.followUps ? '<p class="question-guide"><strong>Umbrella question</strong><br>' + escapeHtml(question.guide) + '</p>' : ""}
    <div class="answer-text"></div><div class="phase-disclosures" hidden></div>
    <div class="table-wrap"><table><thead><tr><th>Phase</th><th>What to recall</th></tr></thead><tbody></tbody></table></div>
-   <p class="hint" aria-live="polite"></p><div class="recording-panel" id="${audioId}"><p class="recording-status" role="status"></p><div class="recording-takes" aria-label="Recorded takes"></div></div>
+   <p class="hint" aria-live="polite"></p><div class="blank-cue" hidden><div class="toolbar"><button type="button" class="blank-next">Show first heading</button><button type="button" class="blank-reset" hidden>Start over</button></div><p class="blank-current" role="status" aria-live="polite" aria-atomic="true"></p></div><div class="recording-panel" id="${audioId}"><p class="recording-status" role="status"></p><div class="recording-takes" aria-label="Recorded takes"></div></div>
    ${question.followUps ? '<section class="follow-up-practice"><h3>DEIS follow-on questions</h3><p>A follow-on picks one issue. Answer that issue with what you would do and how you would know it helped.</p></section><p class="sources"><a href="https://assets.gov.ie/static/documents/e013d269/Circular_School_Self_Evaluation_SSE_The_Next_Phase_0084_2026.pdf#page=2" target="_blank" rel="noopener">Department guidance on DEIS action planning</a></p>' : ""}
    ${question === school ? "<details class=\"practice-bank\"><summary>LCVP and LCA: what’s the difference?</summary><div class=\"bank-body\"><p><strong>L-C-V-P</strong> (Leaving Certificate Vocational Programme): the established Leaving Certificate with Link Modules on work and enterprise. The new <em>Life, Community and Work</em> specification starts with September 2026 fifth years, replacing the old programme for that cohort.</p><p><strong>L-C-A</strong> (Leaving Certificate Applied): a separate practical two-year Leaving Certificate programme; students earn credits across four sessions.</p><p><a href=\"https://www.curriculumonline.ie/senior-cycle/leaving-certificate-vocational-programme-%28lcvp%29/\" target=\"_blank\" rel=\"noopener\">NCCA: LCVP and Life, Community and Work</a> · <a href=\"https://www.curriculumonline.ie/senior-cycle/lca/\" target=\"_blank\" rel=\"noopener\">NCCA: LCA</a></p></div></details>" + ennisSources : ""}
   </section>`;
@@ -586,6 +587,20 @@ function makeQuestionCard(question) {
    followUps.appendChild(details);
   });
  }
+ const cueBox=panel.querySelector(".blank-cue");
+ const cueNext=cueBox.querySelector(".blank-next"),cueReset=cueBox.querySelector(".blank-reset"),cueCurrent=cueBox.querySelector(".blank-current");
+ const blankHeadings=question.rows.map(([heading])=>heading);
+ let blankIndex=-1;
+ function paintBlankCue(){
+  cueCurrent.textContent=blankIndex<0?"":(blankIndex+1)+" of "+blankHeadings.length+": "+blankHeadings[blankIndex];
+  cueNext.textContent=blankIndex<0?"Show first heading":"Show next heading";
+  cueNext.disabled=blankIndex>=blankHeadings.length-1;
+  cueReset.hidden=blankIndex<0;
+ }
+ cueNext.addEventListener("click",()=>{if(blankIndex+1<blankHeadings.length){blankIndex++;paintBlankCue();if(cueNext.disabled)cueReset.focus();}});
+ cueReset.addEventListener("click",()=>{blankIndex=-1;paintBlankCue();cueNext.focus();});
+ cueBox.addEventListener("reset-blank-cue",()=>{blankIndex=-1;paintBlankCue();});
+ if(!blankHeadings.length)cueBox.dataset.empty="true";
  for (const button of card.querySelectorAll("[data-mode]")) {
   button.addEventListener("click", () => displayRecallMode(panel, button.dataset.mode));
  }
@@ -630,7 +645,10 @@ function displayRecallMode(panel, mode) {
  const framework = panel.querySelector(".ty-framework");
  if (framework) framework.hidden = mode !== "full";
  const table = panel.querySelector(".table-wrap");
- table.hidden = mode === "headings";
+ table.hidden = mode !== "full";
+ const blankCue=panel.querySelector(".blank-cue");
+ blankCue.hidden=mode!=="blank" || blankCue.dataset.empty==="true";
+ if(!blankCue.hidden)blankCue.dispatchEvent(new Event("reset-blank-cue"));
  for (const cell of table.querySelectorAll("tbody th, tbody td")) {
   cell.hidden = mode === "blank";
  }
@@ -645,7 +663,7 @@ function displayRecallMode(panel, mode) {
  const hints = {
   full: "Read the answer, then try it from the phase headings.",
   headings: "Select a heading to reveal its part of the answer.",
-  blank: "Say the answer aloud from memory."
+  blank: "Try it from memory. Reveal one heading at a time if you need it."
  };
  panel.querySelector(".hint").textContent = hints[mode];
  if (activePlayback?.kind==="speech" && activePlayback.questionId===panel.closest(".card")?.id) pauseListening();
