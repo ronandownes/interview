@@ -1,0 +1,13 @@
+cue: Relevance
+question: How do you make Maths relevant to pupils’ lives?
+answer:
+  - I use contexts pupils know, but I want the context to lead to genuine Maths. With a group interested in rugby, we compared sprint speeds and press-up counts. The sprint-speed distribution looked more like a bell; the press-ups were much flatter in our sample. That surprised us, and it gave us a real reason to compare the graphs and ask whether a normal model was appropriate. I wouldn’t tell pupils every set of data should fit a bell curve.
+headings:
+  - heading: Start with their context
+    recall: Use an activity pupils recognise. In rugby training, measure sprint speeds and count press-ups.
+  - heading: Compare the data
+    recall: Graph both on appropriate axes. The sprint speeds were closer to a bell shape; the press-ups were much flatter in our sample.
+  - heading: Ask why
+    recall: Have students explain what surprised them, check the bin widths and sample size, and decide whether a normal model is sensible.
+domain: Teaching and Learning
+position: 39

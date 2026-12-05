@@ -1,0 +1,13 @@
+cue: Units
+question: How do you structure a unit e.g., 5th Year Subject (SOW)?
+answer:
+  - I start with the Leaving Cert learning outcomes and agree what pupils should be able to do independently. With Fifth Year complex numbers, I’d check coordinate knowledge and the meaning of i squared, then connect a + bi with the Argand diagram. I’d sequence operations, modulus and conjugation so the algebra and geometry reinforce each other. I’d use a hinge question along the way and a short independent task at the end, then adjust the next unit from what I see.
+headings:
+  - heading: Choose the outcomes
+    recall: For Fifth Year, agree the learning outcomes, prior knowledge and evidence with the department.
+  - heading: Sequence the ideas
+    recall: For complex numbers, link a + bi and the Argand diagram; teach operations next, then connect modulus and conjugation to the geometry.
+  - heading: Check and adapt
+    recall: Use a hinge question, independent practice and a short end-of-unit check. Adjust the pace or scaffold from the evidence.
+domain: Curriculum and Planning
+position: 174

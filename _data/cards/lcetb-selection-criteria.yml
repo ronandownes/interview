@@ -1,0 +1,17 @@
+cue: Criteria
+question: What are the criteria of assessment for this job?
+answer:
+  - The four criteria are Professional Qualifications; Interpersonal Communication Skills; Capacity to Contribute to the Overall Development of a Learning Organisation; and Relevant Experience.
+headings:
+  - heading: Professional Qualifications
+    recall: Show qualifications and subject expertise.
+  - heading: Interpersonal Communication Skills
+    recall: Show listening, relationships and effective communication.
+  - heading: Capacity to Contribute to the Overall Development of a Learning Organisation
+    recall: Show collaboration, initiative and a wider-school contribution.
+  - heading: Relevant Experience
+    recall: Give a concrete example from your teaching career.
+sourceLabel: Four evidence cards in EM
+sourceHref: '#ennis-professional-qualifications'
+domain: Professional Responsibilities and Reflective Practice
+position: 76

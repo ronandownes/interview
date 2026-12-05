@@ -1,0 +1,19 @@
+cue: Rigour
+question: How would you keep mathematical rigour in Senior Cycle assessment reform?
+answer:
+  - I welcome investigating data and patterns, but I wouldn’t trade away algebraic independence. Finding a solution, checking it and explaining why there are no others are different skills. The draft still lists the quadratic formula, factorisation and completing the square; I’d like the outcome to make independent solving explicit as well.
+  - I’d also keep some complex numbers at Higher Level. x² + 1 = 0 has no real solution, but it does have complex solutions. That is a powerful way for pupils to understand that the number system matters.
+  - My data analytics background helps me bring suitable public secondary datasets into class, such as rainfall or wind. Pupils check where the data came from, choose a display, and explain what they can and cannot conclude. That builds naturally from Junior Cycle CBAs.
+headings:
+  - heading: Keep solving explicit
+    recall: The draft lists factorisation, completing the square and the quadratic formula. Its outcome emphasises justifying proposed solutions. I want finding solutions independently and checking that none were missed to remain explicit.
+  - heading: Preserve mathematical depth
+    recall: Over the reals, x² + 1 = 0 has no solution. Over the complex numbers, it has two. That makes the choice of number system meaningful, and it is why I would retain some complex numbers at Higher Level.
+  - heading: Build from Junior Cycle
+    recall: Carry the habits from Mathematical Investigation and Statistical Investigation into normal Fifth Year lessons. Use suitable public datasets, such as rainfall or wind, and ask pupils to check the source, choose a display and justify what the evidence supports.
+  - heading: Protect fairness
+    recall: The draft weighting is 60% written, 30% data, 10% pattern. Make sure pupils get fair access to tools, practice and agreed accommodations.
+sourceLabel: 'NCCA consultation draft: Higher Level algebra outcomes'
+sourceHref: https://ncca.ie/media/vdzd5rvk/draft-specification-for-lc-mathematics-hl_ol-for-consultation.pdf#page=22
+domain: Assessment and Feedback
+position: 42

@@ -1,0 +1,13 @@
+cue: Problems
+question: How do you teach Maths through problem-solving?
+answer:
+  - I give pupils an accessible problem before naming the rule. For example, how could you count a four-by-seven grid without going one square at a time? We compare their splits and show how the areas match the numerical expressions. Then we generalise to algebra and I give them a new example to explain independently. That makes the connection between representations explicit, which is the aim of Junior Cycle U.4.
+headings:
+  - heading: Start with a problem
+    recall: Ask how to find the total in a 4-by-7 grid without counting every square.
+  - heading: Compare representations
+    recall: Compare pupils’ splits, label the same areas, and record an equation. Ask what changed and what stayed the same.
+  - heading: Generalise and transfer
+    recall: Move to letters and ask pupils to explain why each term is multiplied. Check a fresh task without the grid.
+domain: Teaching and Learning
+position: 75

@@ -1,0 +1,17 @@
+cue: Strategy
+question: How would you help develop the school’s Digital Learning Plan?
+answer:
+  - I’d start with one learning need, not a list of apps. I’d work with the Maths department and use the Digital Learning Framework to agree what progress would look like. For example, pupils could predict, test and explain how changing the constant moves a quadratic. I’d check what they can then explain without the slider, share the results with colleagues and agree what to refine. I’d use the school’s approved systems and apply the same care to any use of AI.
+headings:
+  - heading: Choose one learning need
+    recall: Use the DLF teaching and learning standards to agree a specific pupil outcome with colleagues, for example explaining how a coefficient changes the graph.
+  - heading: Trial an approved tool
+    recall: Build a short predict–test–explain task with Desmos or an embedded slider. Check access and share it through the approved school platform.
+  - heading: Check evidence and share
+    recall: Compare pupils’ explanations before and after the task and check independent transfer. Agree what to keep or change with the department.
+  - heading: Use AI responsibly
+    recall: If school policy allows it, use approved AI to draft practice variants. Check the maths and keep identifiable pupil information out.
+sourceLabel: 'Post-primary Digital Learning Framework: learner outcomes and Standard 3.2'
+sourceHref: https://www.dlplanning.ie/post-primary/
+domain: Teaching and Learning
+position: 85

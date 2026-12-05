@@ -1,0 +1,26 @@
+cue: Digital
+question: How do you use digital tools to assess Maths learning?
+answer:
+  - I use a short digital task when it gives me evidence I can act on. Pupils work at their own pace in GeoGebra; I use the responses to spot where they’re getting stuck. In Google Classroom I can look back at submitted work, but a submission isn’t evidence of understanding by itself. I check the maths, adjust the next lesson, and ask pupils to try a fresh question without a prompt.
+  - In Sixth Year, pupils have paper or a worksheet in front of them and the computer alongside. I can ask them to sketch or work something out first, then use Desmos to check a graph and explain any difference. The graph is evidence to discuss, not a substitute for the working.
+  - 'Some of my maths apps use adaptive practice: if a pupil is getting stuck, the next example can be simpler; when the pupil is secure, the challenge increases. I don’t confuse that with summative assessment, where I want an independent attempt on shared criteria.'
+headings:
+  - heading: Set a specific task
+    recall: Give a short GeoGebra or maths-app task on one skill, with a follow-up that asks students to explain their approach.
+  - heading: Read the responses
+    recall: In GeoGebra Classroom, check who is on each task and look at the answers where the activity shows them. In Google Classroom, review the actual work, not just submission status.
+  - heading: Adaptive practice
+    recall: In my own adaptive tasks, difficulty changes in response to recent answers. I look at the pattern of right and wrong answers, then check independently that the pupil can transfer the skill.
+  - heading: Adjust and recheck
+    recall: If the same error comes up, reteach it, perhaps with a diagram or grid. Set a fresh independent question to see whether it transferred.
+  - heading: Show progress
+    recall: Compare work on the same skill across lessons or terms, privately, using approved systems.
+  - heading: Verify with Desmos
+    recall: In Sixth Year, pupils can work on paper and use Desmos beside them to check a graph or test a prediction. Ask them to explain any discrepancy.
+followUps:
+  - question: What does the Digital Learning Framework say about assessment?
+    answer: Standard 3.2 connects digital tools to differentiated learning, ethical monitoring of progress and assessment for and of learning. I use responses from an approved tool to spot a misconception and adapt the next lesson, then use an independent task to confirm what pupils can do.
+  - question: What evidence do you get from Google Classroom and GeoGebra Classroom?
+    answer: Google Classroom shows submission status and recorded marks. GeoGebra Classroom can show pupils’ live task progress and individual answers. In adaptive practice, short question variants and immediate feedback let pupils have another go. I use approved systems and check selected working and a fresh independent answer; a score alone isn’t proof of understanding.
+domain: Assessment and Feedback
+position: 43

@@ -1,0 +1,26 @@
+cue: ICT
+question: If I walked into your mathematics classroom, how would I see ICT being used to support teaching and learning?
+answer:
+  - I use technology to make a mathematical change visible and give pupils control of it. For a quadratic, the worked example is on the worksheet, so they don’t have to copy it. I ask what will happen if only the constant changes, then pupils move the slider themselves and explain what they see. If a pupil isn’t sure, the slider gives them a way into the reasoning.
+  - I share the resources through the school’s approved Classroom. My practice apps give immediate feedback, and I use AI to draft fresh exam-style questions, checking them myself and keeping pupil data out of it. I gradually remove the scaffold and check whether pupils can explain a fresh example independently.
+headings:
+  - heading: Predict, move, explain
+    recall: The worked example is on the worksheet, so pupils don’t have to copy it. I ask them to predict what happens if only the constant changes, then they move the slider themselves and explain why the graph shifts vertically.
+  - heading: Feedback and next level
+    recall: In my factorising and SOHCAHTOA apps, pupils try a step, get immediate feedback and progress when ready. I use recorded attempts where available. My calculator also lets pupils compare exact and rounded answers; I shared it with colleagues across subjects.
+  - heading: Share safely, vary practice
+    recall: I share pupil resources through the school’s approved Classroom. I use AI for fresh exam-style variants, never identifiable pupil information, and check the maths and level myself.
+  - heading: Check independence
+    recall: I finish with a fresh problem without the digital scaffold. Can the pupil choose a method and explain why it works?
+guide: Kilmallock interview · Question 7
+followUps:
+  - question: Can you give another example of a tool you’ve built and shared?
+    answer: I made and shared a calculator with colleagues across Maths, Business, Accounting and Chemistry. Pupils can compare exact and rounded forms quickly, so we can talk about when each form is appropriate rather than spending the lesson on button presses.
+  - question: How do you link graphing to an exam problem?
+    answer: Pupils enter the line and parabola themselves in Desmos and check where they intersect. Then they explain why the same x-value makes the two expressions equal.
+  - question: How does that fit the Digital Learning Framework (DLF)?
+    answer: The post-primary framework expects active engagement in challenging learning, not just device use. Pupils predict how the graph will move, test it with the slider and explain the change. I use a fresh task without the slider to check whether their understanding transfers.
+sourceLabel: '2023 Leaving Cert Ordinary Level Maths, Paper 2: CAMOGIE counting question'
+sourceHref: https://archive.maths.nuim.ie/staff/dmalone/StateExamPapers/Maths-LC-O-2023-P2.pdf#page=8
+domain: Teaching and Learning
+position: 44

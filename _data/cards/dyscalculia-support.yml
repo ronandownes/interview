@@ -1,0 +1,15 @@
+cue: Dyscalculia
+question: How do you support a pupil with dyscalculia?
+answer:
+  - Dyscalculia can affect how a pupil works with numbers; it doesn’t tell me how intelligent they are. I start by making number visible with dot patterns, a number line or a place-value layout. I explicitly connect the words, the picture and the symbols. Then I revisit the idea briefly and often, in slightly different contexts, and check they can do a fresh example independently before fading support.
+headings:
+  - heading: Number sense and recall
+    recall: Comparing quantities, recalling number facts or interpreting place value may be hard work.
+  - heading: Make number visible
+    recall: Use dot patterns, number lines and place-value layouts. Notice the pupil’s strengths without treating a numeracy difficulty as a measure of intelligence.
+  - heading: Link word, image and symbol
+    recall: Say the maths language, show it in a diagram or model, then connect it to the notation. Be explicit about how each representation matches.
+  - heading: Revisit little and often
+    recall: Use short, frequent checks, revisit the same idea in different contexts, and fade supports when the pupil can do the next task independently.
+domain: Inclusion and Student Support
+position: 67

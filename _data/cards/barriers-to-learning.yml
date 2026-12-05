@@ -1,0 +1,27 @@
+cue: Barriers
+question: 'Barriers to learning: what can get in the way, and what helps?'
+answer:
+  - Dense instructions, unfamiliar vocabulary or a crowded layout can hide the Maths. Cut unnecessary reading, preview key words, and pair a short instruction with a spoken explanation or a visual. A Frayer diagram can help pupils distinguish examples from non-examples.
+  - Quantity, place value or number-fact recall can be the barrier. Use a number line, a place-value grid or fraction strips. Put a useful fact in the margin, such as 7 × 13 = 91, then ask for the related division fact. Revisit little and often.
+  - Taking notes takes attention away from the problem. Put the worked example on the worksheet so pupils do not have to copy it. Use a printed grid or labelled boxes to align working; offer a laptop or another agreed way to record it where helpful.
+  - Handwriting or mathematical layout may mask understanding. Reduce copying, provide working space, and use an agreed alternative when handwriting is not what you are assessing.
+  - A change in routine, a noisy room or an unstructured group task can be the barrier, even when the pupil is ready for harder Maths. Agree supports privately and keep the mathematical challenge.
+  - A long instruction or unclear next step can make it hard to start or stay with the task. Make the first step visible, use a discreet prompt and structure short opportunities to participate.
+  - A diagnosis is not a prediction. Ask privately what gets in the way and what helps, check agreed supports, then use a fresh task to see what the pupil can do independently.
+headings:
+  - heading: Dyslexia · reading and vocabulary
+    recall: Dense instructions, unfamiliar vocabulary or a crowded layout can hide the Maths. Cut unnecessary reading, preview key words, and pair a short instruction with a spoken explanation or a visual. A Frayer diagram can help pupils distinguish examples from non-examples.
+  - heading: Dyscalculia · number sense and recall
+    recall: Quantity, place value or number-fact recall can be the barrier. Use a number line, a place-value grid or fraction strips. Put a useful fact in the margin, such as 7 × 13 = 91, then ask for the related division fact. Revisit little and often.
+  - heading: DCD or dyspraxia · copying and coordination
+    recall: Taking notes takes attention away from the problem. Put the worked example on the worksheet so pupils do not have to copy it. Use a printed grid or labelled boxes to align working; offer a laptop or another agreed way to record it where helpful.
+  - heading: Dysgraphia · recording the reasoning
+    recall: Handwriting or mathematical layout may mask understanding. Reduce copying, provide working space, and use an agreed alternative when handwriting is not what you are assessing.
+  - heading: Autism · uncertainty, sensory load or social demands
+    recall: A change in routine, a noisy room or an unstructured group task can be the barrier, even when the pupil is ready for harder Maths. Agree supports privately and keep the mathematical challenge.
+  - heading: ADHD · starting, attention and transitions
+    recall: A long instruction or unclear next step can make it hard to start or stay with the task. Make the first step visible, use a discreet prompt and structure short opportunities to participate.
+  - heading: Ask the pupil, then check
+    recall: A diagnosis is not a prediction. Ask privately what gets in the way and what helps, check agreed supports, then use a fresh task to see what the pupil can do independently.
+domain: Inclusion and Student Support
+position: 35

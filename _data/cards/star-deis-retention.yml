@@ -1,0 +1,24 @@
+cue: Retention
+question: Tell us about a time you helped a pupil stay engaged in education.
+answer:
+  - I worked with an LCA pupil who might not return for their final year. The pupil saw staying in education as an academic route that would lead to university.
+  - I wanted to help the pupil see a reason to stay that matched their own interests, without deciding their future for them.
+  - During an electrician’s visit, I noticed how interested the pupil was in the practical work. I built on that interest and talked through the difference between staying in school and having to go to university. Finishing school could keep vocational routes, apprenticeships and further training open. Electrical work was one example, not a decision they had to make.
+  - I heard from the school that the pupil returned for their final year and, to my knowledge, was doing well. I see my contribution as one small part of that outcome.
+  - A trusted adult can notice a strength and help a pupil see a pathway worth staying for. The choice has to remain the pupil’s.
+headings:
+  - heading: Situation · Risk of leaving
+    recall: I worked with an LCA pupil who might not return for their final year. The pupil saw staying in education as an academic route that would lead to university.
+  - heading: Task · Raise aspirations
+    recall: I wanted to help the pupil see a reason to stay that matched their own interests, without deciding their future for them.
+  - heading: Action · Notice a strength
+    recall: During an electrician’s visit, I noticed how interested the pupil was in the practical work. I built on that interest and talked through the difference between staying in school and having to go to university. Finishing school could keep vocational routes, apprenticeships and further training open. Electrical work was one example, not a decision they had to make.
+  - heading: Result · Returned for final year
+    recall: I heard from the school that the pupil returned for their final year and, to my knowledge, was doing well. I see my contribution as one small part of that outcome.
+  - heading: Reflection · A reason to stay
+    recall: A trusted adult can notice a strength and help a pupil see a pathway worth staying for. The choice has to remain the pupil’s.
+guide: DEIS · Retention · STAR with reflection
+sourceLabel: 'Related question: What does teaching in a DEIS school mean to you?'
+sourceHref: '#deis-school'
+domain: Ethos and School Community
+position: 28

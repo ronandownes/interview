@@ -1,0 +1,17 @@
+cue: Challenge
+question: How do you support a high-achieving pupil?
+answer:
+  - I check depth, not just speed. I use a short bank of six to nine questions that get progressively harder. Once a pupil has shown the method is secure, I change the type of thinking, not just the size of the numbers.
+  - For example, after factorising x² − a², I ask whether x² − a² = 0 always has a real solution. When are there two distinct solutions, and when do they coincide? Then I replace zero with k and ask the pupil to predict when there are zero, one or two real solutions, then justify it algebraically or graphically.
+  - I can also change the domain, ask for a counterexample, or ask them to invent an example that meets a condition. That moves the pupil from carrying out a method to explaining when and why it works.
+headings:
+  - heading: Check depth, not speed
+    recall: Ask pupils to explain a fresh example. Use a short bank of six to nine questions graded in difficulty for fluency, then move pupils on once the method is secure.
+  - heading: Existence and number of solutions
+    recall: Does x² − a² = 0 always have a real solution? Exactly when are there two distinct solutions, and when is there one?
+  - heading: Change a condition
+    recall: Replace zero with k. For which k are there zero, one or two real solutions? What changes if x must be an integer?
+  - heading: Justify and generalise
+    recall: Ask for proof, a counterexample or a second representation. Compare factoring with the parabola meeting the line y = k.
+domain: Inclusion and Student Support
+position: 74

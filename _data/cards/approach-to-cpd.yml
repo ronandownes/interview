@@ -1,0 +1,14 @@
+cue: CPD
+question: What is your approach to continuing professional development (CPD)?
+answer:
+  - My master’s in Data Analytics changed how I look at public datasets. I now ask where the data came from, who it represents and what conclusions it can actually support. I’m bringing that into my Third Year co-teaching for the Statistical Investigation. The pupils choose their question and justify their conclusions. My role is to teach the enquiry process without doing the investigation for them.
+  - 'That’s what I look for in CPD: something I can bring into teaching, check in pupils’ work and discuss with colleagues.'
+headings:
+  - heading: Learn from practice
+    recall: 'My Data Analytics master’s changed how I judge public datasets: check the source, who is represented and what the evidence can support.'
+  - heading: Apply it in class
+    recall: I’m co-teaching Third Years who are doing the Statistical Investigation. I bring that thinking to how we discuss pupils’ questions, data sources and conclusions.
+  - heading: Check the impact
+    recall: I look for pupils to justify their choices and explain a limitation in their own words, and share what we learn with colleagues.
+domain: Professional Responsibilities and Reflective Practice
+position: 61

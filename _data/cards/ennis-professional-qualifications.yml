@@ -1,0 +1,20 @@
+cue: Qualifications
+question: Professional Qualifications
+answer:
+  - I’m Teaching Council-registered, and Maths is the subject I’m applying to teach. I have two master’s degrees, in Mathematical Modelling and Data Analytics, and an honours degree in Physics. Those gave me deeper subject knowledge and strong research skills. I use that knowledge, along with mathematical typesetting and web skills, to make the resources my students need, from a clear worked example to an interactive task. It all comes back to what helps them learn.
+  - One research example is my master’s project comparing six convolutional neural networks on the same image-classification task. I looked at which errors the models made, not just the overall accuracy. The point I bring back to Maths is that a number only tells you something useful if you know what it measures.
+headings:
+  - heading: Teaching Council
+    recall: I’m Teaching Council-registered, and Maths is the subject I’m applying to teach.
+  - heading: Two master’s degrees
+    recall: Mathematical Modelling and Data Analytics.
+  - heading: Honours degree in Physics
+    recall: An honours degree in Physics alongside my postgraduate qualifications.
+  - heading: Resources for learning
+    recall: Use deep subject knowledge, mathematical typesetting and web skills to build the support students need.
+  - heading: Applied research
+    recall: For my data analytics master’s, I compared six convolutional neural networks against the same image-classification task and examined misclassifications, not just headline accuracy.
+sourceLabel: Ronan’s CNN research project
+sourceHref: https://github.com/ronandownes/cnn
+domain: Ethos and School Community
+position: 9

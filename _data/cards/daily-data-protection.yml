@@ -1,0 +1,23 @@
+cue: Privacy
+question: What does GDPR mean to you, and how do you protect students’ personal information?
+answer:
+  - GDPR means using students’ personal information lawfully and only for the purpose it’s needed. I use approved systems and lock my screen. Before projecting, I check open windows with Alt+Tab, close unrelated material, mute notifications, and check what the class can actually see. Where possible I share only one tab or use the projector as a separate display.
+  - I share only what someone needs and is authorised to receive. For example, I scanned my Sixth Years’ scripts, handed the originals back and returned individual digital feedback privately within the school-approved system.
+  - For a common mistake, I show a fresh fictional example, not someone’s actual script. I can say how I made it if asked. I don’t upload identifiable student work to public tools or unapproved AI, and I follow the school’s reporting procedure if I suspect a breach.
+headings:
+  - heading: Approved systems
+    recall: Use school-approved systems for pupil information.
+  - heading: Lock screens
+    recall: Lock the screen and close any tabs or applications not needed.
+  - heading: Check before projecting
+    recall: Use Alt+Tab or Win+Tab to see open windows, including separate Chrome windows. Task Manager is for monitoring apps and processes, not checking what a class can see. Open only the material needed, silence notifications, and share that tab/window where possible. With a room projector, use Extend and put only the teaching window on the projector. Check the actual projected view. A reboot is optional, not a substitute for checking.
+  - heading: Share as needed and authorised
+    recall: Use approved systems to return individual feedback privately. Share only what an authorised person needs for their role.
+  - heading: Protect identities
+    recall: Make a fresh, fictional worked example from the algebra alone. Say ‘Here’s a made-up example containing a common mistake.’ Don’t photograph, upload or imitate a pupil’s actual work for this purpose.
+  - heading: Report concerns
+    recall: Follow the school’s procedure promptly if you suspect a breach.
+  - heading: Check recipients
+    recall: Check recipients and attachments before sending. Use BCC for a group email where recipients should not see each other’s addresses.
+domain: Professional Responsibilities and Reflective Practice
+position: 59

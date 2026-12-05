@@ -1,0 +1,17 @@
+cue: Dialogue
+question: How do you explain maths and get pupils talking about it?
+answer:
+  - Patrick Winston’s How to Speak sharpened how I explain maths. I tell pupils what they’ll be able to do, make the idea visible and build in clear points where they can rejoin the explanation.
+  - 'For example, pupils predict what changing only the constant does, move the slider, and explain why it’s a vertical translation. In factorising, I may give one factor and pause at the next decision: what do we multiply it by?'
+  - 'When a pupil asks a question, I repeat it so everyone can hear and check that I’ve understood. I give the class time to think and answer. That’s dialogic teaching: pupils explain their reasoning, not just listen to mine.'
+headings:
+  - heading: Make a clear promise
+    recall: By the end, you’ll explain why changing just the constant moves the parabola vertically. Predict, move the slider, explain the translation.
+  - heading: Signpost the journey
+    recall: 'In factorising, give one factor to lower the entry barrier. Say: ‘We know one factor. Our next job is to find what we multiply it by. How could we do that?’'
+  - heading: Repeat, check and wait
+    recall: Repeat or rephrase the pupil’s question so others can hear. Check you’ve understood, then give thinking and answering time.
+sourceLabel: 'Patrick Winston: How to Speak (MIT)'
+sourceHref: https://ocw.mit.edu/courses/res-tll-005-how-to-speak-january-iap-2018/resources/how-to-speak-1/
+domain: Teaching and Learning
+position: 84

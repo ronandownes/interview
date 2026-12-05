@@ -1,0 +1,18 @@
+cue: Questions
+question: Have you any questions for us?
+answer:
+  - 'If there’s a moment, may I briefly sum up what I bring to the role against the four criteria: Professional Qualifications; Interpersonal Communication Skills; Capacity to Contribute to the Overall Development of a Learning Organisation; and Relevant Experience?'
+  - In terms of professional qualifications, I’m Teaching Council-registered, and Maths is the subject I’m applying to teach. I have an honours degree in Physics and master’s degrees in Mathematical Modelling and Data Analytics, which help me turn difficult ideas into visual models, build interactive resources and check what pupils can do independently. When a pupil needs support, I listen to families and colleagues and work through the school’s agreed channels. In one department discussion about a common assessment, co-teaching first helped me turn a disagreement into a professional conversation. I also look for ways to contribute outside my own classroom. At Glenstal, I connected TY Maths and coding with aviation and reached out to industry to help pupils explore career options. My priority in maternity cover would be continuity for the pupils and a clear handover for the department.
+  - Could you tell me which year groups and levels the cover is likely to involve, and what you’d most like the incoming teacher to prioritise?
+headings:
+  - heading: Ask permission and name the four criteria
+    recall: 'If there’s a moment, may I briefly sum up what I bring to the role against the four criteria: Professional Qualifications; Interpersonal Communication Skills; Capacity to Contribute to the Overall Development of a Learning Organisation; and Relevant Experience?'
+  - heading: Qualifications and experience
+    recall: Teaching Council registered, with Maths as the subject I’m applying to teach. An honours degree in Physics and master’s degrees in Mathematical Modelling and Data Analytics help me turn mathematical ideas into visual models, digital resources and stronger learning checks.
+  - heading: Communication and contribution
+    recall: Listen and agree next steps with families and colleagues. Give one example of earning trust through co-teaching and one of using TY aviation work to build an industry link.
+  - heading: Ask about the classes
+    recall: Which year groups and levels is the cover likely to involve, and what would you like the incoming teacher to prioritise?
+guide: If you’ve already covered these examples, skip the summary and ask the final question. Don’t repeat the whole CV.
+domain: Ethos and School Community
+position: 1

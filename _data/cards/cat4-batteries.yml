@@ -1,0 +1,19 @@
+cue: CAT4
+question: How do you use CAT4 results?
+answer:
+  - 'I look across all four CAT4 batteries: verbal, non-verbal and quantitative reasoning, and spatial ability. I look for strengths and barriers, then check those against previous results, classwork and a short diagnostic task before deciding what support to try.'
+  - One support is CAT4-informed pairing. The reasoning and ability profile is one piece of evidence when I plan a temporary pair for a particular task. Both pupils have a role. I don’t pair or label pupils by scores alone, and I use a fresh independent assessment to see whether the support helped.
+  - Quantitative reasoning looks at relationships between numbers; non-verbal reasoning looks at patterns and rules in figures. Spatial ability asks pupils to visualise shapes and how they might turn or change.
+headings:
+  - heading: Reasoning and spatial ability
+    recall: Look across verbal, non-verbal and quantitative reasoning, and spatial ability.
+  - heading: Check against other evidence
+    recall: Look for strengths and barriers, then compare the profile with previous results, classwork and a short diagnostic task.
+  - heading: CAT4-informed pairing
+    recall: Use reasoning and ability profiles as one input to temporary, task-based pairs. Give both pupils a role; don’t group or label them by a score alone.
+  - heading: Independent assessment
+    recall: Use a fresh task without a partner or prompts to see whether the support helped.
+sourceLabel: 'GL Assessment: CAT4 test batteries'
+sourceHref: https://support.gl-assessment.co.uk/knowledge-base/assessments/cat4-support/general-information/what-is-in-each-battery
+domain: Assessment and Feedback
+position: 45

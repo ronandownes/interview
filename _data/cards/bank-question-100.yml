@@ -1,0 +1,13 @@
+cue: Expertise
+question: What makes you a strong teacher of your subject?
+answer:
+  - I know the Maths deeply and can make its structure visible. I start with a small area model, where students can count squares and see the parts of the whole. Then I use the same structure in a two-dimensional expansion grid so they can see why every term multiplies every other term. Finally I move to the algebra and check whether they can use it in a fresh example without the grid.
+headings:
+  - heading: Know the Maths
+    recall: Connect abstract algebra to something pupils already know, like area.
+  - heading: Make it visible
+    recall: Start with a small countable grid, using small numbers such as 2, 3, 5 or 7. Then show every partial product in a two-dimensional expansion grid.
+  - heading: Check transfer
+    recall: Move to notation and use a fresh example without the grid to see whether students can explain it independently.
+domain: Ethos and School Community
+position: 176

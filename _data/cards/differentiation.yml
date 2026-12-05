@@ -1,0 +1,23 @@
+cue: Differentiation
+question: How do you differentiate your teaching?
+answer:
+  - 'I start with what pupils already know and can do. To teach distribution, I might let them count a four-by-seven array and split it into four-by-two plus four-by-five. I fade the squares into a labelled sketch, then move to the expression and later to letters. That’s Junior Cycle U.4: pupils explain how one representation connects to another.'
+  - 'I teach the maths and the language explicitly. A word wall, a short matching task or a sentence starter lets pupils say what the four does before I expect them to use the word ‘distribute’ independently. Then I give the same algebra question in three formats: no scaffold, rainbow arcs or a cross-product frame. Pupils choose a route.'
+  - Digital practice gives immediate feedback and a second chance. If a pupil misses twice, I want a useful hint or a worked example, not more guessing or a dead end. I share the learning intention and have pupils check it against what they can do. I finish with a fresh independent question so I can see what has transferred.
+  - I rotate the word wall as topics change. I keep the previous vocabulary visible for about two weeks so pupils can retrieve and use it again before I take it down.
+  - I use a short core and a bank of progressively harder tasks. Pupils who have secured the core move to a question that asks them to explain, generalise or justify. The point isn’t for everyone to finish every question; it’s for everyone to have meaningful work at the right level.
+headings:
+  - heading: Start with what pupils know and can do
+    recall: Use recent work and a short diagnostic question, including a previous homework response where it gives useful evidence.
+  - heading: Make the idea visible
+    recall: Count a 4-by-7 array. Split the seven into two and five and show why the total is unchanged. Go from countable squares to a labelled area sketch and then to 4 × (2 + 5), before introducing letters. This is concrete–representational–abstract (CRA), with the grid gradually faded.
+  - heading: Teach the words
+    recall: Teach the mathematical idea first, then link it to terms such as distribute and factor. Use a word wall, matching, or the sentence starter ‘The 4 multiplies both ___ because ___.’ I rotate the word wall with the topic and keep the outgoing words visible for about two weeks for short retrieval and revisiting.
+  - heading: Offer alternative paths through the learning
+    recall: Offer the identical algebra question as an unscaffolded task, with rainbow arcs, or in a cross-product frame. Pupils can pick the support. A pupil who finds copying difficult can start from the printed expression.
+  - heading: Formative assessment, feedback and transfer
+    recall: Use quick, accessible digital practice with feedback and a second attempt. After two misses, cue a worked example or check in rather than leaving the pupil locked out. Celebrate the strategy, not just getting it right. Then check a fresh question without support.
+  - heading: Core, then stretch
+    recall: Give a short core and a bank that gets progressively harder. Move pupils on once they show they’re ready; the extension is not a completion target.
+domain: Teaching and Learning
+position: 38

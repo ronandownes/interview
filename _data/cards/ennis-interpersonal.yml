@@ -1,0 +1,19 @@
+cue: Communication
+question: Interpersonal communication skills
+answer:
+  - I listen first and check I’ve understood the other person. Then I explain my view with a concrete example and the relevant information, not a judgement. We agree what to do next and set a time to review it.
+  - 'For example, if we disagreed on the order of geometry topics, I’d first ask what the current order achieves and look at the learning outcomes together. I’d suggest a short trial: start with constructions and reasoning about points, lines and lengths, then add coordinates and the distance formula. We’d agree when to compare student work and decide together whether the change helped.'
+headings:
+  - heading: Listen first
+    recall: 'Let the other person finish. Check your understanding: ‘So what you’re saying is… Have I understood you correctly?’'
+  - heading: Explain clearly
+    recall: Use a concrete example and relevant evidence, not a judgement. In a department discussion, bring up the learning outcomes and the agreed scheme.
+  - heading: Agree next steps
+    recall: 'Suggest a short trial: introduce constructions and reasoning about points, lines and triangles before adding the coordinate grid and distance formula. Agree what you’ll try together.'
+  - heading: Set a review time
+    recall: Agree when to look at student work together. See whether students can explain the geometry and then transfer it to coordinates.
+sourceLabel: 'Worked STAR: how a colleague changed my thinking'
+sourceHref: '#star-assessment-reciprocity'
+starPhases: true
+domain: Ethos and School Community
+position: 10

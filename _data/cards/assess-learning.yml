@@ -1,0 +1,24 @@
+cue: Evidence
+question: How do you assess student learning?
+answer:
+  - I start with a clear learning intention and decide what would count as success. I share it in plain language and keep a short cue beside the task on the worksheet, where pupils can use it without wading through a block of text. Then I assess what they understand, not just whether they finished.
+  - Google Classroom gives me a record of what students submit across lessons and homework. I look at the maths they did, not just whether they handed it in.
+  - I use that evidence to reteach a misconception, switch to a diagram or grid, or move the class on. Then I give a similar problem without a prompt to check what they can do independently.
+  - A hinge question is one short question at a decision point. I use distractors that reveal actual misconceptions. For example, after expanding two brackets, I look for answers that omit a cross-product or have a sign error. If many choose one, I reteach that step; otherwise I move to independent practice.
+headings:
+  - heading: Clear learning intentions
+    recall: Say what pupils will understand or be able to do. I put a short cue beside the relevant exercise on the worksheet so they can refer to it without re-reading a long instruction.
+  - heading: Starting points
+    recall: Use a quick diagnostic or recent work. During a lesson, use a hinge question whose options reveal different misconceptions, then decide whether to reteach or move on.
+  - heading: Daily copy checks
+    recall: Look at copies in class, ask students to explain their working, and use a stamp with First Years to acknowledge work I’ve checked.
+  - heading: Homework and adaptive practice
+    recall: Google Classroom keeps a record of submitted work. In a digital task I look at correct and incorrect answers in sequence; some of my apps give a more accessible question when pupils get stuck and increase the challenge when they're ready.
+  - heading: Adjust teaching
+    recall: Reteach a misconception, switch to a diagram or grid, or move the class on.
+  - heading: Check independence
+    recall: Give a fresh parallel question without a prompt.
+sourceLabel: 'Glossary: hinge questions and adaptive practice'
+sourceHref: '#glossary-hinge'
+domain: Assessment and Feedback
+position: 40

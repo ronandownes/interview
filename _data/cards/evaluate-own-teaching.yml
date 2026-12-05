@@ -1,0 +1,14 @@
+cue: Assessment
+question: How do you evaluate the effectiveness of your own teaching?
+answer:
+  - I start with a clear learning intention and decide what would count as independent success. During the lesson I look at pupils’ working and explanations; afterwards I use a fresh question. I look at who has progressed, who still needs support and who was ready for more challenge. Then I decide what to change and check whether it helps.
+headings:
+  - heading: Define independent success
+    recall: Set the learning intention and decide what pupils should do without a prompt.
+  - heading: Look at the evidence
+    recall: During the lesson, listen to pupils’ explanations and look at their working. Afterwards, give a fresh question.
+  - heading: Review access and challenge
+    recall: Ask who progressed, who still needs support and who was ready for more challenge. Adjust one thing and check again.
+starPhases: false
+domain: Assessment and Feedback
+position: 72
