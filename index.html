@@ -70,26 +70,6 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 .recording-take{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.recording-take button{font:inherit;border:1px solid #b9c9d2;border-radius:7px;color:var(--blue);background:#fff;padding:6px 10px;cursor:pointer}
 [data-action="stop-listening"],.recording-take .stop-playback{color:#8f1b28}
 
-/* Keep the nine domains visible in a compact header. */
-header{padding-top:12px;padding-bottom:10px}
-.brandline{margin-bottom:9px;gap:10px}
-.brandline img{width:32px;height:32px}
-.brandtext h1{font-size:clamp(20px,3vw,26px);margin:0;line-height:1.12}
-.brandtext span{text-transform:none;letter-spacing:0;font-weight:500}
-.header-actions .fullscreen-toggle{padding:5px 9px}
-.domain-nav{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding:0}
-.domain{font-size:13px;line-height:1.15;padding:6px 9px;min-height:32px;min-width:0;white-space:normal}
-main{padding-top:10px}
-.section-head{margin:8px 0 9px}
-.section-head .eyebrow{display:none}
-@media(max-width:620px){
- header{padding:10px 12px}
- .domain-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
- .domain{padding:5px 4px;line-height:1.12;font-size:12px;min-height:40px;border-radius:9px}
- main{padding-left:12px;padding-right:12px}
-}
-@media print{.domain-nav{display:none}}
-
 .practice-bank{margin:8px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
 .practice-bank summary{padding:7px 10px;font-weight:650;font-size:14px;cursor:pointer}
 .practice-bank .bank-body{padding:0 12px 10px}
@@ -111,70 +91,73 @@ body.audio-dock-open footer{padding-bottom:105px}
 .answer{padding:12px 14px}
 .toolbar{gap:5px;margin-bottom:10px}
 .toolbar button,.toolbar a{padding:5px 8px}
-.search-box{position:relative;margin-left:auto;max-width:230px;min-width:100px;flex:0 1 32%}
-.search-box input{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
-.search-results{position:absolute;z-index:6;top:calc(100% + 4px);right:0;width:min(410px,88vw);max-height:55vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);margin:0;padding:5px;list-style:none}
-.search-results a{display:block;color:var(--ink);padding:5px 8px;text-decoration:none}
-.search-results small{display:block;color:var(--muted)}
-.search-results a:focus-visible,.search-results a:hover{background:var(--pale)}
-.search-results .no-match{padding:6px 8px}
-@media(max-width:620px){.brandline{flex-wrap:wrap}.search-box{flex:1 0 100%;max-width:none;order:3;margin:0}.search-results{width:100%}}
-@media(min-width:980px){header .domain-nav{flex-wrap:nowrap}header .domain{flex:0 1 auto;padding-left:7px;padding-right:7px}}
-.domain-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.domain-actions button{background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:.86rem;padding:5px 9px;cursor:pointer}.domain-actions button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-
 .quick-glossary{margin:8px 0 2px;color:var(--ink)}.quick-glossary summary{cursor:pointer;width:max-content;font-weight:650;font-size:.88rem}.quick-glossary dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px 12px}.quick-glossary dt{font-weight:700}.quick-glossary dd{margin:0;font-size:.88rem}.quick-glossary dl>div{border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}.being-read{background:#fff1b7!important;color:#182a36!important;outline:2px solid #d4ae39;outline-offset:-2px;border-radius:4px}#audio-speed{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:4px}
 .prompt-tag{display:inline-block;font:600 .68rem system-ui;padding:2px 6px;border-radius:20px;background:#eef3f6;color:#425564;vertical-align:middle;white-space:nowrap}
 .blank-cue{margin:.35rem 0 .75rem}.blank-current{font-size:1.08rem;font-weight:700;margin:.5rem 0 0}.blank-current:empty{margin:0}.blank-cue button:disabled{opacity:.55}
 .open-answer-mode{display:inline-flex;align-items:center;gap:6px;font-size:.86rem}.open-answer-mode select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 7px}.open-answer-mode select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.cue-index{border:1px solid var(--line);border-radius:12px;background:#fff;margin:0 0 16px;padding:10px 12px}.cue-index summary{color:var(--blue);font-weight:750;cursor:pointer;width:max-content}.cue-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.cue-controls select{font:inherit;max-width:100%}.cue-hint{margin:0 0 8px;color:var(--muted);font-size:.875rem}.cue-letters{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.cue-letters button,.cue-word{font:inherit;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:7px;cursor:pointer;min-height:36px;padding:4px 9px}.cue-letters button:disabled{opacity:.42;cursor:default}.cue-letters button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}.cue-letters button:focus-visible,.cue-word:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.cue-list{max-height:34vh;overflow:auto;scrollbar-width:thin;margin:0;padding:2px;list-style:none;display:flex;gap:6px;flex-wrap:wrap}.cue-list li{margin:0}.cue-word{text-align:left}.cue-index .cue-subtitle{color:var(--muted);margin:0;font-size:.83rem}@media(max-width:620px){.cue-letters button{min-width:40px;min-height:40px}}
-.interview-tab{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-#interview-schools{display:flex;flex-wrap:wrap;gap:6px}
-#interview-schools a{padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--blue);text-decoration:none;font-weight:600}
-#interview-schools a[aria-current="true"]{background:var(--pale);border-color:var(--blue)}
-#interview-note{color:var(--muted);font-size:.9rem;margin:10px 0 14px}
-.interview-number{color:var(--muted);font-size:.87rem;font-variant-numeric:tabular-nums;min-width:2ch}
-.interview-number+.question-title{flex:1}
 .question-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .full-question{font-weight:650;margin:0;flex:1 1 32ch}
 .edit-card{color:var(--blue);font-size:.875rem;white-space:nowrap}
 @media print{.edit-card{display:none}}
+
+#lookup-bar{position:sticky;top:0;z-index:4;padding:9px max(12px,calc((100% - 1080px)/2));background:var(--paper)}
+html{scroll-padding-top:var(--lookup-offset,106px)}
+.lookup-row{display:flex;align-items:center;gap:8px}
+#practice-search{flex:1;min-width:0;height:40px;border:1px solid #aebfc8;border-radius:7px;background:#fff;padding:6px 12px;color:var(--ink);font:inherit}
+#practice-search:focus-visible,#alphabet button:focus-visible,#lookup-tools>summary:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+#alphabet{display:flex;gap:3px;overflow-x:auto;scrollbar-width:thin;margin-top:5px;padding:3px 1px}
+#alphabet button{flex:1 0 30px;min-height:33px;border:1px solid var(--line);border-radius:5px;background:white;color:var(--blue);font:600 .94rem system-ui;cursor:pointer}
+#alphabet button:disabled{color:#87959c;background:var(--wash);cursor:default}
+#alphabet button:enabled:hover,#alphabet button[aria-current]{background:var(--pale);border-color:var(--blue)}
+#lookup-tools{position:relative}
+#lookup-tools>summary{cursor:pointer;color:var(--blue);padding:7px;font-size:.92rem}
+.lookup-menu{position:absolute;z-index:2;right:0;top:100%;width:min(440px,calc(100vw - 28px));max-height:65vh;overflow:auto;padding:14px;background:white;border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow)}
+.lookup-menu a{color:var(--blue)}
+.lookup-menu ol{padding-left:1.75rem}
+.lookup-menu li{margin:.25rem 0}
+.lookup-menu label{font-size:.92rem}
+main{padding-top:12px}
+#question-area{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:5px;align-items:start}
+#question-area>.card{margin:0;border-radius:8px;box-shadow:none;min-width:0}
+#question-area>.card:has(.question-toggle[aria-expanded=true]){grid-column:1/-1}
+#question-area .question-toggle{align-items:center;gap:6px;padding:7px 10px;overflow-wrap:anywhere}
+.question-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.cue-description{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;font-weight:400;margin-top:3px}
+.question-toggle[aria-expanded=true] .cue-description{display:none}
+#no-matches{margin:16px 0;color:var(--muted)}
+#clear-search{font:inherit;color:var(--blue);background:none;border:0;text-decoration:underline;cursor:pointer}
+@media(max-width:620px){main{padding-inline:10px}#question-area{grid-template-columns:repeat(2,minmax(0,1fr))}#lookup-bar{padding-inline:10px}.lookup-row{gap:4px}#alphabet button{min-height:38px;flex-basis:34px}}
+@media print{#lookup-bar{display:none}#question-area{display:block}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brandline"><img src="./well-connected-mark.svg" width="44" height="44" alt="Well Connected five-dot mark"><div class="brandtext"><h1>Interview Practice</h1><span>One question at a time.</span></div><div class="search-box"><label for="practice-search" class="visually-hidden">Search all interview questions</label><input id="practice-search" type="search" placeholder="Search, e.g. DEIS" autocomplete="off" aria-controls="practice-results"><ul class="search-results" id="practice-results" hidden></ul></div><div class="header-actions"><button type="button" class="fullscreen-toggle" id="fullscreen-toggle" aria-pressed="false">Full screen</button><span class="visually-hidden" id="fullscreen-status" aria-live="polite"></span></div></div>
-  <nav class="domain-nav" id="domains" aria-label="Interview domains"></nav>
+<header id="lookup-bar">
+ <div class="lookup-row">
+  <h1 class="visually-hidden">Interview Practice</h1>
+  <label for="practice-search" class="visually-hidden">Search by the start of a cue</label>
+  <input id="practice-search" type="search" placeholder="Search by the start of a cue…" autocomplete="off" spellcheck="false" aria-controls="question-area">
+  <button type="button" class="fullscreen-toggle" id="fullscreen-toggle" aria-pressed="false">Full screen</button>
+  <span class="visually-hidden" id="fullscreen-status" aria-live="polite"></span>
+  <details id="lookup-tools"><summary>More</summary><div class="lookup-menu">
+   <label class="open-answer-mode">Open answers in <select id="default-answer-mode"><option value="headings">Headings</option><option value="full">Full</option><option value="blank">Blank</option></select></label>
+   <details class="quick-glossary" id="actual-interviews"><summary>Actual interviews</summary><div id="interview-schools"></div></details>
+   <details class="quick-glossary" id="glossary"><summary>Glossary</summary><dl><div id="glossary-transition"><dt>Transition</dt><dd>A change between routines or activities, such as entering, moving from pair work to individual work, or putting materials away. Short teaching phases are related, but not the same as quick transitions.</dd></div><div id="glossary-scheme"><dt>Scheme of work</dt><dd>A sequence of what will be taught, when, with which resources and how progress will be checked. A programme plan also sets broader aims, priorities and responsibilities.</dd></div><div id="glossary-hinge"><dt>Hinge question</dt><dd>A short check at a decision point. The answers tell you whether to continue, clarify or reteach.</dd></div><div id="glossary-adaptive"><dt>Adaptive practice</dt><dd>The next question adjusts in response to recent answers. A summative check instead records independent performance against agreed criteria.</dd></div><div><dt>JCSP</dt><dd>Junior Certificate School Programme, a support programme within Junior Cycle.</dd></div><div><dt>DEIS</dt><dd>Delivering Equality of Opportunity in Schools.</dd></div></dl></details>
+   <details class="quick-glossary" id="school-policies"><summary>Policies</summary><dl><div><dt>Ennis policy index</dt><dd><a href="https://ecc.harmonyrowcampus.com/our-school/policies/" target="_blank" rel="noopener">All published school policies</a></dd></div><div><dt>Code of Behaviour</dt><dd><a href="https://ecc.harmonyrowcampus.com/wp-content/uploads/2026/10/Code-of-Behaviour.pdf#page=6" target="_blank" rel="noopener">Official Code, positive behaviour and response</a></dd></div><div><dt>Bí Cineálta</dt><dd><a href="https://ecc.harmonyrowcampus.com/wp-content/uploads/2026/10/Bi-Cinealta-Policy.pdf#page=8" target="_blank" rel="noopener">Official bullying policy</a></dd></div><div><dt>Child safeguarding</dt><dd><a href="https://ecc.harmonyrowcampus.com/our-school/child-safeguarding/" target="_blank" rel="noopener">School safeguarding statement and contacts</a></dd></div><div><dt>Special classes</dt><dd><a href="https://ecc.harmonyrowcampus.com/wp-content/uploads/2025/10/Ennis-Community-College-Gaelcholaiste-an-Chlair-Draft-Admissions-Policy-2026_27.pdf#page=39" target="_blank" rel="noopener">Joint admissions policy, special classes</a></dd></div><div><dt>Data protection</dt><dd><a href="https://lcetb.ie/data-protection/" target="_blank" rel="noopener">LCETB notices and policies</a></dd></div></dl></details>
+   <div id="legacy-bank"></div>
+  </div></details>
+ </div>
+ <nav id="alphabet" aria-label="Jump to the first cue beginning with a letter"></nav>
 </header>
 <main>
-<details class="cue-index" id="cue-index">
- <summary>A–Z cues</summary>
- <div class="cue-controls"><label for="cue-scope">Questions:</label><select id="cue-scope"><option value="ennis">Ennis · 4 Dec</option><option value="all">All questions</option></select></div>
- <p class="cue-hint">Press or tap a letter, then choose a cue. Answers stay closed.</p>
- <div class="cue-letters" id="cue-letters" aria-label="Jump to a letter"></div>
- <p class="cue-subtitle" id="cue-count" aria-live="polite"></p>
- <ul class="cue-list" id="cue-list" aria-label="Question cues"></ul>
-</details>
-<details class="quick-glossary" id="glossary"><summary>Glossary</summary><dl><div id="glossary-transition"><dt>Transition</dt><dd>A change between routines or activities, such as entering, moving from pair work to individual work, or putting materials away. Short teaching phases are related, but not the same as quick transitions.</dd></div><div id="glossary-scheme"><dt>Scheme of work</dt><dd>A sequence of what will be taught, when, with which resources and how progress will be checked. A programme plan also sets broader aims, priorities and responsibilities.</dd></div><div id="glossary-hinge"><dt>Hinge question</dt><dd>A short check at a decision point. The answers tell you whether to continue, clarify or reteach.</dd></div><div id="glossary-adaptive"><dt>Adaptive practice</dt><dd>The next question adjusts in response to recent answers. A summative check instead records independent performance against agreed criteria.</dd></div><div><dt>JCSP</dt><dd>Junior Certificate School Programme, a support programme within Junior Cycle.</dd></div><div><dt>DEIS</dt><dd>Delivering Equality of Opportunity in Schools.</dd></div></dl></details>
-  <details class="quick-glossary" id="school-policies"><summary>Policies</summary><dl><div><dt>Ennis policy index</dt><dd><a href="https://ecc.harmonyrowcampus.com/our-school/policies/" target="_blank" rel="noopener">All published school policies</a></dd></div><div><dt>Code of Behaviour</dt><dd><a href="https://ecc.harmonyrowcampus.com/wp-content/uploads/2026/10/Code-of-Behaviour.pdf#page=6" target="_blank" rel="noopener">Official Code, positive behaviour and response</a></dd></div><div><dt>Bí Cineálta</dt><dd><a href="https://ecc.harmonyrowcampus.com/wp-content/uploads/2026/10/Bi-Cinealta-Policy.pdf#page=8" target="_blank" rel="noopener">Official bullying policy</a></dd></div><div><dt>Child safeguarding</dt><dd><a href="https://ecc.harmonyrowcampus.com/our-school/child-safeguarding/" target="_blank" rel="noopener">School safeguarding statement and contacts</a></dd></div><div><dt>Special classes</dt><dd><a href="https://ecc.harmonyrowcampus.com/wp-content/uploads/2025/10/Ennis-Community-College-Gaelcholaiste-an-Chlair-Draft-Admissions-Policy-2026_27.pdf#page=39" target="_blank" rel="noopener">Joint admissions policy, special classes</a></dd></div><div><dt>Data protection</dt><dd><a href="https://lcetb.ie/data-protection/" target="_blank" rel="noopener">LCETB notices and policies</a></dd></div></dl></details>
-  <div class="section-head">
-    <div><p class="eyebrow">Current domain</p><h2 id="domain-title"></h2></div>
-    <div class="domain-actions"><div class="counter" id="domain-count"></div><button id="show-prompts" type="button" aria-pressed="false" aria-controls="question-area">Show prompts</button><label class="open-answer-mode">Open answers in <select id="default-answer-mode"><option value="headings">Headings</option><option value="full">Full</option><option value="blank">Blank</option></select></label><button id="collapse-all" type="button" aria-controls="question-area">Collapse all</button></div>
-  </div>
-  <div id="interview-picker" hidden>
-    <nav id="interview-schools" aria-label="Choose an interview"></nav>
-    <p id="interview-note"></p>
-  </div>
-  <div id="question-area"></div>
+ <div id="question-area"></div>
+ <p id="no-matches" hidden>No matching cues. <button type="button" id="clear-search">Clear search</button></p>
+ <span id="result-count" class="visually-hidden" role="status"></span>
 </main>
 <footer><div class="footer-brand"><img src="./well-connected-mark.svg" width="22" height="22" alt="" aria-hidden="true"><span>Well Connected · Ronan Downes</span></div><p>Progress is saved in this browser on this device. Your recordings are stored in this browser on this device. They are not uploaded.</p></footer>
 <div class="audio-dock" id="audio-dock" role="group" aria-label="Audio player" hidden><span id="audio-caption" aria-live="polite"></span><select id="audio-speed" aria-label="Playback speed" title="Playback speed"><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button type="button" data-action="pause-listening" aria-label="Pause playback" title="Pause playback">❚❚</button><button type="button" data-action="continue-listening" aria-label="Continue playback" title="Continue playback">▶</button><button type="button" data-action="stop-listening" aria-label="Stop playback" title="Stop playback">■</button></div>
 <script src="./question-bank.js"></script>
 <script>
 const writingDoc="https://docs.google.com/document/d/1Mc8Ghf3A2MYD-5L7BO3EPedJHp9jNuyu9rN2tYEqkLQ/edit";
-const domains=[
-"Ethos and School Community","Curriculum and Planning","Teaching and Learning","Assessment and Feedback","Classroom Management and Relationships","Inclusion and Student Support","Safeguarding and Child Protection","Professional Responsibilities and Reflective Practice","Community and Wider School Contribution"
-];
-const domainLabels=["Ethos & School Community","Curriculum & Planning","Teaching & L.","Assessment","Classroom Management","Inclusion & Support","Safeguarding","Professional Duties","Community"];
 const questions = Object.entries(cardData).map(([id, fields]) => {
  const answer = fields.answer || [];
  return {...fields, id, answer, promptOnly: !answer.length,
@@ -259,10 +242,6 @@ const actualInterviews = [
     ]
   }
 ];
-const interviewTab = "Actual Interviews";
-const interviewRoute = "actual-interviews";
-let selectedInterview = actualInterviews[0];
-
 const docHeadings = {
  "deis-school": {
  "heading": "h.8u6om9m8k42z",
@@ -315,7 +294,7 @@ const docHeadings = {
 function docLink(headingId) {
  return writingDoc + "?tab=t.0#heading=" + encodeURIComponent(headingId);
 }
-let activeDomain=domains[0], activeRecorder=null, activeRecordingQuestion=null, requestingMicrophone=false;
+let activeRecorder=null, activeRecordingQuestion=null, requestingMicrophone=false;
 const recordings=new Map();
 let activePlayback=null, suspendedPlayback=null, recordingDatabase=null, resumingTake=false;
 const audioStorageKey="interview-paused-audio-v1";
@@ -376,33 +355,6 @@ function practiceStatus(id) {
  }
  catch { return "Answer ready"; }
 }
-const canonicalDomain=(d)=>d===domains[6]?domains[7]:d===domains[8]?domains[0]:d;
-// A shared card may be practised in more than one domain.
-const additionalDomains = new Map([
- ["child-protection-disclosure", [domains[2]]],
- ["daily-data-protection", [domains[2]]],
- ["kilmallock-top-3", [domains[5]]],
- ["kilmallock-top-6", [domains[5]]],
- ["evaluate-own-teaching", [domains[7]]]
-]);
-const domainNav=document.querySelector("#domains"), title=document.querySelector("#domain-title"), count=document.querySelector("#domain-count"), area=document.querySelector("#question-area");
-function openDomain(domain) {
- // Clear an interview or question bookmark when leaving it via the domain buttons.
- if (location.hash) history.pushState({domain}, "", location.pathname + location.search);
- else history.replaceState({domain}, "", location.href);
- activeDomain=domain;
- render();
-}
-function renderDomains(){
- domainNav.innerHTML="";
- domains.forEach((d,i)=>{if(i===6||i===8)return;const b=document.createElement("button");b.type="button";b.className="domain";b.textContent=domainLabels[i];b.title=d;b.setAttribute("aria-current",String(d===activeDomain));b.addEventListener("click",()=>openDomain(d));domainNav.appendChild(b)});
- const tab = document.createElement("a");
- tab.className = "domain interview-tab";
- tab.href = "#" + interviewRoute;
- tab.textContent = interviewTab;
- tab.setAttribute("aria-current",String(activeDomain===interviewTab));
- domainNav.append(tab);
-}
 const tyReference = "<aside class=\"ty-reference\">\n <a href=\"https://www.curriculumonline.ie/getmedia/5849acbf-0326-487a-beec-3db6b5878470/TY-Programme-Statement-ENG-INT.pdf\" target=\"_blank\" rel=\"noopener\" class=\"ty-document\"><img width=\"74\" height=\"91\" alt=\"\" src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAGgAaAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAEsAPQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDlqXFFKBX5sfsYmKWiikAUUuKUCkAmKMUuKWkITFBFLSGgBtKCO9JQaYx+KTFMDEfSpAQRxRYQmKMUtFIBuKSn0mKLgNopcUlMYYpKdijFO4DCKSnkU0igBtFLSVQBimmnUGgY2kNMkmWPvk+gqtJM0nU4HoK0jFsEi/DIu08557UVXtf9WfrRVOKNEi4BRRRXOZG14Z8Jap4smuItNjQ/Z4/MdpG2qPRc+pPAzx6kVS1DRdT0nYdQ0+7tBJnYZ4WQPjrgkc/hXtfwkI0nRvDcVumDrEt5PcyFQc+XlFXPb7oP5+9Zf7QmtRSXOmaMgQyxBrmRupUH5VHt0Y4+letUy+nHCe3cve0/GzX4M8CnmtWeO+rKPu669Va6f4o8ku4VhlVUGAY42/EoCf1NQ1u6UYx4gtjJYw3yiBD9nmkCI/7kcEnp7e+K1IFjNpPHD4Pm8q5SJd5m3MjIGdmDFMruUrnGOAT348+NHm1v36P/ACPTliOSytfRdV+rOOorsvLsmgnjfwa0sw24khvyRCpGAMAHuQck8d6Zb3DW0CwTeGI3mEWEeOQKRtjZSxGDnmRWye4Iz0Cv6vZ6y/B/5E/W7rSP4x/zOQpDXdQJYW1yZY/CMMkeZg6/b2ZWUM6lQccH5lAP+xkdazdRs0vbKWO08NSWDQeTume5L7P4W4IBJdmU45IAGODQ8M0r3/B/5Dji03blsvWP+Zy1IauXmlXtgivdWssAY4G9cc4z+FU6waadmdcZKSumNNICVPFOIppFMolVg319KWoD7U+Obs350nETRJRS4pKkQUmKWigYlGKdikxQK4mKaRg1JigrkYoTHchNIaccAc9KqTXYGVj5/wBqtIxb2GkTs6oMscCqst0zcJ8o/WoWZmOWJP1pK3jTS3LSCiiitBlq1/1Z+tFFr/qz9aKze5SLlKBQKUVymJ6X8N/iTY+E9BuoNTV7mS3k32VuincS4Ib5uigevX5jXE+J9el8Ta9earMpU3D5VCc7FAwoz3wAOay6K6KmLqVKUaUn7qOKlgqVOtKvFe9L+v8Agly7mlguVaKR42MESkoxBwY1BFCatqEcCQJeTpHGWKhXIxkKp5Hsqj8KqUornc3fQ6ORWSaLI1O/CGMXtyEJBK+a2DjpxmkfUL2QgveXDEAgEyE4B4I6+wqCilzPuHJHsWBqmoLtC310AuQMSsMZOT37nn60h1XUCCpvrogtuI81uT69etV8c0mKfPLuHJHsSTXlzcIEmuJpEB3bXckZ9ee9QGnGkxRe5aSWw00008imkU0yhhpjCpCKaapALFMV4bp/KrHWqZp0Uxj4PK/ypSjfVCaLWKBQCGGQcijpzWZIuKXFApaQxMUyWVYVy3XsBTZ7lYvlXDN+gqkxLsWPU+taQhfVjSGXUzyNzwp7CoKsOm5SMc9qr11QtayNEFFFFWMKKKKALVr/AKs/Wii1/wBWfrRWb3KReApaQUtchgFLQKKQhaWilpCCiiikAhopcUUwG4puKkxTSKaYDCKaRUhFNIpplJkZppqQimEVaGRsMUypWFRkVaYwimMTeq9xVxWDAEHINUGFNN6tipeRsJ3Hr9KJU+bbcTVzTDBepwPWq092W+WLgf3qpyXv2tQyH92emKWM5HvQqVtZAojgKcB/k0oFOA+tU2MQCq0ybHPHB5q4B/n/AD/nmo7lMx7h1X+VEZagmU8UUtFbDEopcUlA7lq1/wBWfrRRa/6s/Wioe5aL9FFArkOcWlFJTqQhRRRRUgFLigUtABikxTqMUXAbikIp9IRRcBhFNIp+KQimmBERTSKkIppFWmUiIimMKlYVRvr1bVSow0h6D0+tawTk7IY28vI7RMtyx+6vrXO3VzJdSF5D9B2FSzu8zl3JZj3qBlr1KNJQ16lpEllfNZvg5aInkenuK34ZFYLIhDKw6juK5dlqzp2oGzfy5MmJj/3z7061HnXNHcDqQM08D3qK3cOnBB9D6ipwPevKlo7EMAPwpxXIIPQ9f8/56UoFOA/z/n8KhsRluhRip6g4ptWr6PbIG7MP8/0qtXTF3VykJRS4qORscD8apK4yzbSfIcYxmim2f+qP+9RQ0izUpRSUorhMBRSikFOFSIs6fPbW12kt3Zi8gXO6EyFN3Bx8w5GDz+Fd1r/hPSbi4urfTbe00iGxgtru4u7i4lf5ZVX5QuD/ABMOnPFefwwy3MqQwxvLK52qiKSzH0AHWuj1rxDrg+3w6lpy2jajbwW7rJC6EJCV2ldx6/IM9e/SuuhOCpyU1f5eT6+tjhxNOcqkXTlb5+a6bPS47T/AtzqlpbXNlqFpMJbiC3cBZF8kyttUklAGweDtJxU8Pw7vLqaBLTUbG5SR543kiEh8t4lDOu3ZuY4IxtBzQnxJ1WOOBUtLEGI2xziQ7vIZSnG/C/dGQoGcnvzVCDxbcpCsE1lZ3ES3ct4FfzFPmSBQeVcEAbRjBz7mrbwun/B7/wCX/AMrYx3e33Pp8uu23mbOgeDLTUjbWtxLCFfV1s3vEaVXZfL3FFRk4J9WHB68VAvg5b3ToPsMtm6/abkSagZJAvlRRo7FkK8BcnkDJPbpVd/iFq73a3ZS181b9NQB2N99UCBfvcrtH196bB43vbYJHbWVhDbrLNIbdUco4lQI6NliSpC+ueTz0w/aYa1rfh6f8Hz8yfZ4u/Nf8dL2f/A8vIevgWZke5GqWH9ni1F4t5iTY8fmCM8bd24NxjFVhpFn4f8AFEen69tubL5fMlt2Yfu5EBWReh4DA4I7Yp9z4yvZ7aezS1s7e0ltRZpBErbYU8wSHbliclhkkk9azdZ1afXL0XdwkSSCKOHEYIGEQIOpPOFGawqToJJ01qrenW/y2N6UcRJtVXo7+vS3z3v0OtuPhx5UDabG8c2pRbrq4uU3yJFb7tsSqiBizP8Ae6cDHTmsmP4eX8moXemG8tUv7flYCsuZR5YkBzswoKnjcQc8YFRHxrfvfT3M9rZzR3NtHaTWzq3lyJGFCk4bcCNoOQRzWhB4x1zQbeFl0K2tIWmae3LQzInzIFIX5wHGAOW3EZODXTzYWTvayXrt/XXv5HNbGQVrpt+m/wDXTt1uYGseG20bTrK6nv7R5b2KOeO2j3GQRsCdzcYHIxjOfwrEIrT1bV59X+yeekS/ZLZLRNgIyiZwTknnmsK/uzCDHH989T6VytRlO1NaHqUFPl9/civ74W4MceDIf/HaxHJZiWJJPUmrDgkknk1CwrupQUFZHSlYgZahYVZZc1EyHGccCumLGVnHNQutWWWomFbRYi9ouqfZpFgmb92ThWP8Pt9K6tRXAOtddoV+t3aJExxJGoX6gcZrhxtH/l5H5kvuaYH+f8/55qQD/P8An8aRR/n/AD/nipFWvLbIK95DvtyR1X5v8/57VmVvbAykHoeD/n86w5FMbMrdVODW1GV9CoMjdto96gPWnMdxzTTXUkWW7P8A1Z/3qKLP/VH60VL3KNSlFJSiuEwYop1NFOFSxHQfD/8A5HfQ/wDr8i/9Crr7XVNG1m4l0CWLUNTt4HvL93vn2lWWFsIm0khcjPXqBxXmFKK6qOKdKPLa+t/y0/A4sRglWnzt2drLy31/E9I0TRNJ1eysLs6LbfY703DajdJJIBpu0nYFO7C4ADfNndnFSTeGtMg0HT5l0JZvtEdm3nr5haHfjzGkYPtwSQFGOM84Nea1r3PinVbyze0mni2SRpFI6wRrLKi42q8gXcwG1eCew9K1hi6XK1KGtuy7en9XMJ4KtzJwnpfu+/r8umy8zt7Hw9p194l1SKLQbAabp98LB1Jnkk2+Y4LnawC8D77YVcDrTk8O6FZRw2r6TDcH7LqM7TSSSB2NvNJsHDAYIQA8ZI7ivMM04dKhY2CX8Nfh3v27aDeAqN/xXb59rd++p6NPpOi2ljc6v/Y1rIWstPuVt3eTykeVmV8YbOOM4JOKvSeFfDcupvayWMdpBZ6wbEMkr5uF8l3VXLN1LoBkbfvY4615ZS5oWNh1pr8PPy9PuE8BU1tVf49ku/r950vi7T7ex1CwS10u4sLl0zLDcQ+SjtvIVgrSOQCMA5OOM967oo8viHRtW1a3vNOuZ9WjVtOu7oyW7ttOJ4QCMbTgDqPmAHpXj55qne3Xlfu0Pz+vpRQxajNuMd2nbpp8v68y6mAlUjGLlqk1frr8/wDPysenad4TS9jvDqmh2totwbpMxrP5lq8cWVBJbamWwQGyWyeMVFLo2m67eaI95osIg/4R5ZrMQJI/2u4ULmEAyDftyzbQwYnqT0ryJsnOSTnk0w1308TCKsof8H8BvLqjfN7V/jp+J6iPD/h21e6mfw027+0dOtGtr8SRGHzUfzNqrKSAcAgMxI/CpLfwd4Wv7sCTTI7b7Hqeo6bFDFI7fbjDErRB9zjLkk/dZN3TjivJmGTzUbLmtI4qP8i/p+hTy+p0qu/z7W7/ADPStT0XQNJsdc1M+F3W5sbayf7JqMckCLLJK6swjWUsFKhThm6g9uKseMdGs9I8JeKdN0fRIJobPWomdiZHe2ia3Yq5O7+EsVBIxzzk815Q4zzUTCtFiY2so/1r5f1YpYCd03Ubs79elvPyf3lV0qF1q2y1C61EWemVWWrOmTvBKdjYZTuWomHtTYT5c6seBnB+laP3otCO5sbpLyAOOCOGX0NXFFcxY3L2c4ccqeGX1FdRCyyorocqwyD7V4GIp8j02Mpqw8D8qxNWUpdn0Ybv8a3CcDH+f89Ky9ai+SOT0JU/5/Oow8rTFB6mSabTzTTXomzLVn/qj/vUUWn+rP1oqHuUjUpRSUorhMBRThTRSipELSikoFIBwpRSClpALSg4pBRSAfRTQcVHPcCFPVj0FCi27IVht1ciFdq/fP6VmNkkknJNPYlmLMck0mK64RUUaJWIiKYRUxWmstaJlEJFRsKmK01hWiYys61Ey1aZahZa1ixlZlqJ1qyy1CwraLAqutQOtXHWoHXFbxYGpanzYI37kdffp/jWvpF75DiCQ/Ix+XPY1i6Ud0DIf4W/n/k1YY739hXDWgpNxZLV0dYM9ah1KLfYyD+6Nw/D/JqPSbv7TDsc5lTr7j1/OtB4vMjaM/xAr/SvId6c9ehhszkaaaeQQSD1ppr1UdJatP8AVn/eoos/9Wf96ipe40adAoorhMBadTaUUhDqKQUtIBRSg02lzSAdS5puaGYKCScAUgElkWJdx/AetZ8jmRizdTTppTK2T07CmYrohHlLSEopaKu4xtIRT6QincCFhTCKnIzUbLVJjIWFRsKnIqNhWiY0VmWoWWrTrULrW0WMrOtQOtW2FV5cKpY9q3iwHadLtmeHu65/I/8A160VWsKwcnUIyerEj8xXRBc496jELlkSTWcjwSrKp5H698V1Nu6zRK6dD/n+dcxEue3B6/z/AKVraRc+TIIn+6+MH3615WKjzK63RlURj6hH5V7Ono5x9M1WNafiCLy9RY/31Vv0x/Ssw11UpXgmaxd0mWrT/Vn/AHqKLT/Vn/eopvctGkKWminVwmLClpKUUhC04GmU6kIWikzS0gFzVW4l3naD8o/WnzyYG0dT1qvitYR6spITFGKXFFaXGJijFOooAbijFOpKAGkUxhUuKaVppjTICKYwqZlqMitExkDLUTrVkiomWtYsZUdao3bZO0dBWlNhVJrMlGST6muqlvcZVgPl3kTejqf1rq1Xv/npXJyAhgR1HNdii5wR0J/r/wDWqcY/hZLHxofxHH9KsqgJ9j3/AB/+tUcK9D3GCf1NWUXAHtgj8if615c5GbKmtTfaGgdv9YE2sPxPP61mnpTfFtydOm0+552bnjkHqCF/lilBDKGBBBGQR3rqpQtTjJbP/MKU07x7Fq0/1Z+tFLaf6s/Wih7nQi/ThTaUVxGI6ikBpaQhQaKSlzSELmkd9i5oqCRt7e3amlcEhhJJyaKXHtS4rW5VhuKMU7FGKLhYbijFOxRilcdhuKMU7FGKLisNxSGn4oxTuFiIio2WpyKjZapMaIGFRsKnYVDKdqnHXtWsWMoXTbmx2FUpV61ccVWkHWu2noUUZRXY243RKf8AZU/pmuRkHNdjaLm2h94x/wCg1ljX7qIkTxLgA+39KtCMncO/OPzAqNE+VvYkfqKuIv7wH14/8eryJy6mMmcp8Qog2kQSjtcY/MP/AIVieGtQ8+3a0c/PFyue6/8A1v8ACum8eR/8U7jH3Joz+Yb/ABrzi1unsbqO4Tqh5HqO4r3svh7bCuPZuxxSq+yqqfTqei2n+rP1opunypPbCWM5R/mB9sUVxS3PXTurmlRSUtcZkKDS5ptLmkA6ikBoZsDNIVhsjdvzqOl60lWkUFFFFMLhRS4oxQK4lFLijFAXEopcUYoC4lFLikoC4U1hTqDQMhYVSnO5uOlXZztU46mqTCt6fcaKsgqs461ckFVpBzXXBlFKVa7S0T/R4faMf+gVx0oruII8RAf7AH/jpH9Kwx0vdiZzZLEv3/8AeP8AMVbiT/VH/aX+bVDGvyM3qc/qtXUTDRD/AKaAfq1eNUkc0mc546T/AIpq4P8AtxH9B/jXlUgr1vx0mPC8/wDvR/8AsteTyCvpckleg/X9EcddXR0PhrV3tdOMLLvCyHbz0GAcfnmiqGjj/Rn/AOuh/kKK6atCDm20OlXqRgkmeiA0UlANfPHqDqKSlpAFNY5NOJ4plCAMZoxS0YpgFFLiigBKMUtFACYoxS4oxSATFGKXFFMBKKWigBuKMU7FRyttX3NCArzNuf2quwqc1EwroiUV3FVZBVxxVaQda6IMoqMhdgo6k4rvVT5go6bsf+PEf1FcbYRedqNsn96VQfpmu4A2gEcnG7/0E/0NcmPnrFGFVgi5jUf7P/soP9K0FXM6j0YN/wCPkf1qtHHtJHcDH5Bx/QVdtxmTeehbI+hZD/WvHqSOWbOb8erjwvdezwj8wv8AhXkrivW/iB8vhSQnq8sS/kWH/steTOK+nyN/uH6/ojNq8TQ0cf6M/wDvn+Qop2kD/Rn/AN8/yFFehUfvMmEdDvaKSivnD0x2aWm5pRSAOtGKWjFABRS0UrgGKMUUUAFFFFIAooooAKKKKACjFFFABiqszbnPoOKsSttQnv2qoa0guo0NprCnGkNaoZC4qrIKuMKrSCtoMaJdDjLatCQPuBn/ACUmu0WMDIHOTsH/AI8B/MVzfhO3D3s0zY2ogU/iw/oDXUqCACByoBOfUAH/ANkavNx871LdkctZ+9Ykt1BZXP8AEwP4FlP/ALMamRCYD2+Tj/vj/GOmrHgFOygj8lYfzjBq6UEknlqPvMR9Ms6/+zivLnKxyTZyfxQIj8OKg43XajHsDNXkrivUvirL/wASmwTvJOX/ACjU/wA5DXl7ivrcjVsKn3bNYK9O5oaQP9Gf/fP8hRTtJH+jv/vn+QoruqP3mOMdDuKKaDS5r547RaeBSKM806k2IsWFhPqV0trbJvlYMwGccKpY/oDVj+wdTDFTZTKwUthlwcAgH8twzVazhuri4EVmsrzOrALHncRtO4cdsZz7ZqeS61ZpGMk98XIMbFnbODjKn9OPpVRUbapmMnPmtFofJ4d1aIgNYTgkK33c8EZH+fY+hp48M6ubs2n2KQShivOACQCeCevAzTUvdblkyl1qDOwxkSPkhefXoOT7U5r7XfPCm71IzYyB5jlunbn0J/OrtT7Mi9XuvxIX0TUowpeynUO4jUlcAse1PXw/qrkKun3JY8bQhznAPT6EH8aeZtbM/kmbUDNEWO3e+5doyx/ADJ9hTmn10GR2m1L5SY3Yu/ByAVP4gDHsKVodmHPU7ojtvD2p3dybeOzk8xUEjBuAqnoSewNNh0LUbgIY7SQiRSyHGN4Gc7fXpUkeoa0TI8d3qGWUbyJX+ZRkjPPI5Y/iaa8+r2RFu819D5J4j3sNh69Ox5/WlaFtmHNUva6HL4c1ZlkYWE4EQ3NlcY6f4/ofQ02LQdRnkhjS2bM6hoyeA2V3DB+gP1xT1vtcaOSQXeolEILnzX4PAGefp+lNVtZjuVgV79Z4jsVQzBkKgjA9MDcPbmnyw00Yc1TXVCjw3rDAn+zrjjb1XHLEAAZ6kkgYpR4Y1k7x/ZtwCibypQ5xkDp+P86Bf6022Bbm+yr8KHYHdxj8eB+VNS/1kCRku78DaFciR/u9ADz0otT7MXNV7r8RIvD2pS3P2X7MY5tu7ZKwQkZxnk+tFz4fv7S3luJY08uE4crIrEfNt7Hpnv0pq32qRSMy3N6kjqNxDsCwByM+2f1qSS41u4jO6bUZlZX4Lu2Qnztx7dT6daEoNWSdx81S+rVjEnbLY9KgNTGCYn/VSZP+yaabebr5MmP901SjZHUmiI001bh0y+umVYbO4kLnaoWMnceOB6n5l/MetKNG1FoxKLG42FPMDeWcbeOfpyOatRfYTnFdSiwqvIK0LqyubTb9ogkh3dN6kdg38mU/iKpSCqjo9SotPVHQeFLYmylbGDLJtz7Abf5yfpXQIu4jP8ZGfYEj/wCOn8qp6NbtBpdvGg+do934nJH6tHWgEDZ2/wAWQv47sf8AoUf6V4WJqc1STOGrK8mSW6g7Gfq20t+JQn/0J/zNWbf90iyMPuBWPqcBCf8A0W/5VGieYWK8ht233zvA/wDRkdXFT7SxVP8AloWAPs24D/0ehrjtzOyOScjzj4tZRtLhJ+ZRKSPoVT/2nXnLiu++LU/m6/aoDwtorkehd3f+TCuDcV9xlkOTDQj/AFud9JfukaGkj/R2/wB8/wAhRS6T/wAe7f75/kKK2m/eY1HQ7Oim5p6csK8Fm5KBgUUUtZgS2l5cWE4ntZWilCsodeoDKVOPwJrUTxfrSRhPtm8By6741baSSTjIxzk//qrHApaqNSUfhdjOdKE9ZJM15PFutzeYJL5mEud4KLg5AHTHsKZJ4l1SWKGN7nKwkFPkXjAI6Yx0J+vftWXRT9tUf2n95HsKa2ivuNSbxPrE8kckl9IXiLFGAAKlgQSMD0J+napH8Xa1Ju3Xi4bOQIYwDk5PG3uax6XFHtqn8z+8PYUv5V9xqz+KtZuozHLeFgQFJ8tAcDOOQM9z+dEfinV4kkSO5jRJGLMqwRgE+uNtZWKKPbT35n94ewpWtyr7jSufEmq3kLQz3W9GVVI8tQSFORyBnrSz+JtWuXVprreVzgGNMHKlTkYweGI59azKKXtp9394exp/yr7jT/4SfVwiot1tRAgCrEij5SCvQdto/KpB4t1lWDC7XIJb/Ux9Sdx/h9Tmsiin7ap/M/vF7Cl/KvuNVfFesrc/ahefvtrKHMaEgHGcccfdH+TVe48V6urxEXfzxg7T5aZGSpPbnlV6+mOhNUqoyNuctVwqzb+J/eVGhS/lX3GwPGmvLkDUGwSCf3afNg55455ycHrk+ppsfjTX4WLR6i6MU8vIROn5dffrWKaQ1uqtT+Z/eV9WpfyL7kareKdXbbvut20sVJRcqWZWJ6eqqfwpk/ifVbrd9onjmLR+UxkgjYlMg4yV6ZGfrzWWaKPaT7lewp/yr7i7qetX2rhPtsolZGZg20AktjOcdegqlb2zXd1Fbr96Vwg/E4pK1vDFq1xqXmLwYULKf9o/Kv6tn8KzrVHGLm2N2px91WOpACDMQBxyv0HI/lEPxqRV2ksBwnKn125I/SJPzpRtj/eRruA+ZQPQfMP0SIfjUiAI3fbF19wp/qID/wB9V842ea2Sx4iOFHER4z/sZP8A7bj/AL6q4iLZKW+8Yunvsz/S2H51FBGItsbMGxiNz6jKq36JN+tWLaJ53jSYfe2h/q3lq36yzV04en1OWpI8W+IknmeL79N24QFLcf8AAEVT+oNcs45rV126/tDVr68znz7iSXP+8xP9ay3FfaUFywjHsj24RtBLyNDSv+Pdv98/yFFLpQ/0dv8AfP8AIUVM37zEkdbU0Q4z61AMkgDvVoDAArwpFsWlAoApayEFFFFAgpcUUUrgFFLiloEJijFLilxSAbijFOoouA3FGKdSYouBFcNsjPqeKomrF2+X2/3armuimrI0ihKaaU0hrRDEoNFIaYCGur8JWzLYyzLxJM+Fz/sjA/8AH3X8q5Su80iJrbTLZYuSIlcA92I3/wDoTxj8K4swnanyrqc+JlaNi7ujhPmKuVX5hj+6Mt/6DEg/Gnxrh1iLAqpCv9AQhP5RzfnSKkUTcnCKcYPQqGx/6BAfzpyKWAiYfO4CE+5Cof8Ax6aQ/hXjR1djz2WoYi6KsoxLIAp9ncKv/oVy/wCVN1PUfI027vozjZBLcAf8Akdf1nipUldla5Q5BDTj/vmWUf8AoUP5CsrxzIll4Y1PyztOBbp7gyhP/QbYfnXr4eN2kzBR5pqL6nisg4qs4q24qs45r6mDPoGXtKH+jt/vn+QopdLH+jt/vn+QorOb95iSOuhXLZ9KnApkK4Qe/NSCvAk7skWiiipJClopRSEGKWilpAJiloooAKKKXFIBKKXFGKAEpGYKpY9AM07FV7xtsW3+8aqKu7DRTdtzFj35ptBpDXUjQQmkoNFUAGmmlNJTQDo42lkSJBlnYKB7mvRI4jp8YiUiUW44xxnaN4/lEtcT4eQNq8MrjKQbp2+iAt/QV2kBa32Jc/fQjc3rhix/8cgH515WYyvJR7HHiXdpEy2+R5DNuUfuiT16iLP5LKfxpUkIVpgfnYGQKezbWk/9CmjH/AahJkaLYflmCHn1bywP/Q5z+VSBla5BPAWQH/gPmk/+gW4/OvOWmr2ORotpLGswjX5UVwmP9gSBf/QLVj/wKuR+I16/9hWttIMSSzIW567Igzf+Pzt+VdCFY2xV+JVgOf8Ae8gD/wBCuDXIfE24ElzZxD+EzyfnKyj9EFevgZJ1YoeHh+9RwTiq0gq24qtKK+mgz1y7pf8AqG/3z/IUUumD9w3+/wD0FFZz3A7ICnUgpa8AzYUopKWhiYU6kFKKkQtFFFIApcUClFABijFLRSASilooASqF6+6baOijFaFZDks7E9Sa1orW5URtIaU02uksKDRSUwENIaKSqBnR+ELdWe4lboTHDz3DNlv/AB1TXQpKdQjDuP8AXjafYtsi/wDjlYWgjbo0rDht07Z9xEAP/QjW9cAW14yxDaFcYHphZ3/9C/lXh4t3qt/1ocFb4myVLhC6yt91nWQH23vKf/HY1qGTItzEf9YIyM+4hVf/AEKU1AwAt5Y/4VjZR7AW8QH6M351O5LXGT/z8Y/D7WB/JFrm5bNPuZWsPM3m3Pp/pA/75+0Af+gwV594zuDcX9ru6rZxZHoWBc/q1dorEJBJn5iiEn38md/5kmuG8X8a9cL2VIlH0EaivTyyNq1vI3w6tM56QVXkFWZKryV9PA7i5pn+ob/fP8hRRpn+ob/fP8hRWc/iZR//2Q==\"><span>Transition Year Programme Statement <small>NCCA · 2024 · Open PDF</small></span></a>\n <div class=\"ty-framework\"><p>Schools design their own TY programme. Maths is part of continued learning from Junior Cycle. The statement sets out two sets of dimensions to guide that work.</p>\n <p><strong>Student dimensions: what students develop</strong></p><ol><li>Personal Growth</li><li>Being a Learner</li><li>Civic and Community Engagement</li><li>Career Exploration</li></ol>\n <p><strong>Curriculum dimensions: how the school designs and improves TY</strong></p><ol><li>Components</li><li>Teaching and Assessment</li><li>Recognising and Reporting</li><li>Reflection and Renewal</li></ol>\n <p><small>See pp. 10–18 for programme design and pp. 23–24 for reporting and portfolios.</small></p>\n <p><a href=\"https://ronandownes.github.io/apps/ty/financial-maths/?v=71ecc5d\" target=\"_blank\" rel=\"noopener\">Try the TY Financial Maths Lab</a></p></div></aside>";
 const ennisSources = "<p class=\"sources\">School information: <a href=\"https://ecc.harmonyrowcampus.com/admissions-2/why-choose-ecc/\" target=\"_blank\" rel=\"noopener\">Pathways</a> · <a href=\"https://ecc.harmonyrowcampus.com/student-support-wellbeing/first-year-transition/\" target=\"_blank\" rel=\"noopener\">First-year transition</a> · <a href=\"https://ecc.harmonyrowcampus.com/student-support-wellbeing/\" target=\"_blank\" rel=\"noopener\">Student support</a> · <a href=\"https://www.gov.ie/en/department-of-education/schools/ennis-community-college/\" target=\"_blank\" rel=\"noopener\">School listing</a></p>";
 
@@ -435,14 +387,8 @@ function makePracticeBank(id, title, caption, items, additional = []) {
  if(additional.length){const extra=document.createElement("ul");for(const [,prompt,id] of additional){const li=document.createElement("li");if(id){const a=document.createElement("a");a.href="#"+id;a.textContent=prompt;li.append(a);}else li.textContent=prompt;extra.append(li);}body.append(extra);}
  if(items.length) body.append(note,list);d.append(sum,body);return d;
 }
-function addPracticeBanks(entries) {
- const current=domains.indexOf(activeDomain);
- if(current===0&&location.hash==="#bank3") area.prepend(makePracticeBank("bank3","Question Bank 3 · original numbered index","The same prompts appear as cards in their domains.",bank3.map(([number,,text])=>[number,text])));
-}
-
-let showPrompts=false;
 const recallModes=["headings","full","blank"];
-let defaultRecallMode="headings";
+let defaultRecallMode="full";
 try{const saved=localStorage.getItem("interview-default-answer-mode");if(recallModes.includes(saved))defaultRecallMode=saved;}catch{}
 const defaultModeSelect=document.getElementById("default-answer-mode");
 defaultModeSelect.value=defaultRecallMode;
@@ -454,85 +400,59 @@ defaultModeSelect.addEventListener("change",()=>{
   if(panel.querySelector('[data-mode="full"]:not([hidden])'))displayRecallMode(panel,mode);
  }
 });
-const promptToggle=document.getElementById("show-prompts");
-promptToggle.addEventListener("click",()=>{showPrompts=!showPrompts;render();});
-function renderInterview() {
- const picker = document.getElementById("interview-schools");
- picker.replaceChildren();
- for (const item of actualInterviews) {
-  const link=document.createElement("a");
-  link.href="#"+interviewRoute+"/"+item.id;
-  link.textContent=item.name;
-  link.setAttribute("aria-current",String(item===selectedInterview));
-  picker.append(link);
- }
- const entries=selectedInterview.questions;
- document.getElementById("interview-note").textContent=selectedInterview.date+" · "+selectedInterview.note;
- count.textContent=entries.length+" questions";
- promptToggle.hidden=true;
- area.replaceChildren();
- entries.forEach(({id,wording},index)=>{
-  const question=questionById.get(id);
-  const card=makeQuestionCard(question,wording);
-  const number=document.createElement("span");
-  number.className="interview-number";
-  number.textContent=String(index+1)+".";
-  card.querySelector(".question-title").before(number);
-  area.append(card);
- });
- syncAudioControls();
-}
-function render(cueId = '') {
- pauseListening();
- closeQuestionScreen();
- renderDomains();
- title.textContent = activeDomain;
- const inInterview = activeDomain === interviewTab;
- document.getElementById("interview-picker").hidden = !inInterview;
- if (inInterview) { renderInterview(); return; }
- const domainEntries = questions.filter(question => canonicalDomain(question.domain) === activeDomain || additionalDomains.get(question.id)?.includes(activeDomain));
- const promptCount=domainEntries.filter(question=>question.promptOnly).length;
- const linkedId=canonicalQuestionId(location.hash.slice(1).split("/")[0]);
- const entries=domainEntries.filter(question=>showPrompts||!question.promptOnly||question.id===linkedId||question.id===cueId);
- entries.sort((a,b)=>Number(b.id.startsWith("kilmallock-top-"))-Number(a.id.startsWith("kilmallock-top-")));
- promptToggle.hidden=!promptCount;
- promptToggle.textContent=showPrompts?"Hide prompts":"Show prompts ("+promptCount+")";
- promptToggle.setAttribute("aria-pressed",String(showPrompts));
- const visiblePrompts=entries.filter(question=>question.promptOnly).length;
- const preparedCount=entries.length-visiblePrompts;
- count.textContent=preparedCount+" with answers"+(visiblePrompts?" · "+visiblePrompts+" prompt"+(visiblePrompts===1?"":"s")+" only":"");
- area.replaceChildren();
- if (entries.length === 0) {
-  area.innerHTML = '<div class="notice"><strong>No questions added here yet.</strong>We’ll add this domain one question at a time, when you’re ready to work on it.</div>';
-  return;
- }
- for (const question of entries) area.appendChild(makeQuestionCard(question));
- addPracticeBanks(entries);
- syncAudioControls();
-}
-document.getElementById("collapse-all").addEventListener("click", () => {
- for (const toggle of area.querySelectorAll('.question-toggle[aria-expanded="true"]')) toggle.click();
- for (const detail of area.querySelectorAll("details[open]")) detail.open = false;
-});
-function showGlossaryTarget(){if(/^#glossary(?:-|$)/.test(location.hash)){const box=document.getElementById("glossary");box.open=true;requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:"start"}));}}
-window.addEventListener("hashchange",showGlossaryTarget);
-function openPoliciesTarget(){if(location.hash==="#school-policies")document.getElementById("school-policies").open=true;}
-window.addEventListener("hashchange",openPoliciesTarget);
-openPoliciesTarget();
-document.addEventListener("click",event=>{const link=event.target.closest?.('a[href^="#glossary"]');if(link)document.getElementById("glossary").open=true;});
-showGlossaryTarget();
-function makeQuestionCard(question, wording = question.question) {
+function makeQuestionCard(question, duplicateCue) {
+ const wording = question.question;
  const card = document.createElement("article");
  card.className = "card";
  card.id = question.id;
  const panelId = question.id + "-answer";
- const recordId = question.id + "-record";
- const audioId = question.id + "-recording";
  card.innerHTML = `
   <button type="button" class="question-toggle" aria-expanded="false" aria-controls="${panelId}">
    <span class="question-title"></span><span class="chevron" aria-hidden="true">⌄</span>
   </button>
-  <section class="answer" id="${panelId}" hidden>
+  <section class="answer" id="${panelId}" hidden></section>`;
+ const panel = card.querySelector(".answer");
+ const toggle = card.querySelector(".question-toggle");
+ const title = card.querySelector(".question-title");
+ title.textContent = question.cue;
+ toggle.title = wording;
+ toggle.setAttribute("aria-label", question.cue + ". " + wording);
+ if (question.promptOnly) {
+  const tag = document.createElement("small");
+  tag.className = "prompt-tag";
+  tag.textContent = "Prompt only";
+  title.append(" ", tag);
+ }
+ if (duplicateCue) {
+  const description = document.createElement("small");
+  description.className = "cue-description";
+  description.textContent = wording;
+  title.append(description);
+ }
+ toggle.addEventListener("click", () => {
+  const opening = panel.hidden;
+  if (opening) {
+   const previous = document.querySelector('.question-toggle[aria-expanded="true"]');
+   if (previous && previous !== toggle) previous.click();
+   if (!panel.hasChildNodes()) prepareAnswer(card, question);
+   panel.querySelector(".full-question").textContent = question.question;
+   if (!question.promptOnly) displayRecallMode(panel, defaultRecallMode);
+  }
+  panel.hidden = !opening;
+  toggle.setAttribute("aria-expanded", String(opening));
+  if (!opening) {
+   if (activePlayback?.questionId === question.id) pauseListening();
+   closeQuestionScreen(card);
+  }
+ });
+ return card;
+}
+
+function prepareAnswer(card, question) {
+ const panel = card.querySelector(".answer");
+ const recordId = question.id + "-record";
+ const audioId = question.id + "-recording";
+ panel.innerHTML = `
    <div class="question-heading"><p class="full-question"></p><a class="edit-card" target="_blank" rel="noopener">Edit in GitHub</a></div>
    <div class="toolbar" role="group" aria-label="Answer practice">
     <button data-mode="full">Full</button><button data-mode="headings">Headings</button><button data-mode="blank">Blank</button><button type="button" data-action="step-by-step" title="Reveal one heading at a time">Step by step</button>
@@ -544,38 +464,25 @@ function makeQuestionCard(question, wording = question.question) {
    </div>
    <div class="blank-cue" hidden><div class="toolbar"><button type="button" class="blank-next">Show first heading</button><button type="button" class="blank-reset" hidden>Start over</button></div><p class="blank-current" role="status" aria-live="polite" aria-atomic="true"></p></div>
    ${question === tyMaths ? tyReference : ""}
-   ${question.sourceHref && !(question.schoolNote && activeDomain===interviewTab && selectedInterview.id!=="ennis") ? `<p class="sources"><a href="${escapeHtml(question.sourceHref)}" ${question.sourceHref.startsWith("#")?"":'target="_blank" rel="noopener"'}>${escapeHtml(question.sourceLabel)}</a></p>` : ""}
+   ${question.sourceHref ? `<p class="sources"><a href="${escapeHtml(question.sourceHref)}" ${question.sourceHref.startsWith("#")?"":'target="_blank" rel="noopener"'}>${escapeHtml(question.sourceLabel)}</a></p>` : ""}
    ${question.followUps && question.guide ? '<p class="question-guide">' + (question===deis ? '<strong>Umbrella question</strong><br>' : '') + escapeHtml(question.guide) + '</p>' : ""}
    <div class="answer-text"></div><div class="phase-disclosures" hidden></div>
    <div class="table-wrap"><table><thead><tr><th>Phase</th><th>What to recall</th></tr></thead><tbody></tbody></table></div>
    <p class="hint" aria-live="polite"></p><div class="recording-panel" id="${audioId}"><p class="recording-status" role="status"></p><div class="recording-takes" aria-label="Recorded takes"></div></div>
    ${question===deis ? '<section class="follow-up-practice"><h3>DEIS follow-on questions</h3><p>A follow-on picks one issue. Answer that issue with what you would do and how you would know it helped.</p></section><p class="sources"><a href="https://assets.gov.ie/static/documents/e013d269/Circular_School_Self_Evaluation_SSE_The_Next_Phase_0084_2026.pdf#page=2" target="_blank" rel="noopener">Department guidance on DEIS action planning</a></p>' : question.followUps ? '<section class="follow-up-practice"><h3>Follow-up questions</h3></section>' : ""}
    ${question === school ? "<details class=\"practice-bank\"><summary>LCVP and LCA: what’s the difference?</summary><div class=\"bank-body\"><p><strong>L-C-V-P</strong> (Leaving Certificate Vocational Programme): the established Leaving Certificate with Link Modules on work and enterprise. The new <em>Life, Community and Work</em> specification starts with September 2026 fifth years, replacing the old programme for that cohort.</p><p><strong>L-C-A</strong> (Leaving Certificate Applied): a separate practical two-year Leaving Certificate programme; students earn credits across four sessions.</p><p><a href=\"https://www.curriculumonline.ie/senior-cycle/leaving-certificate-vocational-programme-%28lcvp%29/\" target=\"_blank\" rel=\"noopener\">NCCA: LCVP and Life, Community and Work</a> · <a href=\"https://www.curriculumonline.ie/senior-cycle/lca/\" target=\"_blank\" rel=\"noopener\">NCCA: LCA</a></p></div></details>" + ennisSources : ""}
-  </section>`;
- const panel = card.querySelector(".answer");
- const toggle = card.querySelector(".question-toggle");
- toggle.addEventListener("click", () => {
-  const opening=panel.hidden;
-  if(opening){for(const other of document.querySelectorAll('.question-toggle[aria-expanded="true"]'))if(other!==toggle)other.click();if(!question.promptOnly)displayRecallMode(panel,defaultRecallMode);}
-  panel.hidden = !opening;
-  toggle.setAttribute("aria-expanded", String(opening));
-  if (panel.hidden) { if (activePlayback?.questionId === question.id) pauseListening(); closeQuestionScreen(card); }
- });
+  `;
  card.querySelector('[data-action="question-fullscreen"]').addEventListener("click", event => toggleQuestionScreen(card, event.currentTarget));
- card.querySelector(".question-title").textContent = question.cue;
- toggle.title = wording;
- toggle.setAttribute("aria-label",question.cue + ". " + wording);
- panel.querySelector(".full-question").textContent = wording;
+ panel.querySelector(".full-question").textContent = question.question;
  const edit = panel.querySelector(".edit-card");
  edit.href = "https://github.com/ronandownes/interview/edit/main/_data/cards/" + encodeURIComponent(question.id) + ".yml";
  edit.setAttribute("aria-label", "Edit " + question.cue + " in GitHub");
- if (question.schoolNote && (activeDomain!==interviewTab || selectedInterview.id==="ennis")) {
+ if (question.schoolNote) {
   const note=document.createElement("p");
   note.className="sources";
   note.textContent=question.schoolNote;
   panel.append(note);
  }
- if(question.promptOnly){const tag=document.createElement("small");tag.className="prompt-tag";tag.textContent="Prompt only";card.querySelector(".question-title").append(" ",tag);}
  const mark = card.querySelector('[data-action="practised"]');
  let practised = practiceStatus(question.id) === "Practised";
  function updatePracticeButton() {
@@ -644,7 +551,6 @@ function makeQuestionCard(question, wording = question.question) {
  showTakes(card.querySelector(".recording-takes"),question.id);
  displayRecallMode(panel,question.promptOnly?"full":defaultRecallMode);
  if(question.promptOnly){for(const x of panel.querySelectorAll("[data-mode],.audio-row,.answer-text,.phase-disclosures,.table-wrap"))x.hidden=true;panel.querySelector(".hint").textContent="Practise your own answer aloud.";} 
- return card;
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function buildPhaseDisclosures(container, question) {
@@ -960,67 +866,6 @@ async function recordToggle(buttonId,panelId,questionId) {
   requestingMicrophone=false;
  }
 }
-function setupSearch(){
- const input=document.getElementById("practice-search"), results=document.getElementById("practice-results");
- const interviewTerms=new Map();
- for (const interview of actualInterviews) {
-  for (const {id,wording} of interview.questions) {
-   const terms=interviewTerms.get(id) ?? [];
-   terms.push(interview.name,wording ?? "");
-   interviewTerms.set(id,terms);
-  }
- }
- const items=questions.map(q=>({title:q.question,id:q.id,domain:q.domain,
-  words:[q.cue,...q.rows.flat(),...q.answer,...(interviewTerms.get(q.id) ?? []),q.id.replace("bank-question-","Bank 3 ")].join(" ")
- }));
- function close(){results.hidden=true;}
- input.addEventListener("input",()=>{
-  const keys=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  results.replaceChildren();if(!keys.length){close();return;}
-  const weight=item=>keys.every(k=>item.title.toLowerCase().includes(k))?2:1;
-  const found=items.filter(item=>keys.every(k=>(item.title+" "+item.domain+" "+item.words).toLowerCase().includes(k))).sort((a,b)=>weight(b)-weight(a));
-  for (const item of found.slice(0,20)){
-   const li=document.createElement("li"), link=document.createElement("a"), domain=document.createElement("small");
-   link.href="#"+item.id;link.textContent=item.title;domain.textContent=item.domain;link.append(domain);li.append(link);results.append(li);
-   link.addEventListener("click",event=>{event.preventDefault();close();input.value="";if(location.hash==="#"+item.id)openLinkedQuestion();else location.hash=item.id;});
-  }
-  if(!found.length){const li=document.createElement("li");li.className="no-match";li.textContent="No matching questions.";results.append(li);}
-  results.hidden=false;
- });
- input.addEventListener("keydown",event=>{if(event.key==="Escape")close();if((event.key==="ArrowDown"||event.key==="Enter")&&!results.hidden){event.preventDefault();results.querySelector("a")?.focus();}});
- document.addEventListener("click",event=>{if(!event.target.closest(".search-box"))close();});
-}
-function openLinkedQuestion() {
- const [hashId, phaseId] = location.hash.slice(1).split("/");
- if (hashId==="kilmallock" && !actualInterviews.some(item=>item.id==="kilmallock")) {
-  activeDomain=domains[7];
-  render();
-  return;
- }
- if (hashId===interviewRoute || hashId==="kilmallock") {
-  selectedInterview=actualInterviews.find(item=>item.id===(hashId==="kilmallock" ? hashId : phaseId)) ?? actualInterviews[0];
-  activeDomain=interviewTab;
-  render();
-  return;
- }
- if (!hashId) activeDomain=history.state?.domain ?? domains[0];
- const questionId=canonicalQuestionId(hashId==="yourself" ? "ennis-interview-2026-12-04-3" : hashId);
- const question = questionById.get(questionId);
- if (!question) { if(questionId === "ennis-criteria"){activeDomain=domains[0];render();return;} if (questionId === "bank3") activeDomain=domains[0]; render(); const bank=document.getElementById(questionId); if(bank instanceof HTMLDetailsElement){bank.open=true;bank.scrollIntoView({block:"start"});} return; }
- activeDomain = canonicalDomain(question.domain);
- render();
- const card = document.getElementById(question.id);
- card.querySelector(".question-toggle").click();
- if (phaseId) {
-  const phase = Array.from(card.querySelectorAll("details")).find(item => item.dataset.phase === phaseId);
-  if (phase) {
-   card.querySelector('[data-mode="headings"]').click();
-   phase.open = true;
-   phase.scrollIntoView({block: "center"});
-  }
- }
-}
-
 let questionScreen = null;
 
 function clearQuestionScreen(state) {
@@ -1079,66 +924,199 @@ document.addEventListener("fullscreenchange", () => {
 });
 
 
-function setupAlphabetCues(){
- const index=document.getElementById("cue-index"), scope=document.getElementById("cue-scope"), 
-       letters=document.getElementById("cue-letters"), list=document.getElementById("cue-list"), status=document.getElementById("cue-count");
- const ennisIds = new Set(actualInterviews[0].questions.map(q=>q.id));
- const catalogue=questions.map(question=>({question, word:question.cue})).map(x=>({...x,letter:x.word[0].normalize("NFD")[0].toUpperCase()})).sort((a,b)=>a.word.localeCompare(b.word,"en-IE")||a.question.question.localeCompare(b.question.question,"en-IE"));
- let filtered=[],selected="",letterButtons=new Map();
- function showQuestion(q){
-  const domain=canonicalDomain(q.domain);
-  if(location.hash) history.pushState({domain}, "", location.pathname + location.search);
-  activeDomain=domain;
-  render(q.id);
-  const card=document.getElementById(q.id);
-  card?.querySelector(".question-toggle")?.focus({preventScroll:true});
-  card?.scrollIntoView({block:"start"});
+const search = document.getElementById("practice-search");
+const area = document.getElementById("question-area");
+const toolsMenu = document.getElementById("lookup-tools");
+const alphabet = document.getElementById("alphabet");
+const cueKey = text => text.trim().normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("en-IE");
+const catalogue = questions.map(question => ({question, key:cueKey(question.cue)}))
+ .sort((a,b) => a.key.localeCompare(b.key,"en-IE") || a.question.question.localeCompare(b.question.question,"en-IE"));
+
+function filterCues() {
+ const prefix = cueKey(search.value);
+ let count = 0;
+ for (const {key, card} of catalogue) {
+  const match = key.startsWith(prefix);
+  if (!match && !card.hidden) card.querySelector('.question-toggle[aria-expanded="true"]')?.click();
+  card.hidden = !match;
+  if (match) count++;
  }
- function refresh(){
-  filtered=catalogue.filter(x=>scope.value==="all"||ennisIds.has(x.question.id));
-  for (const [letter,b] of letterButtons) b.disabled=!filtered.some(x=>x.letter===letter);
-  showLetter("");
+ document.getElementById("no-matches").hidden = count !== 0;
+ document.getElementById("result-count").textContent = count + (count === 1 ? " cue" : " cues");
+}
+
+function clearRoute() {
+ if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+}
+
+function startSearch() {
+ clearRoute();
+ toolsMenu.open = false;
+ alphabet.querySelector("[aria-current]")?.removeAttribute("aria-current");
+ filterCues();
+ window.scrollTo(0,0);
+}
+
+function jumpToCard(card) {
+ const toggle = card.querySelector(".question-toggle");
+ toggle.focus({preventScroll:true});
+ card.scrollIntoView({block:"start"});
+}
+
+function setupLookup() {
+ const cards = document.createDocumentFragment();
+ const firstByLetter = new Map();
+ catalogue.forEach((entry, index) => {
+  const {key,question} = entry;
+  const duplicate = catalogue[index-1]?.key === key || catalogue[index+1]?.key === key;
+  entry.card = makeQuestionCard(question, duplicate);
+  cards.append(entry.card);
+  if (!firstByLetter.has(key[0])) firstByLetter.set(key[0],entry.card);
+ });
+ area.append(cards);
+ for (const letter of "ABCDEFGHIJKLMNOPQRSTUVWXYZ") {
+  const button = document.createElement("button");
+  const target = firstByLetter.get(letter.toLowerCase());
+  button.type = "button";
+  button.textContent = letter;
+  button.disabled = !target;
+  button.setAttribute("aria-label", "Jump to " + letter);
+  button.addEventListener("click", () => {
+   clearRoute();
+   toolsMenu.open = false;
+   search.value = "";
+   filterCues();
+   area.querySelector('.question-toggle[aria-expanded="true"]')?.click();
+   alphabet.querySelector("[aria-current]")?.removeAttribute("aria-current");
+   button.setAttribute("aria-current","location");
+   jumpToCard(target);
+  });
+  alphabet.append(button);
  }
- function showLetter(letter,focus=false){
-  selected=letter;
-  for (const [value,b] of letterButtons) b.setAttribute("aria-pressed",String(value===selected));
-  const rows=filtered.filter(x=>!letter||x.letter===letter);
-  list.replaceChildren();
-  for (const {question,word} of rows){
-   const li=document.createElement("li"), b=document.createElement("button");
-   b.type="button";b.className="cue-word";b.textContent=word;b.title=question.question;b.setAttribute("aria-label",word+": "+question.question);
-   b.addEventListener("click",()=>showQuestion(question));li.append(b);list.append(li);
+ const bar = document.getElementById("lookup-bar");
+ const sizeBar = () => document.documentElement.style.setProperty("--lookup-offset", (bar.offsetHeight+6) + "px");
+ sizeBar();
+ new ResizeObserver(sizeBar).observe(bar);
+ for (const interview of actualInterviews) {
+  const group = document.createElement("details");
+  group.id = "interview-" + interview.id;
+  const label = document.createElement("summary");
+  label.textContent = interview.name + " · " + interview.date;
+  const list = document.createElement("ol");
+  for (const {id,wording} of interview.questions) {
+   const question = questionById.get(id);
+   if (!question) continue;
+   const item = document.createElement("li"), link = document.createElement("a");
+   link.href = "#actual-interviews/" + interview.id + "/" + id;
+   link.textContent = question.cue;
+   link.title = wording || question.question;
+   item.append(link);
+   list.append(item);
   }
-  status.textContent=(letter?letter+" · ":"")+rows.length+" cue"+(rows.length===1?"":"s");
-  list.scrollTop=0;
-  if(focus) {
-   const first=list.querySelector("button");
-   first?.focus({preventScroll:true});
-   first?.scrollIntoView({block:"nearest"});
+  group.append(label,list);
+  document.getElementById("interview-schools").append(group);
+ }
+ search.addEventListener("input",startSearch);
+ document.getElementById("clear-search").addEventListener("click", () => {
+  search.value = "";
+  startSearch();
+  search.focus();
+ });
+ search.addEventListener("keydown", event => {
+  if (event.isComposing) return;
+  if (event.key === "Escape") {
+   search.value = "";
+   startSearch();
+   return;
   }
- }
- for(const letter of "ABCDEFGHIJKLMNOPQRSTUVWXYZ"){
-  const b=document.createElement("button");
-  b.type="button";b.textContent=letter;b.setAttribute("aria-label","Jump to "+letter);
-  b.addEventListener("click",()=>showLetter(selected===letter?"":letter,true));letters.append(b);letterButtons.set(letter,b);
- }
- scope.addEventListener("change",refresh);
- document.addEventListener("keydown",event=>{
-  if(!index.open||event.defaultPrevented||event.isComposing||event.repeat||event.altKey||event.ctrlKey||event.metaKey||
-     event.target.closest?.('input,textarea,select,[contenteditable="true"],[role="textbox"],dialog'))return;
-  if(!/^[a-z]$/i.test(event.key))return;
-  const letter=event.key.toUpperCase();
-  if(!letterButtons.get(letter)?.disabled){
-   event.preventDefault();showLetter(letter,true);
+  if (event.key !== "ArrowDown" && event.key !== "Enter") return;
+  const first = area.querySelector(".card:not([hidden])");
+  if (!first) return;
+  event.preventDefault();
+  const toggle = first.querySelector(".question-toggle");
+  if (event.key === "Enter" && toggle.getAttribute("aria-expanded") !== "true") toggle.click();
+  jumpToCard(first);
+ });
+ document.addEventListener("keydown", event => {
+  if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
+  if (event.key === "Escape" && toolsMenu.open) {
+   toolsMenu.open=false;
+   toolsMenu.querySelector("summary").focus();
+   return;
+  }
+  if (event.target.closest('input,textarea,select,dialog,[contenteditable="true"]') || questionScreen) return;
+  if (event.key === "/" || /^\p{L}$/u.test(event.key)) {
+   event.preventDefault();
+   search.focus({preventScroll:true});
+   search.value = event.key === "/" ? "" : event.key;
+   startSearch();
   }
  });
- if(location.hash==="#cue-index")index.open=true;
- window.addEventListener("hashchange",()=>{if(location.hash==="#cue-index")index.open=true;});
- refresh();
+ document.addEventListener("click", event => {
+  if (!toolsMenu.contains(event.target)) toolsMenu.open=false;
+ });
+ // An already-selected interview or reference link should still reopen its target.
+ toolsMenu.addEventListener("click", event => {
+  const link=event.target.closest('a[href^="#"]');
+  if (link && link.hash===location.hash) { event.preventDefault(); openLinkedQuestion(); }
+ });
+ filterCues();
 }
-setupAlphabetCues();
+
+function openLinkedQuestion() {
+ const [route,section,interviewId] = location.hash.slice(1).split("/");
+ search.value="";
+ filterCues();
+ toolsMenu.open=false;
+ let id = canonicalQuestionId(route === "yourself" ? "ennis-interview-2026-12-04-3" : route);
+ let wording;
+ if (route === "actual-interviews") {
+  const interview = actualInterviews.find(item=>item.id===section) || actualInterviews[0];
+  const entry = interview.questions.find(item=>item.id===interviewId);
+  if (!entry) {
+   toolsMenu.open=true;
+   document.getElementById("actual-interviews").open=true;
+   document.getElementById("interview-"+interview.id).open=true;
+   return;
+  }
+  id=entry.id;
+  wording=entry.wording;
+ }
+ if (route === "bank3" || route === "school-policies" || /^glossary(?:-|$)/.test(route)) {
+  toolsMenu.open=true;
+  if (route === "bank3" && !document.getElementById("bank3")) {
+   document.getElementById("legacy-bank").append(makePracticeBank("bank3","Question Bank 3","",bank3));
+  }
+  const box=document.getElementById(route)?.closest("details");
+  if (box) box.open=true;
+  document.getElementById(route)?.scrollIntoView({block:"nearest"});
+  return;
+ }
+ if (route === "ennis-criteria") id="ennis-professional-qualifications";
+ if (route === "kilmallock") id=canonicalQuestionId("kilmallock-top-1");
+ const question=questionById.get(id);
+ if (!question) {
+  area.querySelector('.question-toggle[aria-expanded="true"]')?.click();
+  if (route==="cue-index") search.focus();
+  return;
+ }
+ const card=document.getElementById(id);
+ const toggle=card.querySelector(".question-toggle");
+ if (toggle.getAttribute("aria-expanded") !== "true") toggle.click();
+ card.querySelector(".full-question").textContent=wording || question.question;
+ jumpToCard(card);
+ if (section && route!=="actual-interviews") {
+  const phase=Array.from(card.querySelectorAll("details[data-phase]")).find(item=>item.dataset.phase===section);
+  if (phase) {
+   card.querySelector('[data-mode="headings"]').click();
+   phase.open=true;
+   phase.scrollIntoView({block:"center"});
+  }
+ }
+}
+
 bindAudioControls(document.getElementById("audio-dock"));
-setupSearch();
+setupLookup();
 window.addEventListener("pagehide",()=>{if(activePlayback)savePausedAudio(playbackPoint(activePlayback));});
 window.addEventListener("hashchange", openLinkedQuestion);
 openLinkedQuestion();
