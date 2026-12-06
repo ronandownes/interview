@@ -1,0 +1,27 @@
+cue: Technical curriculum spec
+question: How would you use a redeveloped Senior Cycle specification to plan a maths lesson?
+domain: Curriculum and Planning
+position: 252
+created_at: "2026-12-06T20:19:31Z"
+answer:
+  - >-
+    “Technical form” is the NCCA’s term for how a subject or module specification is organised. I read the two strand columns together. The left tells me what pupils learn about. The right tells me what they should be able to do with it.
+  - >-
+    For example, after teaching slope, I’d give pupils a fresh distance–time graph and ask, “Which part of the journey was fastest? How can you tell?” I’d listen for a comparison of distance travelled per unit of time.
+referenceColumns: [Where I look, How I use it]
+headings:
+  - heading: Aims and progression
+    recall: Identify the purpose of the topic, the Junior Cycle learning I can build on and where it leads next.
+  - heading: Key competencies and teaching
+    recall: Choose a task that develops reasoning and communication through the maths. Pupils could explain a graph aloud or annotate it.
+  - heading: Strands and learning outcomes
+    recall: Read the content alongside the outcome. If the verb is “justify”, ask for a reason as well as an answer.
+  - heading: Assessment
+    recall: Check the subject specification for the written exam, any additional assessment component, their weightings and the descriptors of quality for that component.
+longAnswer:
+  - >-
+    Teachers asked for clearer guidance on the depth of learning. The NCCA template gives more detail in the content column and leaves teachers room to choose how to teach it. The subject specification gives me the particular outcomes and assessment arrangements.
+  - >-
+    I’d agree with colleagues what counts as a convincing explanation of speed on a graph. A pupil who says “this line goes higher” has noticed distance. A pupil who explains “both sections last ten minutes, but they travelled further in this one” is comparing speeds. That tells me what to teach next.
+sourceLabel: "NCCA executive summary (PDF, template on pp. 12–14) · The technical form of curriculum specifications for subjects and modules in a redeveloped senior cycle"
+sourceHref: https://ncca.ie/media/6534/executive_summary_technical_form_curriculum_specifications_senior_cycle.pdf

@@ -49,6 +49,10 @@ main{max-width:1120px;margin:0 auto;padding:24px 20px 70px}
 .answer{border-top:1px solid var(--line);padding:20px 22px 24px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}.toolbar button,.toolbar a{font:inherit;font-size:14px;color:var(--blue);background:#fff;border:1px solid #b9c9d2;border-radius:7px;padding:8px 12px;text-decoration:none;cursor:pointer}.toolbar button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}.toolbar button:hover,.toolbar a:hover{border-color:var(--blue)}.toolbar .spacer{flex:1}
 .answer-text{background:#f7fafb;border:1px solid var(--line);border-radius:10px;padding:20px 22px;font-size:17px;line-height:1.75}.answer-text p{margin:0 0 13px}.answer-text p:last-child{margin-bottom:0}
 .table-wrap{overflow-x:auto;margin:18px 0}table{width:100%;border-collapse:collapse;min-width:590px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--pale);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)}tbody th{width:22%;font-size:15px}tbody td{color:#334d5d}tr:last-child th,tr:last-child td{border-bottom:0}
+.reference-table{min-width:0;margin-top:1rem;line-height:1.45;overflow-wrap:anywhere}
+.reference-table th,.reference-table td{padding:.55rem .7rem}
+.reference-table tbody th{width:30%}
+.long-answer + .sources{margin:.75rem 0 1rem}
 .hint{color:var(--muted);margin:12px 0 0}.sources{font-size:13px;color:var(--muted);margin:22px 0 0}.sources a{color:var(--blue)}.notice{border:1px dashed #b6c8d2;background:#f8fbfc;border-radius:12px;padding:24px;color:var(--muted)}.notice strong{display:block;color:var(--ink);font-size:18px;margin-bottom:5px}
 .recording-panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:14px}.recording-panel audio{max-width:100%;height:36px}
 footer{max-width:1120px;margin:0 auto;padding:0 20px 28px;color:var(--muted);font-size:13px}.footer-brand{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--ink);font-weight:700}.footer-brand img{display:block;width:22px;height:22px}footer p{margin:0}
@@ -536,7 +540,18 @@ function prepareAnswer(card, question) {
   } catch {}
   updatePracticeButton();
  });
- card.querySelector(".answer-text").innerHTML = question.answer.map(text => "<p>" + (question.id === "barriers-to-learning" ? escapeHtml(text).replace("Taking notes takes attention away from the problem.", "<strong>Taking notes takes attention away from the problem.</strong>") : escapeHtml(text)) + "</p>").join("");
+ const shortAnswer=panel.querySelector(".answer-text");
+ shortAnswer.innerHTML = question.answer.map(text => "<p>" + (question.id === "barriers-to-learning" ? escapeHtml(text).replace("Taking notes takes attention away from the problem.", "<strong>Taking notes takes attention away from the problem.</strong>") : escapeHtml(text)) + "</p>").join("");
+ if (question.referenceColumns && question.rows.length) {
+  const table=document.createElement("table");
+  table.className="reference-table";
+  table.setAttribute("aria-label",question.cue);
+  const columns=question.referenceColumns.map(label=>`<th scope="col">${escapeHtml(label)}</th>`).join("");
+  const rows=question.rows.map(([heading,recall])=>
+   `<tr><th scope="row">${escapeHtml(heading)}</th><td>${escapeHtml(recall)}</td></tr>`).join("");
+  table.innerHTML=`<thead><tr>${columns}</tr></thead><tbody>${rows}</tbody>`;
+  shortAnswer.append(table);
+ }
  const long=panel.querySelector(".long-answer");
  const detailed=question.longAnswer?.length?question.longAnswer:question.rows.map(([heading,recall])=>heading+": "+recall);
  long.innerHTML=(detailed.length?detailed:question.answer).map(text=>"<p>"+escapeHtml(text)+"</p>").join("");
@@ -546,7 +561,8 @@ function prepareAnswer(card, question) {
    if(!url)continue;
    try{const u=new URL(url);if(u.protocol!=="https:")continue;const link=document.createElement("a");link.href=u.href;link.target="_blank";link.rel="noopener";link.textContent=label;if(sources.childNodes.length)sources.append(" · ");sources.append(link);}catch{}
   }
-  long.append(sources);
+  if (question.referenceColumns) long.after(sources);
+  else long.append(sources);
  }
  buildPhaseDisclosures(card.querySelector(".phase-disclosures"), question);
  const cueBox=panel.querySelector(".blank-cue");
