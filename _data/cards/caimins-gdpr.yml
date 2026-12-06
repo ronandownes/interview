@@ -1,0 +1,19 @@
+cue: GDPR
+question: How would you ensure compliance with St. Caimin’s Data Protection Policy?
+answer:
+  - I've read St. Caimin’s Data Protection Policy, and two principles that stand out are privacy by design and privacy by default.
+  - In practice, I would collect only the information I need, keep it secure and accurate, and share it only with authorised people who need it to carry out their duties.
+  - I would use school-approved systems, particularly when handling student assessments and sensitive learning support information. Before introducing any new digital technology, I would check that it complies with school policy.
+  - If I became aware of an actual or potential data breach, I would report it immediately to the Principal and cooperate fully with the school's response. If I received a request for personal data, I would refer it promptly to the person responsible for data protection.
+headings:
+  - heading: Privacy by design
+    recall: Build privacy safeguards into activities from the outset.
+  - heading: Privacy by default
+    recall: Collect only essential information and restrict access to those who need it.
+  - heading: Secure and accurate
+    recall: Use approved systems and protect assessment and learning support information.
+  - heading: Report to Principal
+    recall: Report actual or potential breaches immediately and cooperate fully.
+  - heading: Data subject rights
+    recall: Refer requests promptly to the person responsible for data protection.
+domain: Professional Responsibilities and Reflective Practice
