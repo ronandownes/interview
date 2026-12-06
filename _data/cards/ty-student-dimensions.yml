@@ -1,0 +1,20 @@
+cue: Student Dimensions
+question: What are the four TY Student Dimensions?
+answer:
+  - Personal Growth
+  - Being a Learner
+  - Civic and Community Engagement
+  - Career Exploration
+headings:
+  - heading: Personal Growth
+    recall: Developing confidence, autonomy and personal wellbeing.
+  - heading: Being a Learner
+    recall: Developing independent learning and reflection.
+  - heading: Civic and Community Engagement
+    recall: Participating in and contributing to school, community and society.
+  - heading: Career Exploration
+    recall: Exploring careers, future pathways and workplace experience.
+sourceLabel: NCCA Transition Year Programme Statement
+sourceHref: https://ncca.ie/en/senior-cycle/senior-cycle-programmes/transition-year/
+domain: Curriculum and Planning
+position: 50
