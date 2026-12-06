@@ -139,7 +139,7 @@ main{padding-top:12px}
   <button type="button" class="fullscreen-toggle" id="fullscreen-toggle" aria-pressed="false">Full screen</button>
   <span class="visually-hidden" id="fullscreen-status" aria-live="polite"></span>
   <details id="lookup-tools"><summary>More</summary><div class="lookup-menu">
-   <label class="open-answer-mode">Open answers in <select id="default-answer-mode"><option value="headings">Headings</option><option value="full">Full</option><option value="blank">Blank</option></select></label>
+   <label class="open-answer-mode">Open answers in <select id="default-answer-mode"><option value="headings">Headings</option><option value="full">Short answer</option><option value="long">Long answer</option><option value="blank">Blank</option></select></label>
    <details class="quick-glossary" id="actual-interviews"><summary>Actual interviews</summary><div id="interview-schools"></div></details>
    <details class="quick-glossary" id="glossary"><summary>Glossary</summary><dl><div id="glossary-transition"><dt>Transition</dt><dd>A change between routines or activities, such as entering, moving from pair work to individual work, or putting materials away. Short teaching phases are related, but not the same as quick transitions.</dd></div><div id="glossary-scheme"><dt>Scheme of work</dt><dd>A sequence of what will be taught, when, with which resources and how progress will be checked. A programme plan also sets broader aims, priorities and responsibilities.</dd></div><div id="glossary-hinge"><dt>Hinge question</dt><dd>A short check at a decision point. The answers tell you whether to continue, clarify or reteach.</dd></div><div id="glossary-adaptive"><dt>Adaptive practice</dt><dd>The next question adjusts in response to recent answers. A summative check instead records independent performance against agreed criteria.</dd></div><div><dt>JCSP</dt><dd>Junior Certificate School Programme, a support programme within Junior Cycle.</dd></div><div><dt>DEIS</dt><dd>Delivering Equality of Opportunity in Schools.</dd></div></dl></details>
    <details class="quick-glossary" id="school-policies"><summary>Policies</summary><dl><div><dt>Ennis policy index</dt><dd><a href="https://ecc.harmonyrowcampus.com/our-school/policies/" target="_blank" rel="noopener">All published school policies</a></dd></div><div><dt>Code of Behaviour</dt><dd><a href="https://ecc.harmonyrowcampus.com/wp-content/uploads/2026/10/Code-of-Behaviour.pdf#page=6" target="_blank" rel="noopener">Official Code, positive behaviour and response</a></dd></div><div><dt>Bí Cineálta</dt><dd><a href="https://ecc.harmonyrowcampus.com/wp-content/uploads/2026/10/Bi-Cinealta-Policy.pdf#page=8" target="_blank" rel="noopener">Official bullying policy</a></dd></div><div><dt>Child safeguarding</dt><dd><a href="https://ecc.harmonyrowcampus.com/our-school/child-safeguarding/" target="_blank" rel="noopener">School safeguarding statement and contacts</a></dd></div><div><dt>Special classes</dt><dd><a href="https://ecc.harmonyrowcampus.com/wp-content/uploads/2025/10/Ennis-Community-College-Gaelcholaiste-an-Chlair-Draft-Admissions-Policy-2026_27.pdf#page=39" target="_blank" rel="noopener">Joint admissions policy, special classes</a></dd></div><div><dt>Data protection</dt><dd><a href="https://lcetb.ie/data-protection/" target="_blank" rel="noopener">LCETB notices and policies</a></dd></div></dl></details>
@@ -164,10 +164,19 @@ function plainWording(value){
  if(typeof value!=="string")return value;
  return value.replace(/\b(report|refer|act|respond|escalate) promptly\b/gi,"$1 without delay").replace(/\bpromptly\b[ \t]*/gi,"").replace(/[ \t]+([.,;:!?])/g,"$1").replace(/ {2,}/g," ");
 }
+function inferDomain(fields) {
+ const t=(fields.cue+" "+fields.question).toLowerCase();
+ if (/safeguard|child protection|disclos|tusla|mandated|data protection|confidential|gdpr/.test(t)) return "Professional Responsibilities";
+ if (/inclusion|disabil|dyslex|dyscalcul|autis|adhd|sen\b|special needs|deis|support|differentiat|access|accommodat|barrier/.test(t)) return "Inclusion and Student Support";
+ if (/behavio|bully|conflict|discipline|relationship|routine|classroom management/.test(t)) return "Classroom Management and Relationships";
+ if (/curricul|planning|scheme|syllabus|redevelop|programme|transition year/.test(t)) return "Curriculum and Planning";
+ if (/assess|teach|learn|maths|mathematics|lesson|feedback|technology|student/.test(t)) return "Teaching, Learning and Assessment";
+ return "Professional Responsibilities and School Community";
+}
 const questions = Object.entries(cardData).map(([id, raw]) => {
  const fields=plainWording(raw);
  const answer = fields.answer || [];
- return {...fields, id, answer, promptOnly: !answer.length,
+ return {...fields, domain: (fields.domain || "").trim() || inferDomain(fields), id, answer, promptOnly: !answer.length,
   answerParagraphs: answer.map(text=>[text]),
   rows: (fields.headings || []).map(({heading,recall})=>[heading,recall])};
 }).sort((a,b)=>a.position-b.position);
@@ -394,7 +403,7 @@ function makePracticeBank(id, title, caption, items, additional = []) {
  if(additional.length){const extra=document.createElement("ul");for(const [,prompt,id] of additional){const li=document.createElement("li");if(id){const a=document.createElement("a");a.href="#"+id;a.textContent=prompt;li.append(a);}else li.textContent=prompt;extra.append(li);}body.append(extra);}
  if(items.length) body.append(note,list);d.append(sum,body);return d;
 }
-const recallModes=["headings","full","blank"];
+const recallModes=["headings","full","long","blank"];
 let defaultRecallMode="full";
 try{const saved=localStorage.getItem("interview-default-answer-mode");if(recallModes.includes(saved))defaultRecallMode=saved;}catch{}
 const defaultModeSelect=document.getElementById("default-answer-mode");
@@ -457,9 +466,9 @@ function prepareAnswer(card, question) {
    <div class="question-heading"><p class="full-question"></p><a class="edit-card" target="_blank" rel="noopener">Edit in GitHub</a></div>
    <div class="blank-cue" hidden><div class="toolbar"><button type="button" class="blank-next">Show first heading</button><button type="button" class="blank-reset" hidden>Start over</button></div><p class="blank-current" role="status" aria-live="polite" aria-atomic="true"></p></div>
    <ol class="phase-disclosures" aria-label="Answer headings" hidden></ol>
-   <div class="answer-text"></div>
+   <div class="answer-text"></div><div class="long-answer answer-text" hidden></div>
    <div class="toolbar" role="group" aria-label="Answer practice">
-    <button data-mode="full">Full</button><button data-mode="headings">Headings</button><button data-mode="blank">Blank</button><button type="button" data-action="step-by-step" title="Reveal one heading at a time">Step by step</button>
+    <button data-mode="full">Short answer</button><button data-mode="long">Long answer</button><button data-mode="headings">Headings</button><button data-mode="blank">Blank</button><button type="button" data-action="step-by-step" title="Reveal one heading at a time">Step by step</button>
     <span class="audio-row" data-audio-kind="speech"><button type="button" data-action="listen" aria-label="Play full answer" title="Play full answer">▶</button><button type="button" data-action="listen-headings" aria-label="Play headings" title="Play headings">▶ ≡</button><button type="button" data-action="pause-listening" hidden>Pause</button><button type="button" data-action="continue-listening" hidden>Continue</button><button type="button" data-action="stop-listening" hidden>Stop</button></span>
     <span class="spacer"></span>
     <button type="button" class="record-toggle" id="${recordId}" data-action="record" aria-label="Record" title="Record"></button>
@@ -470,6 +479,7 @@ function prepareAnswer(card, question) {
   `;
  card.querySelector('[data-action="question-fullscreen"]').addEventListener("click", event => toggleQuestionScreen(card, event.currentTarget));
  panel.querySelector(".full-question").textContent = question.question;
+ const domain=document.createElement("p");domain.className="sources";domain.style.margin="0 0 12px";domain.textContent="Domain: "+question.domain;panel.querySelector(".question-heading").after(domain);
  const edit = panel.querySelector(".edit-card");
  edit.href = "https://github.com/ronandownes/interview/edit/main/_data/cards/" + encodeURIComponent(question.id) + ".yml";
  edit.setAttribute("aria-label", "Edit " + question.cue + " in GitHub");
@@ -496,6 +506,17 @@ function prepareAnswer(card, question) {
   updatePracticeButton();
  });
  card.querySelector(".answer-text").innerHTML = question.answer.map(text => "<p>" + (question.id === "barriers-to-learning" ? escapeHtml(text).replace("Taking notes takes attention away from the problem.", "<strong>Taking notes takes attention away from the problem.</strong>") : escapeHtml(text)) + "</p>").join("");
+ const long=panel.querySelector(".long-answer");
+ const detailed=question.longAnswer?.length?question.longAnswer:question.rows.map(([heading,recall])=>heading+": "+recall);
+ long.innerHTML=(detailed.length?detailed:question.answer).map(text=>"<p>"+escapeHtml(text)+"</p>").join("");
+ if(question.sourceHref || question.studyHref){
+  const sources=document.createElement("p");sources.className="sources";
+  for(const [url,label] of [[question.sourceHref,question.sourceLabel||"Official source"],[question.studyHref,"Further study"]]){
+   if(!url)continue;
+   try{const u=new URL(url);if(u.protocol!=="https:")continue;const link=document.createElement("a");link.href=u.href;link.target="_blank";link.rel="noopener";link.textContent=label;if(sources.childNodes.length)sources.append(" · ");sources.append(link);}catch{}
+  }
+  long.append(sources);
+ }
  buildPhaseDisclosures(card.querySelector(".phase-disclosures"), question);
  const cueBox=panel.querySelector(".blank-cue");
  const cueNext=cueBox.querySelector(".blank-next"),cueReset=cueBox.querySelector(".blank-reset"),cueCurrent=cueBox.querySelector(".blank-current");
@@ -539,11 +560,12 @@ function displayRecallMode(panel, mode) {
   button.setAttribute("aria-pressed", String(buttonMode === mode));
  }
  panel.querySelector(".answer-text").hidden = mode !== "full";
+ panel.querySelector(".long-answer").hidden = mode !== "long";
  const blankCue=panel.querySelector(".blank-cue");
  blankCue.hidden=mode!=="blank" || blankCue.dataset.empty==="true";
  if(!blankCue.hidden)blankCue.dispatchEvent(new Event("reset-blank-cue"));
  const phases=panel.querySelector(".phase-disclosures");
- phases.hidden=mode==="blank"||!phases.childElementCount;
+ phases.hidden=mode!=="headings"||!phases.childElementCount;
  if (activePlayback?.kind==="speech" && activePlayback.questionId===panel.closest(".card")?.id) pauseListening();
 }
 function readPausedAudio() {
@@ -870,7 +892,7 @@ const area = document.getElementById("question-area");
 const toolsMenu = document.getElementById("lookup-tools");
 const alphabet = document.getElementById("alphabet");
 const cueKey = text => text.trim().normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("en-IE");
-const catalogue = questions.map(question => ({question, key:cueKey(question.cue)}))
+const catalogue = questions.filter(question => !question.promptOnly).map(question => ({question, key:cueKey(question.cue)}))
  .sort((a,b) => a.key.localeCompare(b.key,"en-IE") || a.question.question.localeCompare(b.question.question,"en-IE"));
 
 function filterCues() {
@@ -946,7 +968,7 @@ function setupLookup() {
   const list = document.createElement("ol");
   for (const {id,wording} of interview.questions) {
    const question = questionById.get(id);
-   if (!question) continue;
+   if (!question || question.promptOnly) continue;
    const item = document.createElement("li"), link = document.createElement("a");
    link.href = "#actual-interviews/" + interview.id + "/" + id;
    link.textContent = question.cue;
@@ -1036,7 +1058,7 @@ function openLinkedQuestion() {
  if (route === "ennis-criteria") id="ennis-professional-qualifications";
  if (route === "kilmallock") id=canonicalQuestionId("kilmallock-top-1");
  const question=questionById.get(id);
- if (!question) {
+ if (!question || question.promptOnly) {
   area.querySelector('.question-toggle[aria-expanded="true"]')?.click();
   if (route==="cue-index") search.focus();
   return;
