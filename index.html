@@ -29,7 +29,7 @@ main{max-width:1120px;margin:0 auto;padding:24px 20px 70px}
 footer{max-width:1120px;margin:0 auto;padding:0 20px 28px;color:var(--muted);font-size:13px}.footer-brand{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--ink);font-weight:700}.footer-brand img{display:block;width:22px;height:22px}footer p{margin:0}
 @media(max-width:640px){header{padding-top:18px}.section-head{align-items:start;flex-direction:column;gap:5px}.question-toggle{align-items:flex-start;padding:17px}.question-title{font-size:18px}.question-meta{gap:5px}.status{font-size:11px;padding:4px 8px}.answer{padding:16px}.answer-text{font-size:16px;padding:16px}.toolbar .spacer{display:none}}
 @media print{body{background:#fff}.domain-nav,.toolbar,.counter{display:none}.card{box-shadow:none}.answer{display:block!important}}
-.phase-disclosures { margin: 18px 0; }
+.phase-disclosures { margin: 10px 0 16px; padding-left:1.55rem; font-weight:650; }.phase-disclosures li{padding:.2em 0}.answer-text + .toolbar{margin-top:16px}
 .phase-disclosures details { border-bottom: 1px solid var(--line); }
 .phase-disclosures summary {
  padding: 12px 8px; color: var(--ink); font-weight: 650; cursor: pointer;
@@ -146,7 +146,7 @@ main{padding-top:12px}
    <div id="legacy-bank"></div>
   </div></details>
  </div>
- <nav id="alphabet" aria-label="Jump to the first cue beginning with a letter"></nav>
+ <nav id="alphabet" aria-label="Filter cues by first letter"></nav>
 </header>
 <main>
  <div id="question-area"></div>
@@ -158,7 +158,14 @@ main{padding-top:12px}
 <script src="./question-bank.js"></script>
 <script>
 const writingDoc="https://docs.google.com/document/d/1Mc8Ghf3A2MYD-5L7BO3EPedJHp9jNuyu9rN2tYEqkLQ/edit";
-const questions = Object.entries(cardData).map(([id, fields]) => {
+function plainWording(value){
+ if(Array.isArray(value))return value.map(plainWording);
+ if(value&&typeof value==="object")return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,k.endsWith("Href")?v:plainWording(v)]));
+ if(typeof value!=="string")return value;
+ return value.replace(/\b(report|refer|act|respond|escalate) promptly\b/gi,"$1 without delay").replace(/\bpromptly\b[ \t]*/gi,"").replace(/[ \t]+([.,;:!?])/g,"$1").replace(/ {2,}/g," ");
+}
+const questions = Object.entries(cardData).map(([id, raw]) => {
+ const fields=plainWording(raw);
  const answer = fields.answer || [];
  return {...fields, id, answer, promptOnly: !answer.length,
   answerParagraphs: answer.map(text=>[text]),
@@ -423,12 +430,6 @@ function makeQuestionCard(question, duplicateCue) {
   tag.textContent = "Prompt only";
   title.append(" ", tag);
  }
- if (duplicateCue) {
-  const description = document.createElement("small");
-  description.className = "cue-description";
-  description.textContent = wording;
-  title.append(description);
- }
  toggle.addEventListener("click", () => {
   const opening = panel.hidden;
   if (opening) {
@@ -454,6 +455,9 @@ function prepareAnswer(card, question) {
  const audioId = question.id + "-recording";
  panel.innerHTML = `
    <div class="question-heading"><p class="full-question"></p><a class="edit-card" target="_blank" rel="noopener">Edit in GitHub</a></div>
+   <div class="blank-cue" hidden><div class="toolbar"><button type="button" class="blank-next">Show first heading</button><button type="button" class="blank-reset" hidden>Start over</button></div><p class="blank-current" role="status" aria-live="polite" aria-atomic="true"></p></div>
+   <ol class="phase-disclosures" aria-label="Answer headings" hidden></ol>
+   <div class="answer-text"></div>
    <div class="toolbar" role="group" aria-label="Answer practice">
     <button data-mode="full">Full</button><button data-mode="headings">Headings</button><button data-mode="blank">Blank</button><button type="button" data-action="step-by-step" title="Reveal one heading at a time">Step by step</button>
     <span class="audio-row" data-audio-kind="speech"><button type="button" data-action="listen" aria-label="Play full answer" title="Play full answer">▶</button><button type="button" data-action="listen-headings" aria-label="Play headings" title="Play headings">▶ ≡</button><button type="button" data-action="pause-listening" hidden>Pause</button><button type="button" data-action="continue-listening" hidden>Continue</button><button type="button" data-action="stop-listening" hidden>Stop</button></span>
@@ -462,15 +466,7 @@ function prepareAnswer(card, question) {
     <button type="button" data-action="practised">Mark practised</button>
     <button type="button" class="fullscreen-toggle" data-action="question-fullscreen">Full screen question</button>
    </div>
-   <div class="blank-cue" hidden><div class="toolbar"><button type="button" class="blank-next">Show first heading</button><button type="button" class="blank-reset" hidden>Start over</button></div><p class="blank-current" role="status" aria-live="polite" aria-atomic="true"></p></div>
-   ${question === tyMaths ? tyReference : ""}
-   ${question.sourceHref ? `<p class="sources"><a href="${escapeHtml(question.sourceHref)}" ${question.sourceHref.startsWith("#")?"":'target="_blank" rel="noopener"'}>${escapeHtml(question.sourceLabel)}</a></p>` : ""}
-   ${question.followUps && question.guide ? '<p class="question-guide">' + (question===deis ? '<strong>Umbrella question</strong><br>' : '') + escapeHtml(question.guide) + '</p>' : ""}
-   <div class="answer-text"></div><div class="phase-disclosures" hidden></div>
-   <div class="table-wrap"><table><thead><tr><th>Phase</th><th>What to recall</th></tr></thead><tbody></tbody></table></div>
-   <p class="hint" aria-live="polite"></p><div class="recording-panel" id="${audioId}"><p class="recording-status" role="status"></p><div class="recording-takes" aria-label="Recorded takes"></div></div>
-   ${question===deis ? '<section class="follow-up-practice"><h3>DEIS follow-on questions</h3><p>A follow-on picks one issue. Answer that issue with what you would do and how you would know it helped.</p></section><p class="sources"><a href="https://assets.gov.ie/static/documents/e013d269/Circular_School_Self_Evaluation_SSE_The_Next_Phase_0084_2026.pdf#page=2" target="_blank" rel="noopener">Department guidance on DEIS action planning</a></p>' : question.followUps ? '<section class="follow-up-practice"><h3>Follow-up questions</h3></section>' : ""}
-   ${question === school ? "<details class=\"practice-bank\"><summary>LCVP and LCA: what’s the difference?</summary><div class=\"bank-body\"><p><strong>L-C-V-P</strong> (Leaving Certificate Vocational Programme): the established Leaving Certificate with Link Modules on work and enterprise. The new <em>Life, Community and Work</em> specification starts with September 2026 fifth years, replacing the old programme for that cohort.</p><p><strong>L-C-A</strong> (Leaving Certificate Applied): a separate practical two-year Leaving Certificate programme; students earn credits across four sessions.</p><p><a href=\"https://www.curriculumonline.ie/senior-cycle/leaving-certificate-vocational-programme-%28lcvp%29/\" target=\"_blank\" rel=\"noopener\">NCCA: LCVP and Life, Community and Work</a> · <a href=\"https://www.curriculumonline.ie/senior-cycle/lca/\" target=\"_blank\" rel=\"noopener\">NCCA: LCA</a></p></div></details>" + ennisSources : ""}
+   <div class="recording-panel" id="${audioId}"><p class="recording-status" role="status"></p><div class="recording-takes" aria-label="Recorded takes"></div></div>
   `;
  card.querySelector('[data-action="question-fullscreen"]').addEventListener("click", event => toggleQuestionScreen(card, event.currentTarget));
  panel.querySelector(".full-question").textContent = question.question;
@@ -500,28 +496,7 @@ function prepareAnswer(card, question) {
   updatePracticeButton();
  });
  card.querySelector(".answer-text").innerHTML = question.answer.map(text => "<p>" + (question.id === "barriers-to-learning" ? escapeHtml(text).replace("Taking notes takes attention away from the problem.", "<strong>Taking notes takes attention away from the problem.</strong>") : escapeHtml(text)) + "</p>").join("");
- card.querySelector("tbody").innerHTML = question.rows.map(([heading, cue]) =>
-  "<tr><th scope='row'>" + escapeHtml(heading) + "</th><td>" + escapeHtml(cue) + "</td></tr>").join("");
  buildPhaseDisclosures(card.querySelector(".phase-disclosures"), question);
- if (question.followUps) {
-  const followUps = card.querySelector(".follow-up-practice");
-  question.followUps.forEach((item, index) => {
-   const details = document.createElement("details");
-   const summary = document.createElement("summary");
-   const answer = document.createElement("p");
-   const edit = document.createElement("a");
-   summary.textContent = item.question;
-   answer.textContent = item.answer;
-   const editHeading = docHeadings[question.id]?.followUps?.[index];
-   if (editHeading) edit.href = docLink(editHeading);
-   edit.textContent = "Edit this follow-on in Google Docs";
-   edit.className = "section-doc-link";
-   edit.target = "_blank";
-   edit.rel = "noopener";
-   details.append(summary, answer);
-   followUps.appendChild(details);
-  });
- }
  const cueBox=panel.querySelector(".blank-cue");
  const cueNext=cueBox.querySelector(".blank-next"),cueReset=cueBox.querySelector(".blank-reset"),cueCurrent=cueBox.querySelector(".blank-current");
  const blankHeadings=question.rows.map(([heading])=>heading);
@@ -550,28 +525,13 @@ function prepareAnswer(card, question) {
  record.addEventListener("click", () => recordToggle(recordId, audioId, question.id));
  showTakes(card.querySelector(".recording-takes"),question.id);
  displayRecallMode(panel,question.promptOnly?"full":defaultRecallMode);
- if(question.promptOnly){for(const x of panel.querySelectorAll("[data-mode],.audio-row,.answer-text,.phase-disclosures,.table-wrap"))x.hidden=true;panel.querySelector(".hint").textContent="Practise your own answer aloud.";} 
+ if(question.promptOnly)for(const x of panel.querySelectorAll("[data-mode],.audio-row,.answer-text,.phase-disclosures"))x.hidden=true;
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function buildPhaseDisclosures(container, question) {
- const passages = question.answerParagraphs.flat();
- question.rows.forEach(([heading], index) => {
-  const section = document.createElement("details");
-  const label = document.createElement("summary");
-  const passage = document.createElement("p");
-  label.textContent = question.starPhases ? "★ " + heading : heading;
-  passage.textContent = docHeadings[question.id] ? (passages[index] ?? question.rows[index][1]) : question.rows[index][1];
-  const link = document.createElement("a");
-  const phaseHeading = docHeadings[question.id]?.phases?.[index];
-  if (phaseHeading) link.href = docLink(phaseHeading);
-  link.textContent = "Edit this section in Google Docs";
-  link.className = "section-doc-link";
-  link.target = "_blank";
-  link.rel = "noopener";
-  section.dataset.phase = heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  section.append(label, passage);
-  container.appendChild(section);
- });
+ for(const [heading] of question.rows){
+  const item=document.createElement("li");item.textContent=heading;container.appendChild(item);
+ }
 }
 function displayRecallMode(panel, mode) {
  for (const button of panel.querySelectorAll("[data-mode]")) {
@@ -579,30 +539,11 @@ function displayRecallMode(panel, mode) {
   button.setAttribute("aria-pressed", String(buttonMode === mode));
  }
  panel.querySelector(".answer-text").hidden = mode !== "full";
- const framework = panel.querySelector(".ty-framework");
- if (framework) framework.hidden = mode !== "full";
- const table = panel.querySelector(".table-wrap");
- table.hidden = mode !== "full";
  const blankCue=panel.querySelector(".blank-cue");
  blankCue.hidden=mode!=="blank" || blankCue.dataset.empty==="true";
  if(!blankCue.hidden)blankCue.dispatchEvent(new Event("reset-blank-cue"));
- for (const cell of table.querySelectorAll("tbody th, tbody td")) {
-  cell.hidden = mode === "blank";
- }
- const phases = panel.querySelector(".phase-disclosures");
- if (mode === "headings") {
-  for (const section of phases.querySelectorAll("details")) section.open = false;
- }
- phases.hidden = mode !== "headings";
- if (mode === "headings" || mode === "blank") {
-  for (const detail of panel.querySelectorAll(".follow-up-practice details[open]")) detail.open = false;
- }
- const hints = {
-  full: "Read the answer, then try it from the phase headings.",
-  headings: "Select a heading to reveal its part of the answer.",
-  blank: "Try it from memory. Reveal one heading at a time if you need it."
- };
- panel.querySelector(".hint").textContent = hints[mode];
+ const phases=panel.querySelector(".phase-disclosures");
+ phases.hidden=mode==="blank"||!phases.childElementCount;
  if (activePlayback?.kind==="speech" && activePlayback.questionId===panel.closest(".card")?.id) pauseListening();
 }
 function readPausedAudio() {
@@ -620,7 +561,7 @@ function paintAudioPosition(state=activePlayback||suspendedPlayback){
  for(const el of document.querySelectorAll(".being-read"))el.classList.remove("being-read");
  if(state?.kind!=="speech")return;
  const card=document.getElementById(state.questionId);if(!card)return;
- if(state.mode==="headings")card.querySelectorAll(".phase-disclosures summary")[state.readingIndex??0]?.classList.add("being-read");
+ if(state.mode==="headings")card.querySelectorAll(".phase-disclosures li")[state.readingIndex??0]?.classList.add("being-read");
  else card.querySelectorAll(".answer-text p")[state.readingIndex??0]?.classList.add("being-read");
 }
 function syncAudioControls() {
@@ -980,11 +921,11 @@ function setupLookup() {
   button.type = "button";
   button.textContent = letter;
   button.disabled = !target;
-  button.setAttribute("aria-label", "Jump to " + letter);
+  button.setAttribute("aria-label", "Show cues starting with " + letter);
   button.addEventListener("click", () => {
    clearRoute();
    toolsMenu.open = false;
-   search.value = "";
+   search.value = letter;
    filterCues();
    area.querySelector('.question-toggle[aria-expanded="true"]')?.click();
    alphabet.querySelector("[aria-current]")?.removeAttribute("aria-current");
