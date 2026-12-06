@@ -1,0 +1,25 @@
+{
+  "cue": "Mixed-ability numeracy",
+  "question": "How would you improve numeracy in a mixed-ability maths class?",
+  "domain": "Teaching and Learning",
+  "position": 132.1,
+  "answer": [
+    "I’d start with a short diagnostic task and look at the working, not just the answer. That tells me whether the barrier is the number sense, the language of the question or the method.",
+    "I keep the goal the same and vary the support. For a percentage discount, I might use a hundred-square or a double number line, model one example, and then take the scaffold away. Pupils who are ready compare two offers and explain which is better, rather than doing more of the same.",
+    "I finish with a fresh problem they do independently. I check who can choose a method and explain whether the answer is reasonable. I revisit it the following week, and use that evidence to decide what to reteach or practise next."
+  ],
+  "headings": [
+    {
+      "heading": "Find the barrier",
+      "recall": "Short diagnostic. Read the working: number sense, language or method?"
+    },
+    {
+      "heading": "Same goal, different support",
+      "recall": "Hundred-square or double number line. Fade the scaffold; extend through comparison."
+    },
+    {
+      "heading": "Independent check",
+      "recall": "Fresh problem, reasonableness and a delayed check. Use the evidence to plan."
+    }
+  ]
+}
