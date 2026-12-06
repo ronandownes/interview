@@ -153,7 +153,7 @@ main{padding-top:12px}
 #clear-search{font:inherit;color:var(--blue);background:none;border:0;text-decoration:underline;cursor:pointer}
 @media(max-width:620px){main{padding-inline:10px}#question-area{grid-template-columns:repeat(2,minmax(0,1fr))}#lookup-bar{padding-inline:10px}.lookup-row{gap:4px}#alphabet button{min-height:38px;flex-basis:34px}}
 @media print{#lookup-bar{display:none}#question-area{display:block}}
-.view-switch{display:flex;gap:6px;margin-top:7px}.view-switch button{font:inherit;font-size:14px;padding:5px 13px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--blue);cursor:pointer}.view-switch button[aria-pressed=true]{background:var(--blue);color:white}.domain-heading{grid-column:1/-1;font-size:18px;margin:12px 0 3px}
+.view-switch{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.view-switch button{font:inherit;font-size:14px;padding:5px 13px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--blue);cursor:pointer}.view-switch button[aria-pressed=true]{background:var(--blue);color:white}.domain-heading{grid-column:1/-1;font-size:18px;margin:12px 0 3px}
 </style>
 </head>
 <body>
@@ -172,7 +172,8 @@ main{padding-top:12px}
    <div id="legacy-bank"></div>
   </div></details>
  </div>
- <div class="view-switch" role="group" aria-label="Catalogue view"><button type="button" id="cue-view" aria-pressed="true">Cues</button><button type="button" id="domain-view" aria-pressed="false">Domains</button></div>
+ <div class="view-switch" role="group" aria-label="Catalogue view"><button type="button" id="cue-view" aria-pressed="true">Cues</button><button type="button" id="domain-view" aria-pressed="false">Domains</button><button type="button" id="recent-view" aria-pressed="false">Recent</button><button type="button" id="schools-view" aria-pressed="false">Schools</button></div>
+ <nav id="school-picker" class="view-switch" aria-label="Filter by school" hidden></nav>
  <nav id="alphabet" aria-label="Filter cues by first letter"></nav>
  <nav id="domain-picker" class="domain-nav" aria-label="Filter by domain" hidden></nav>
 </header>
@@ -923,7 +924,11 @@ const cueKey = text => text.trim().normalize("NFD").replace(/\p{M}/gu, "").toLoc
 const catalogue = questions.filter(question => !question.promptOnly).map(question => ({question, key:cueKey(question.cue)}))
  .sort((a,b) => a.key.localeCompare(b.key,"en-IE") || a.question.question.localeCompare(b.question.question,"en-IE"));
 
-let catalogueView="cues", selectedDomain="";
+let catalogueView="cues", selectedDomain="", selectedSchool="";
+const schoolPicker=document.getElementById("school-picker");
+const recentDates={"ty-student-dimensions":"2026-12-06T18:56:40Z","caimins-gdpr":"2026-12-06T18:46:26Z","caimins-code-of-behaviour":"2026-12-06T18:36:14Z","typs":"2026-12-06T17:42:00Z","child-protection-disclosure":"2026-12-06T16:46:59Z"};
+const schoolFor=q=>q.school||(/caimin/i.test(q.id+" "+q.cue+" "+q.question)?"St Caimin’s":/ennis/i.test(q.id+" "+q.cue+" "+q.question)?"Ennis Community College":/kilmallock/i.test(q.id)?"Kilmallock":"");
+const recentTime=q=>Math.max(Date.parse(q.updated_at||q.updated||q.created_at||q.created||recentDates[q.id]||"")||0,Date.parse(recentDates[q.id]||"")||0);
 const domainPicker=document.getElementById("domain-picker");
 const domainHeaders=new Map();
 const domainLabels = new Map([
@@ -943,14 +948,15 @@ function arrangeCatalogue(){
  if(catalogueView==="domains"){
   const names=[...new Set(catalogue.map(e=>e.question.domain))].sort((a,b)=>a.localeCompare(b,"en-IE"));
   for(const name of names){const heading=document.createElement("h2");heading.className="domain-heading";heading.textContent=name;domainHeaders.set(name,heading);area.append(heading);for(const entry of catalogue.filter(e=>e.question.domain===name))area.append(entry.card);}
- }else for(const entry of catalogue)area.append(entry.card);
+ }else if(catalogueView==="recent"){for(const entry of [...catalogue].sort((a,b)=>recentTime(b.question)-recentTime(a.question)||(Number(b.question.position)||0)-(Number(a.question.position)||0)))area.append(entry.card);}
+ else for(const entry of catalogue)area.append(entry.card);
 }
-function changeCatalogueView(view){catalogueView=view;selectedDomain="";search.value="";clearRoute();alphabet.hidden=view!=="cues";domainPicker.hidden=view!=="domains";document.getElementById("cue-view").setAttribute("aria-pressed",String(view==="cues"));document.getElementById("domain-view").setAttribute("aria-pressed",String(view==="domains"));for(const b of domainPicker.querySelectorAll("button"))b.setAttribute("aria-current",String(!b.dataset.domain));arrangeCatalogue();filterCues();window.scrollTo(0,0);}
+function changeCatalogueView(view){catalogueView=view;selectedDomain="";selectedSchool="";for(const b of schoolPicker.querySelectorAll("button"))b.setAttribute("aria-pressed",String(!b.dataset.school));schoolPicker.hidden=view!=="schools";search.value="";clearRoute();alphabet.hidden=view!=="cues";domainPicker.hidden=view!=="domains";document.getElementById("cue-view").setAttribute("aria-pressed",String(view==="cues"));document.getElementById("domain-view").setAttribute("aria-pressed",String(view==="domains"));document.getElementById("recent-view").setAttribute("aria-pressed",String(view==="recent"));document.getElementById("schools-view").setAttribute("aria-pressed",String(view==="schools"));for(const b of domainPicker.querySelectorAll("button"))b.setAttribute("aria-current",String(!b.dataset.domain));arrangeCatalogue();filterCues();window.scrollTo(0,0);}
 function filterCues() {
  const prefix = cueKey(search.value);
  let count = 0;
  for (const {key, card, question} of catalogue) {
-  const match = key.startsWith(prefix) && (catalogueView!=="domains" || !selectedDomain || question.domain===selectedDomain);
+  const match = key.startsWith(prefix) && (catalogueView!=="domains" || !selectedDomain || question.domain===selectedDomain) && (catalogueView!=="schools" || (schoolFor(question) && (!selectedSchool || schoolFor(question)===selectedSchool)));
   if (!match && !card.hidden) card.querySelector('.question-toggle[aria-expanded="true"]')?.click();
   card.hidden = !match;
   if (match) count++;
@@ -991,6 +997,9 @@ function setupLookup() {
  area.append(cards);
  document.getElementById("cue-view").addEventListener("click",()=>changeCatalogueView("cues"));
  document.getElementById("domain-view").addEventListener("click",()=>changeCatalogueView("domains"));
+ document.getElementById("recent-view").addEventListener("click",()=>changeCatalogueView("recent"));
+ document.getElementById("schools-view").addEventListener("click",()=>changeCatalogueView("schools"));
+ for(const name of ["",...new Set(catalogue.map(e=>schoolFor(e.question)).filter(Boolean))]){const b=document.createElement("button");b.type="button";b.dataset.school=name;b.textContent=name||"All schools";b.setAttribute("aria-pressed",String(!name));b.addEventListener("click",()=>{selectedSchool=name;search.value="";clearRoute();for(const x of schoolPicker.querySelectorAll("button"))x.setAttribute("aria-pressed",String(x===b));filterCues();window.scrollTo(0,0);});schoolPicker.append(b);}
  const domains = [...new Set(catalogue.map(entry => entry.question.domain))].sort((a,b) => a.localeCompare(b,"en-IE"));
  for (const name of ["", ...domains]) {
   const button = document.createElement("button");
@@ -1102,6 +1111,7 @@ function setupLookup() {
 }
 
 function openLinkedQuestion() {
+ if(location.hash && catalogueView==="schools"){catalogueView="cues";alphabet.hidden=false;schoolPicker.hidden=true;document.getElementById("schools-view").setAttribute("aria-pressed","false");document.getElementById("cue-view").setAttribute("aria-pressed","true");arrangeCatalogue();}
  selectedDomain="";for(const b of domainPicker.querySelectorAll("button"))b.setAttribute("aria-current",String(!b.dataset.domain));
  const [route,section,interviewId] = location.hash.slice(1).split("/");
  search.value="";
