@@ -1,0 +1,25 @@
+{
+  "cue": "DEIS numeracy",
+  "question": "How would you contribute to a school-wide numeracy priority in a DEIS school?",
+  "domain": "Teaching and Learning",
+  "position": 132.2,
+  "answer": [
+    "I’d start with the school’s existing numeracy target and ask colleagues what they are already seeing. If students were finding graphs hard to interpret, I’d agree a small routine we could all use: name the axes and units, read one value, then say what we can conclude.",
+    "In maths I’d use a real example like rainfall, then give students a similar graph they haven’t seen. I’d check who could explain a comparison without prompting. I’d share the pattern with colleagues, not individual pupil details, so we could decide together whether to keep or change the approach.",
+    "For me that is what a school-wide priority looks like: one common expectation, an accessible way to practise it and evidence of whether pupils can use it in another subject."
+  ],
+  "headings": [
+    {
+      "heading": "Use the school target",
+      "recall": "Ask what colleagues see; choose one shared routine."
+    },
+    {
+      "heading": "Practise across contexts",
+      "recall": "Axes, units, read a value, then interpret a real graph."
+    },
+    {
+      "heading": "Check transfer",
+      "recall": "Fresh graph, independent explanation, share class-level evidence."
+    }
+  ]
+}
