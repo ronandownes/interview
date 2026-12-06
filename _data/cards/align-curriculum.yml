@@ -1,16 +1,32 @@
 cue: Alignment
 question: How do you align your lessons with the curriculum?
 answer:
-  - I start from the curriculum outcome and turn it into a specific learning intention. For example, in the Number strand pupils investigate equivalent representations of rational numbers. My intention is not just that they can convert a fraction to a percentage, but that they can explain the equivalence and choose the most useful form.
-  - I might connect 3/8, 0.375 and 37.5% visually, then ask pupils to compare two test scores written in different forms. Their explanation and an independent example tell me whether they understand the relationship.
+  - >-
+    I start with the curriculum outcome and ask what I want students to be
+    able to decide for themselves. For example, in Junior Cycle Number,
+    students learn to move between fractions, decimals and percentages.
+    My learning intention for one lesson might be, “I can choose a useful
+    way to compare two scores and explain why it works.”
+  - >-
+    I give them a quick tour of carefully chosen cases and think aloud.
+    With 3 out of 100, I can read off 3%. With 3 out of 25, I can scale
+    both numbers by four to get 12 out of 100. Then I put up 3 out of 8
+    and ask, “Can I still get to 100 with a whole-number multiplier?”
+    Here I can fall back on division. Three divided by eight is 0.375,
+    or 37.5%. I mark all three forms at the same point on a number line.
+  - >-
+    Then I give them a fresh comparison, 17 out of 40 against 41%, and
+    leave the method open. I ask, “Which score is higher, and what made
+    you choose that approach?” Their explanation tells me whether they
+    can recognise a useful route for themselves.
 headings:
   - heading: Curriculum outcome
-    recall: Start from the Junior Cycle learning outcome, not the next textbook page.
+    recall: N.2(a) asks students to move flexibly between three forms.
   - heading: Learning intention
-    recall: Turn it into something students can do, explain and choose.
-  - heading: Connect representations
-    recall: Use 3/8, 0.375 and 37.5% to show the same quantity.
+    recall: Choose a useful form to compare two scores and explain why.
+  - heading: Model the decision
+    recall: Keep the three. Change the denominator. What route does each one suggest?
   - heading: Independent evidence
-    recall: Ask them to choose a useful form in a new problem and justify it.
+    recall: 17 out of 40 is 42.5%. Can they justify their own comparison with 41%?
 domain: Curriculum and Planning
 position: 64
