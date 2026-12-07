@@ -1,0 +1,22 @@
+cue: Admissions
+question: What have you learned about St Caimin’s from reading its Admissions Policy?
+school: St Caimin’s
+answer:
+  - Open to all.
+  - Innovative approach to delivering a wide-ranging curriculum.
+  - Lifelong learning.
+  - Provision of adult education programmes.
+headings:
+  - heading: Open
+    recall: Open to all.
+  - heading: Innovation
+    recall: Innovative approach to delivering a wide-ranging curriculum.
+  - heading: Lifelong learning
+    recall: Lifelong learning.
+  - heading: Adult education
+    recall: Provision of adult education programmes.
+sourceLabel: St Caimin’s Admissions Policy
+sourceHref: https://www.saintcaimins.ie/_files/ugd/7faa15_634136d947c848d58f91fb9b525f62fa.pdf
+domain: Ethos and School Community
+position: 17
+updated_at: '2026-12-07'
