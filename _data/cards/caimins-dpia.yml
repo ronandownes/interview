@@ -1,0 +1,38 @@
+cue: DPIA
+question: What is a Data Protection Impact Assessment? What did you learn from St Caimin’s CCTV DPIA?
+school: St Caimin’s
+answer:
+  - Justify the use of CCTV by balancing safety and security against individual privacy rights.
+  - Identify risks, implement safeguards and review the remaining risks.
+longAnswer:
+  - Purpose — safety, security, safeguarding and protection of school property.
+  - Lawfulness — establish a lawful basis for processing personal data.
+  - Proportionality — ensure CCTV is necessary and does not unjustifiably infringe privacy.
+  - Risk mitigation — restrict access, secure recordings and limit retention.
+  - Accountability — document decisions, consult stakeholders and review annually.
+headings:
+  - heading: Purpose
+    recall: Safety, security and crime prevention.
+  - heading: Lawfulness
+    recall: Establish a lawful basis for processing.
+  - heading: Necessity
+    recall: Consider alternative security measures.
+  - heading: Proportionality
+    recall: Balance benefits against privacy rights.
+  - heading: Transparency
+    recall: Inform students, staff and visitors through signage and policies.
+  - heading: Privacy
+    recall: Exclude areas where privacy is expected.
+  - heading: Security
+    recall: Secure recordings and allow authorised access only.
+  - heading: Retention
+    recall: Normally 28 days, with exceptions for investigations.
+  - heading: Risk mitigation
+    recall: Prevent data loss, misuse and function creep.
+  - heading: Accountability
+    recall: Assess residual risks and review annually.
+sourceLabel: St Caimin’s Data Protection Impact Assessment for CCTV, May 2026, circulated September 2026 (pp. 4, 7–12); personal reading notes
+sourceHref: https://www.saintcaimins.ie/gdpr-material
+domain: Professional Responsibilities and Reflective Practice
+position: 52
+updated_at: '2026-12-07'

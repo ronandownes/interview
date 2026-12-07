@@ -1,0 +1,36 @@
+cue: GDPR Principles
+question: What are the seven data protection principles and what do they mean for my teaching practice?
+school: St Caimin’s
+answer:
+  - Lawfulness, fairness and transparency.
+  - Purpose limitation.
+  - Data minimisation.
+  - Accuracy.
+  - Storage limitation.
+  - Integrity and confidentiality.
+  - Accountability.
+longAnswer:
+  - I handle personal information lawfully, fairly and transparently and use it only for specified legitimate purposes.
+  - I collect only what is necessary, keep it accurate and retain it only as long as needed in accordance with school policy.
+  - I protect it from unauthorised access, accidental loss or disclosure, using approved systems and sharing on a need-to-know basis.
+  - I follow school procedures and can explain and demonstrate how I comply.
+headings:
+  - heading: Lawfulness, fairness and transparency
+    recall: Process data fairly and lawfully; explain why it is collected and how it is used.
+  - heading: Purpose limitation
+    recall: Use information for the specified purpose, not unrelated purposes without appropriate justification.
+  - heading: Data minimisation
+    recall: Collect only personal data needed for the task.
+  - heading: Accuracy
+    recall: Keep personal information correct and up to date.
+  - heading: Storage limitation
+    recall: Retain information only as long as necessary, in accordance with lawful retention schedules.
+  - heading: Integrity and confidentiality
+    recall: Protect data against unauthorised processing, loss and damage.
+  - heading: Accountability
+    recall: Be able to demonstrate compliance with the principles.
+sourceLabel: St Caimin’s CCTV DPIA, page 6 — seven privacy principles, paraphrased for interview practice
+sourceHref: https://www.saintcaimins.ie/gdpr-material
+domain: Professional Responsibilities and Reflective Practice
+position: 53
+updated_at: '2026-12-07'
