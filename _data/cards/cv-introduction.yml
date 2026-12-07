@@ -1,9 +1,9 @@
 cue: CV
-question: Talk us through your CV?
+question: Talk us through your CV. / Tell us about yourself.
 answer:
   - I began my career teaching Maths and Science in the 1990s.
   - I then worked in telecommunications engineering and multimedia before moving into self-employment. That helps me show students where Maths is used at work and bring people from industry into school. I’ve arranged for Abelo to visit Glenstal in January. I’d like my TY students to ask how an aircraft leasing company uses numbers to make decisions.
-  - I returned to teaching in 2017, and since then I've taught across a wide range of programmes and curricula, including Junior Cycle, TY, Leaving Cert and LCA. I've worked with students of widely varying abilities and educational needs.
+  - I returned to teaching in 2017, and since then I've worked in a range of post-primary school settings and taught across a wide range of programmes and curricula, including Junior Cycle, TY, Leaving Cert and LCA. I've worked with students of widely varying abilities and educational needs.
   - I've also continued my academic development, gaining postgraduate qualifications in Mathematical Modelling and Data Analytics. I'm currently teaching Mathematics and Learning Support at Glenstal Abbey.
   - I think the combination of teaching experience, industry experience and continuing professional development gives me a strong foundation for helping students understand Maths and appreciate its relevance beyond the classroom.
 headings:
@@ -12,7 +12,7 @@ headings:
   - heading: Industry experience
     recall: Telecoms, multimedia and self-employment. Abelo’s January visit to Glenstal gives TY students a link to industry.
   - heading: Teaching breadth
-    recall: I returned to teaching in 2017 and have taught across a wide range of programmes and curricula, including Junior Cycle, TY, Leaving Cert and LCA, with students of varied abilities and needs.
+    recall: I returned to teaching in 2017. I have worked in different post-primary settings and taught across a wide range of programmes and curricula, including Junior Cycle, TY, Leaving Cert and LCA, with students of varied abilities and needs.
   - heading: Professional development
     recall: I gained postgraduate qualifications in Mathematical Modelling and Data Analytics. I currently teach Mathematics and Learning Support at Glenstal Abbey.
   - heading: Student learning
