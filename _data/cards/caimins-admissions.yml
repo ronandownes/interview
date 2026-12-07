@@ -1,11 +1,21 @@
 cue: Admissions
-question: What have you learned about St Caimin’s from reading its Admissions Policy?
+question: What have you learned from reading our Admissions Policy? / What do you know about St Caimin’s?
 school: St Caimin’s
 answer:
   - Open to all.
   - Innovative approach to delivering a wide-ranging curriculum.
   - Lifelong learning.
   - Provision of adult education programmes.
+  - Core values — care, respect, community, inclusion, equality, justice and fairness.
+  - Creating a supportive atmosphere conducive to excellence in teaching and learning.
+  - Values are reflected in how we live as a school community.
+  - My values are reflected in my day-to-day teaching practice.
+  - I recognise and respect the unique and intrinsic value of every student.
+  - I treat every student equally.
+  - A safe physical and social environment that reinforces a sense of belonging.
+  - Strive to enable every student to reach their full potential.
+  - Recognise the plurality of identities, beliefs and values.
+  - Develop open-minded, responsible citizens who contribute to a just and fair society.
 headings:
   - heading: Open
     recall: Open to all.
@@ -15,7 +25,25 @@ headings:
     recall: Lifelong learning.
   - heading: Adult education
     recall: Provision of adult education programmes.
-sourceLabel: St Caimin’s Admissions Policy
+  - heading: Core values
+    recall: Care, respect, community, inclusion, equality, justice and fairness.
+  - heading: Excellence
+    recall: Creating a supportive atmosphere conducive to excellence in teaching and learning.
+  - heading: Values in practice
+    recall: My values are reflected in my day-to-day teaching practice.
+  - heading: Intrinsic value
+    recall: I recognise and respect the unique and intrinsic value of every student.
+  - heading: Equality
+    recall: I treat every student equally.
+  - heading: Belonging
+    recall: A safe physical and social environment that reinforces a sense of belonging.
+  - heading: Full potential
+    recall: Strive to enable every student to reach their full potential.
+  - heading: Plurality
+    recall: Recognise the plurality of identities, beliefs and values.
+  - heading: Citizenship
+    recall: Develop open-minded, responsible citizens who contribute to a just and fair society.
+sourceLabel: St Caimin’s Admissions Policy — personal reading notes
 sourceHref: https://www.saintcaimins.ie/_files/ugd/7faa15_634136d947c848d58f91fb9b525f62fa.pdf
 domain: Ethos and School Community
 position: 17
