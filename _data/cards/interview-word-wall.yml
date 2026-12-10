@@ -1,5 +1,5 @@
 cue: Word Wall
-question: What professional language can I use naturally in my interview? St Caimin’s school fit
+question: What professional language can I use naturally in my interview?
 answer:
   - Enable every student to reach their full potential.
   - Create a supportive atmosphere conducive to excellence in teaching and learning.
@@ -23,7 +23,5 @@ headings:
     recall: Develop confident, capable and independent learners.
   - heading: Partnership
     recall: Foster constructive partnerships with parents, colleagues and the wider community.
-sourceLabel: St Caimin’s school aims — adapted into interview language
-sourceHref: https://www.saintcaimins.ie/about-us
 domain: Ethos and School Community
 position: 16
